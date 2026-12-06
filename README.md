@@ -19,6 +19,8 @@ Tổng cộng 66 flashcard, 68 câu quiz có giải thích, 12 tình huống nhi
 
 **Mục riêng: Hướng dẫn trích dẫn APA 7** (`#apa`): lý thuyết trích dẫn trong bài, cách làm danh mục tài liệu tham khảo, các trường hợp và lỗi thường gặp, cùng 11 bài thực hành sắp xếp (sắp xếp danh mục, ghép một mục TLTK, sắp xếp trích dẫn trong ngoặc).
 
+**Mục riêng: Hướng dẫn viết Khóa luận tốt nghiệp** (`#kltn`): bố cục 5 chương và phần kết luận, kiến nghị; cách viết, lỗi thường gặp và tiêu chí chấm liên quan của từng chương; lộ trình K29; tỉ trọng điểm, máy tính điểm và 3 rubric chấm; quy định liêm chính học thuật và sử dụng AI.
+
 ## Các file
 
 - `index.html`: toàn bộ web (một file duy nhất).

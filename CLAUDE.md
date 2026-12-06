@@ -12,7 +12,7 @@ File này là "bộ nhớ" của dự án. Khi muốn phát triển thêm, hãy 
 
 - Toàn bộ web nằm trong **một file `index.html`**: HTML, CSS, JavaScript và dữ liệu. Không cần build, không dùng thư viện. Chỉ tải font Be Vietnam Pro từ Google Fonts (không có mạng thì dùng font hệ thống).
 - Chạy được khi mở file trực tiếp, trên GitHub Pages hoặc bất kỳ host tĩnh nào.
-- Điều hướng bằng hash: `#home`, `#c1`, `#c2`, `#c3`, `#c4`, `#c5a`, `#c5b`, `#exam`, `#apa`.
+- Điều hướng bằng hash: `#home`, `#c1`, `#c2`, `#c3`, `#c4`, `#c5a`, `#c5b`, `#exam`, `#apa`, `#kltn`.
 - Mỗi chương có 4 tab: Tóm tắt, Flashcard, Quiz, Tình huống. Thêm thi thử (`EXN = 15` câu, 15 phút) và ôn lại câu sai.
 - Tiến độ lưu trong `localStorage`, key `nctt-progress-v2`, dạng
   `{ "<chapterId>": {read, known:[cardIdx], best, cases:[caseIdx]}, wrong:["c1-3", ...] }`.
@@ -55,6 +55,17 @@ Lưu ý khi sửa dữ liệu:
   - Bài thực hành `ex`: `{id, type, title, task, items, extra?, why}`. `type` là `list` (sắp xếp danh mục), `parts` (ghép các mảnh thành một mục) hoặc `intext` (sắp xếp trong một ngoặc). **`items` ghi theo đúng thứ tự đáp án**; web tự xáo khi hiển thị. `extra` là các mảnh thừa (mảnh gây nhiễu) không được dùng.
 - Cách làm bài: chạm từng mục theo thứ tự (dùng tốt trên điện thoại, không cần kéo thả), chạm lại để trả về, bấm Kiểm tra; sai thì Thử lại hoặc Xem đáp án.
 - Tiến độ lưu ở `P.apa = {read:{it,ref,case}, done:{a1,...}}` trong cùng key localStorage. `id` bài thực hành phải ổn định; thêm bài mới thì dùng id mới.
+
+## Mục riêng: Hướng dẫn viết Khóa luận tốt nghiệp (`#kltn`, thêm ngày 06/12/2026)
+
+- Chỉ tổng hợp kiến thức, không có quiz và không lưu tiến độ. Thẻ thứ hai trong mục “Kỹ năng học thuật” ở trang chủ.
+- Nguồn: buổi phổ biến thực hiện KLTN K29 (30/10/2026, Th.S Trần Ngọc Anh Vũ) và đề cương chi tiết học phần Khóa luận tốt nghiệp 71BATH40676 (bản 16/10/2026), theo QĐ 1526/QĐ-ĐHVL-ĐT và QĐ 983/QĐ-ĐHVL-ĐT.
+- 9 tab: Tổng quan (sơ đồ bố cục bấm được, lộ trình 8 mốc K29, điều kiện), Chương 1–5, Kết luận & kiến nghị, Tỉ trọng & chấm điểm (thanh 25/25/50, máy tính điểm, 3 rubric dạng mở rộng), Liêm chính & AI.
+- Tỉ trọng dùng **GVHD 25% – phản biện 25% – hội đồng 50%** (bảng 4.4.1, 4.4.2 của đề cương và slide phổ biến). Mục 9.3 của đề cương ghi “30% – 20% – 50%”, mâu thuẫn; đã báo giảng viên.
+- Dữ liệu trong `index.html`:
+  - `const RUB = [{id, name, w, when, crit:[[tiêu chí, trọng số %, Tốt, Khá, Trung bình, Yếu]], after}]` và `const LEV` (4 mức điểm).
+  - `const KL = {note, tabs:[...]}`. Mỗi tab: `id, label, title?, role?, intro`, tùy chọn `stack` (sơ đồ bố cục), `steps` (lộ trình), `weights:true` (thanh tỉ trọng, máy tính, rubric), `outline` (mục cần có), `rubric` [[người chấm, tiêu chí, %]], `figs` (dùng chung `fig()`), `blocks` (dùng chung `apaBlock`, thêm `link:[href, nhãn]`), `table`, `errs` [[chưa đúng, nên viết]].
+- Mốc thời gian là của K29. Khóa sau cần cập nhật `steps` trong tab `tq` và dòng `KL.note`.
 
 ## Thiết kế
 
