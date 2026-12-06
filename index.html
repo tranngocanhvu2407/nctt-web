@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập Nghiên cứu truyền thông</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: friendly, focused, no clutter
+   IDEA an "on air" study booklet: red broadcast signal band over index cards
+   PICTURE the working study map itself; Lasswell chain in the band
+   COLOUR white / near-black, signal red #d13b23 dominant, sky #dcebff support, ink accent
+   TYPE Be Vietnam Pro 800 + Be Vietnam Pro (full Vietnamese diacritics)
+   LAYOUT red band: title left, progress dial right; chapter rows full width; stacks under 700px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#151515,#f2f2f2);--mute:light-dark(#585858,#ababab);--line:light-dark(#e2e2e2,#2f2f2f);--card:light-dark(#f5f5f3,#1c1c1c);--sky:light-dark(#dcebff,#18232f);--skyink:light-dark(#0b3a6f,#a9cdf5);--red:#d13b23;--ok:light-dark(#17703f,#62d394);--okbg:light-dark(#e6f6ec,#11301f);--bad:light-dark(#b42318,#ff8a80);--badbg:light-dark(#fdeae8,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--skyink);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.mute{color:var(--mute)}.center{text-align:center}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800}
+.hero p{max-width:58ch;margin:14px 0 0;font-size:17px}
+.chain{display:flex;flex-wrap:wrap;gap:8px 0;margin:24px 0 0;padding:0;list-style:none}
+.chain li{display:flex;align-items:center;font-weight:600;font-size:14px}
+.chain span{background:#fff;color:var(--red);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.chain li+li::before{content:"";width:14px;height:2px;background:#fff}
+.hero .cap{font-size:14px;margin-top:8px;opacity:.92}
+.dial{background:rgba(0,0,0,.2);border-radius:16px;padding:20px}
+.dial b{display:block;font-size:clamp(52px,7vw,76px);font-weight:800;line-height:1;margin-top:4px}
+.meter{height:10px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden;margin:14px 0}
+.meter i{display:block;height:100%;background:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+.stats strong{font-size:20px}
+.sec{font-size:28px;margin:0 0 6px}
+.note{font-size:14px;color:var(--mute);margin:0 0 18px}
+.chs{display:grid;gap:14px}
+a.ch,a.tile{color:inherit;text-decoration:none}
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 22px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .15s}
+.ch:hover{border-color:var(--ink)}
+.ch .no{font-size:48px;font-weight:800;color:var(--red);line-height:1;width:1.1em}
+.ch h2{font-size:23px}
+.ch p{margin:6px 0 0}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.parts span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.parts span.done{background:var(--sky);color:var(--skyink);border-color:transparent}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.exam-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.tile{display:block;padding:22px;border-radius:16px;background:var(--sky);color:var(--skyink)}
+.tile.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+a.tile:hover{outline:2px solid var(--skyink)}
+.tile h2{font-size:22px}
+.tile p{margin:8px 0 16px}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.ig>div{border:1.5px solid var(--line);border-radius:14px;padding:18px 20px}
+.ig h3{font-size:18px;margin-bottom:6px}
+.ig p{margin:0}
+.wbar{display:flex;height:36px;border-radius:8px;overflow:hidden;margin:8px 0 10px;font-size:14px;font-weight:600}
+.wbar i{display:grid;place-items:center;font-style:normal}
+.wbar i:nth-child(1){background:var(--sky);color:var(--skyink)}
+.wbar i:nth-child(2){background:var(--skyink);color:var(--bg)}
+.wbar i:nth-child(3){background:var(--red);color:#fff}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+@media(max-width:800px){.ig{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr);gap:10px}.ch .no{font-size:32px}.exam-row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.top{background:var(--red);color:#fff;padding:12px max(5vw,16px) 0}
+.top.solo{padding-bottom:22px}
+.top a{color:#fff;font-weight:600;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.top h1{font-size:clamp(26px,4vw,40px);font-weight:800;margin:2px 0 14px}
+.top.solo h1{margin-bottom:0}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:0;background:transparent;color:#fff;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;min-height:44px}
+.tabs button:hover{background:rgba(255,255,255,.14)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.figw{margin:0 0 36px}
+.figw h2{font-size:24px;margin-bottom:6px}
+.figw figcaption p{margin:0 0 18px}
+.route{display:grid}
+.route div{text-align:center;font-size:14px;font-weight:600;padding:0 4px;position:relative}
+.route div::before{content:"";position:absolute;top:22px;left:0;right:0;height:4px;background:var(--red)}
+.route div:first-child::before{left:50%}
+.route div:last-child::before{right:50%}
+.route b{position:relative;display:grid;place-items:center;width:48px;height:48px;margin:0 auto 8px;border-radius:50%;background:var(--red);color:#fff;font-size:18px;box-shadow:0 0 0 5px var(--bg)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.ladder div{min-height:var(--h);background:var(--sky);color:var(--skyink);border-radius:12px 12px 0 0;padding:14px;border-bottom:5px solid var(--red)}
+.ladder b{display:block;font-size:18px}
+.ladder small{display:block;font-size:13px;margin-top:4px;line-height:1.45}
+.funnel{display:grid;gap:8px}
+.funnel div{background:var(--sky);color:var(--skyink);border-radius:12px;padding:12px 18px;margin-inline-start:calc(var(--i) * 6%)}
+.funnel div:last-child{background:var(--red);color:#fff}
+.funnel b{display:block}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--card);font-weight:600}
+.tbl td:first-child{font-weight:600}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cg article{border:1.5px solid var(--line);border-radius:14px;padding:20px}
+.cg h3{font-size:20px;margin-bottom:8px}
+.cg p{margin:0}
+.cg dl{margin:10px 0 0}
+.cg dt{font-weight:600;margin-top:10px}
+.cg dd{margin:0;color:var(--mute)}
+.done-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)!important}.route div{display:flex;align-items:center;gap:14px;text-align:left;padding:6px 0}.route b{margin:0;flex:none}.route div::before{top:0;bottom:0;left:22px;right:auto;width:4px;height:auto}.route div:first-child::before{top:50%;left:22px}.route div:last-child::before{top:0;bottom:50%;right:auto}.ladder{grid-template-columns:minmax(0,1fr)}.ladder div{min-height:0;border-radius:12px}.funnel div{margin-inline-start:calc(var(--i) * 10px)}.cg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tbl{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:400}}
+</style>
+<style>
+.fchead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 16px;max-width:720px;margin:0 auto 12px;font-size:14px;color:var(--mute)}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--red)}
+.fc{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;max-width:720px;min-height:290px;margin:0 auto;padding:32px;border-radius:20px;border:0;background:var(--sky);color:var(--skyink);box-shadow:0 6px 0 var(--red);animation:pop .22s ease-out}
+.fc.back{background:var(--ink);color:var(--bg)}
+.fc .term{font-size:clamp(28px,4.4vw,44px);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.fc .def{font-size:19px;max-width:52ch;line-height:1.5}
+.fc .hint{font-size:13px;opacity:.75;margin-top:16px}
+@keyframes pop{from{transform:scale(.97);opacity:.5}}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.k{background:var(--red)}
+.dots i.cur{outline:2px solid var(--ink);outline-offset:2px}
+.qbox{max-width:780px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.q{font-size:clamp(20px,2.6vw,25px);font-weight:600;line-height:1.38;letter-spacing:0;margin:18px 0 0}
+.opts{display:grid;gap:10px;margin:20px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 16px;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt kbd{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--card);font-family:inherit;font-weight:600;font-size:14px}
+.opt span{padding-top:2px}
+.opt em{font-style:normal;font-weight:600;font-size:14px;margin-left:6px;white-space:nowrap}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok em{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad em{color:var(--bad)}
+.opt.sel{border-color:var(--skyink);background:var(--sky);color:var(--skyink)}
+.fb{padding:16px 18px;border-radius:12px;border:1.5px solid var(--ok);background:var(--okbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb b{display:block;margin-bottom:4px}
+.score{font-size:clamp(56px,9vw,88px);font-weight:800;color:var(--red);line-height:1;margin:6px 0 10px}
+.rev{display:grid;gap:12px;margin-top:22px;text-align:left}
+.rev article{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
+.rev h3{font-size:17px;line-height:1.45;letter-spacing:0;font-weight:600;margin:4px 0 8px}
+.rev p{margin:4px 0}
+.tag{font-size:13px;font-weight:600}.tag.yes{color:var(--ok)}.tag.no{color:var(--bad)}
+.cases{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:28px;align-items:start}
+.clist{display:grid;gap:8px}
+.clist button{text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+.clist button[aria-current=true]{border-color:var(--red);background:var(--card)}
+.clist small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.ctx{background:var(--sky);color:var(--skyink);padding:18px 20px;border-radius:14px;margin-bottom:16px}
+.ctx h2{font-size:22px;margin-bottom:6px}.ctx p{margin:0}
+.steps{display:flex;gap:6px;margin-bottom:10px}
+.steps i{flex:1;height:6px;border-radius:6px;background:var(--line)}.steps i.on{background:var(--red)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:24px;color:var(--red);white-space:nowrap}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.qnav button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
+.qnav button.a{background:var(--sky);color:var(--skyink);border-color:transparent}
+.qnav button.cur{border-color:var(--ink)}
+.resgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center;margin-bottom:32px}
+.resgrid h3{font-size:20px}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:12px;align-items:center;margin-top:12px;font-size:15px}
+.brow .bar{margin:0}.brow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.empty{text-align:center;max-width:620px;margin:0 auto;padding:30px 0}
+.empty h2{font-size:26px}
+@media(max-width:800px){.cases{grid-template-columns:minmax(0,1fr)}.resgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="app"><header class="hero band"><div class="wrap"><div><h1>Nghiên cứu truyền thông</h1><p>Đang tải bài học…</p></div></div></header></div>
+<script>
+{
+const D={chapters:[
+{id:"c1",no:"1",sh:"Chương 1",title:"Tổng quan nghiên cứu truyền thông",short:"Truyền thông và truyền thông đại chúng, nghiên cứu khoa học, hai trường phái, các mô hình truyền thông, quy trình nghiên cứu và chiến lược tìm kiếm tài liệu.",
+figs:[{type:"route",title:"Quy trình nghiên cứu truyền thông",cap:"Sáu giai đoạn từ vấn đề đến báo cáo. Thiết kế nghiên cứu là nơi chọn phương pháp, nguồn dữ liệu, công cụ, cách chọn mẫu và cách phân tích.",items:["Xác định vấn đề","Cơ sở khoa học","Thiết kế nghiên cứu","Thực hiện nghiên cứu","Kết luận","Viết báo cáo"]}],
+summary:[
+{h:"Truyền thông và truyền thông đại chúng",p:"Truyền thông là quá trình liên tục trao đổi thông tin, kiến thức, tư tưởng, tình cảm giữa hai hoặc nhiều người nhằm tăng hiểu biết lẫn nhau, thay đổi nhận thức, tiến tới điều chỉnh hành vi và thái độ (Nguyễn & Đỗ, 2018). Truyền thông đại chúng chuyển giao thông tin phổ biến một cách rộng rãi, công khai qua báo, tạp chí, phát thanh, truyền hình, Internet… đến đông đảo công chúng (Vũ, 2020).",terms:[["Ba nhóm đối tượng","Nhà nước – người dân; doanh nghiệp – khách hàng; công chúng – công chúng (cá nhân, KOL, tổ chức cộng đồng)."],["Đích tác động","Nhận thức → thái độ → hành vi của đối tượng mục tiêu."]]},
+{h:"Nghiên cứu khoa học",p:"Là quá trình vận dụng ý tưởng, nguyên lý và phương pháp khoa học để tìm ra kiến thức mới nhằm mô tả, giải thích hay dự báo sự vật, hiện tượng. Quá trình đi từ dữ liệu → thông tin (kết quả phân tích) → kiến thức (thảo luận, hàm ý ứng dụng).",terms:[["Theo mục đích","Cơ bản (hàn lâm): mở rộng tri thức, làm nền cho nghiên cứu ứng dụng. Ứng dụng: giải quyết vấn đề thực tiễn, hỗ trợ ra quyết định."],["Theo cách tiếp cận","Diễn dịch: lý thuyết → giả thuyết → kiểm định (gắn với định lượng). Quy nạp: quan sát → tìm mẫu hình → tổng quát hóa (gắn với định tính)."],["Theo chức năng","Mô tả, giải thích, dự báo, phát triển."]]},
+{h:"Định tính, định lượng và hỗn hợp",p:"Ba cách tiếp cận khác nhau ở mục đích và loại dữ liệu.",terms:[["Định tính","Xây dựng, bổ sung lý thuyết; mô tả, đào sâu đặc điểm và hành vi con người; nhấn mạnh từ ngữ."],["Định lượng","Kiểm định lý thuyết; giải thích quan hệ giữa các biến bằng thống kê; nhấn mạnh con số."],["Hỗn hợp","Kết hợp cả hai để vừa làm rõ bản chất hiện tượng, vừa mô tả chi tiết mối quan hệ và ý nghĩa của chúng."]]},
+{h:"Nghiên cứu truyền thông và hai trường phái",p:"Nghiên cứu truyền thông là bộ môn liên ngành trong khoa học xã hội, nghiên cứu bản chất và hiệu quả của truyền thông đối với cá nhân và xã hội, phân tích nội dung và biểu hiện truyền thông (Vũ, 2020).",terms:[["Trường phái quá trình","Truyền thông là sự truyền đi của thông điệp. Nghiên cứu liên quan con người: tác động của thông điệp đến nhận thức, thái độ, hành vi. Ví dụ: các yếu tố ảnh hưởng đến ý định mua mỹ phẩm thuần chay của Gen Z."],["Trường phái ký hiệu học","Truyền thông là quá trình sản xuất và trao đổi ý nghĩa. Nghiên cứu liên quan nội dung: ý nghĩa chứa trong văn bản truyền thông, thường dùng phân tích nội dung. Ví dụ: phân tích nội dung video về béo phì trên YouTube."]]},
+{h:"Các mô hình truyền thông",p:"Hai mô hình nền tảng thường dùng để xác định hướng nghiên cứu.",terms:[["Lasswell (1948)","Ai – nói gì – qua kênh nào – đến với ai – với tác động gì."],["Shannon & Weaver (1949)","Người gửi → mã hóa → kênh → giải mã → người nhận, có nhiễu và phản hồi."],["Ba đặc tính của nguồn phát","Tin cậy (chuyên môn, trung thực, năng lực), thu hút (hấp dẫn, quen thuộc, tương đồng), giám sát (uy quyền, quyền lực, kiểm soát)."]]},
+{h:"Tính mới và yêu cầu của đề tài",p:"Tính mới có thể đến từ: mối quan hệ mới, mức độ tác động khác nghiên cứu trước, hướng tác động mới, cách giải thích mới, khái niệm mới, thang đo mới, mẫu nghiên cứu mới, hoặc phương pháp mới trên dữ liệu cũ (Phạm Hiệp & cộng sự, 2022). Một đề tài tốt có phạm vi phù hợp, giá trị thông tin, độ tin cậy, tính khách quan và tính ứng dụng."},
+{h:"Chiến lược tìm kiếm tài liệu",p:"Search strategy là cách xây dựng chuỗi từ khóa và toán tử logic có hệ thống để tìm đúng tài liệu khoa học.",terms:[["Năm bước","Tách đề tài thành 2–3 nhóm khái niệm → liệt kê từ đồng nghĩa → nối từ đồng nghĩa trong nhóm bằng OR → nối các nhóm bằng AND → tinh chỉnh, dùng NOT để lọc nhiễu."],["Toán tử","AND thu hẹp (phải có cả hai), OR mở rộng (có ít nhất một), NOT loại bỏ; ngoặc kép tìm cụm chính xác; ngoặc đơn nhóm các từ nối bằng OR."],["Nguyên tắc","Từ lõi đến mở rộng; từ ít đến nhiều; mỗi lần chỉ thay 1–2 yếu tố; lưu và so sánh nhiều phương án tìm."]]},
+{h:"Cấu trúc báo cáo",p:"Khóa luận: Chương 1 Mở đầu → Chương 2 Tổng quan nghiên cứu → Chương 3 Cơ sở lý thuyết → Chương 4 Phương pháp nghiên cứu → Chương 5 Kết quả và thảo luận → Kết luận và kiến nghị. Bài báo khoa học: Introduction, Literature review, Theoretical framework, Methodology, Results, Discussion & conclusions."}],
+cards:[["Truyền thông đại chúng","Quá trình chuyển giao thông tin phổ biến một cách rộng rãi, công khai qua báo, phát thanh, truyền hình, Internet… đến đông đảo công chúng (Vũ, 2020)."],["Nghiên cứu cơ bản (hàn lâm)","Mở rộng kho tri thức, trả lời về bản chất lý thuyết; làm nền tảng cho nghiên cứu ứng dụng."],["Nghiên cứu ứng dụng","Giải quyết vấn đề thực tiễn, hỗ trợ ra quyết định; ví dụ tác động của influencer đến quyết định mua hàng."],["Tiếp cận diễn dịch","Lý thuyết → phát biểu giả thuyết → thu thập dữ liệu → chấp nhận hoặc bác bỏ giả thuyết; gắn với định lượng."],["Tiếp cận quy nạp","Quan sát thực tế → tìm mẫu hình → tổng quát hóa thành lý thuyết; gắn với định tính."],["Trường phái quá trình","Xem truyền thông là sự truyền đi của thông điệp; nghiên cứu tác động đến nhận thức, thái độ, hành vi con người."],["Trường phái ký hiệu học","Xem truyền thông là sản xuất và trao đổi ý nghĩa; nghiên cứu ý nghĩa của nội dung văn bản truyền thông."],["Mô hình Shannon & Weaver","Người gửi → mã hóa → kênh → giải mã → người nhận, kèm nhiễu và phản hồi."],["Toán tử OR","Mở rộng kết quả: lấy tài liệu chứa ít nhất một từ khóa; dùng cho các từ đồng nghĩa."],["Toán tử AND","Thu hẹp kết quả: chỉ lấy tài liệu chứa đồng thời các từ khóa."]],
+quiz:[
+{q:"Theo Nguyễn & Đỗ (2018), quá trình truyền thông hướng tới điều gì?",o:["Phát tán thông tin đến càng nhiều người càng tốt","Tăng hiểu biết lẫn nhau, thay đổi nhận thức, tiến tới điều chỉnh hành vi và thái độ","Quảng bá sản phẩm của doanh nghiệp","Ghi lại các sự kiện thời sự"],a:1,why:"Định nghĩa nhấn mạnh truyền thông là trao đổi liên tục nhằm tăng hiểu biết, thay đổi nhận thức và điều chỉnh hành vi, thái độ phù hợp."},
+{q:"Thành tố “To whom” trong mô hình Lasswell chỉ điều gì?",o:["Người truyền thông","Thông điệp","Kênh truyền thông","Công chúng nhận thông điệp"],a:3,why:"To whom là đối tượng mục tiêu. Who là người truyền thông, Says what là thông điệp, In which channel là kênh."},
+{q:"Đề tài “Phân tích nội dung quảng cáo thực phẩm trên truyền hình dành cho người lớn và trẻ em ở Nam Phi” thuộc trường phái nào?",o:["Trường phái quá trình","Trường phái ký hiệu học","Cả hai trường phái","Không thuộc trường phái nào"],a:1,why:"Đề tài tập trung vào ý nghĩa nội dung văn bản truyền thông (quảng cáo), nên thuộc trường phái ký hiệu học."},
+{q:"Đề tài “Các yếu tố ảnh hưởng đến ý định mua mỹ phẩm thuần chay của người tiêu dùng thế hệ Z” thuộc trường phái nào?",o:["Trường phái quá trình","Trường phái ký hiệu học","Trường phái kiến tạo","Trường phái lãng mạn"],a:0,why:"Đề tài xem xét tác động đến ý định, hành vi của con người, nên thuộc trường phái quá trình."},
+{q:"Cách tiếp cận nào bắt đầu từ lý thuyết, phát biểu giả thuyết rồi thu thập dữ liệu để chấp nhận hoặc bác bỏ?",o:["Quy nạp","Diễn dịch","Dân tộc học","Lý thuyết nền (grounded theory)"],a:1,why:"Diễn dịch đi từ lý thuyết đến kiểm định, thường gắn với định lượng. Quy nạp đi từ quan sát đến tổng quát hóa."},
+{q:"Nhận định nào đúng về nghiên cứu định tính?",o:["Chủ yếu dùng để kiểm định lý thuyết","Nhấn mạnh việc đo lường bằng con số","Mô tả, giải thích, đào sâu đặc điểm và hành vi con người, nhấn mạnh từ ngữ","Luôn cần mẫu lớn để khái quát hóa"],a:2,why:"Định tính dùng để xây dựng, bổ sung lý thuyết và đào sâu; các phương án còn lại là đặc điểm của định lượng."},
+{q:"Trong mô hình Shannon & Weaver, yếu tố nào làm sai lệch thông điệp trên đường truyền?",o:["Phản hồi","Nhiễu","Giải mã","Người nhận"],a:1,why:"Nhiễu (noise) gây sai lệch thông điệp; phản hồi (feedback) là phản ứng của người nhận gửi ngược lại người gửi."},
+{q:"Một KOL được người xem tin vì có chuyên môn và trung thực. Đây là đặc tính nào của nguồn phát?",o:["Tin cậy","Thu hút","Giám sát","Phản hồi"],a:0,why:"Chuyên môn và trung thực tạo sự tin cậy. Thu hút đến từ sự hấp dẫn, quen thuộc, tương đồng; giám sát đến từ uy quyền, quyền lực."},
+{q:"Chuỗi tìm kiếm nào đúng nguyên tắc: từ đồng nghĩa nối bằng OR trong nhóm, các nhóm nối bằng AND?",o:["\"social media\" OR \"mental health\" OR youth","\"social media\" AND (youth OR adolescents OR \"young adults\")","social media AND OR mental health","(\"social media\" AND SNS) OR youth"],a:1,why:"Các từ đồng nghĩa của cùng một khái niệm nối bằng OR trong ngoặc đơn; các nhóm khái niệm khác nhau nối bằng AND."},
+{q:"Kết quả tìm kiếm lẫn quá nhiều tài liệu về marketing không liên quan. Nên làm gì?",o:["Thêm từ đồng nghĩa bằng OR","Thêm NOT marketing để loại bỏ","Bỏ dấu ngoặc kép","Chuyển sang tìm bằng tiếng Việt"],a:1,why:"NOT (hoặc dấu trừ) loại các kết quả chứa từ gây nhiễu. Thêm OR sẽ làm kết quả còn rộng hơn."},
+{q:"Kết quả của một nghiên cứu khoa học trải qua chuỗi chuyển hóa nào?",o:["Thông tin → dữ liệu → kiến thức","Dữ liệu → thông tin → kiến thức","Kiến thức → dữ liệu → thông tin","Dữ liệu → kiến thức → thông tin"],a:1,why:"Thu thập dữ liệu, phân tích thành kết quả (thông tin), rồi đặt vào bối cảnh để thảo luận và đề xuất hàm ý (kiến thức)."}],
+cases:[
+{title:"Phân loại đề tài của nhóm",ctx:"Nhóm bạn đề xuất đề tài: “Tác động của người nổi tiếng livestream bán hàng trên TikTok đến quyết định mua hàng của Gen Z trong lĩnh vực thời trang tại TP. HCM”.",wrap:"Xác định đúng trường phái, mục đích và cách tiếp cận giúp nhóm chọn phương pháp nhất quán ngay từ đầu.",
+steps:[
+{q:"Đề tài này thuộc trường phái nào?",o:[{t:"Trường phái quá trình",ok:true,fb:"Đề tài xem xét tác động của nguồn phát (người nổi tiếng) đến hành vi (quyết định mua) của con người."},{t:"Trường phái ký hiệu học",ok:false,fb:"Ký hiệu học tập trung vào ý nghĩa nội dung văn bản; đề tài này đo tác động lên con người."}]},
+{q:"Xét theo mục đích sử dụng, đây là loại nghiên cứu nào?",o:[{t:"Nghiên cứu ứng dụng",ok:true,fb:"Kết quả giúp nhãn hàng ra quyết định về livestream, tức giải quyết vấn đề thực tiễn."},{t:"Nghiên cứu cơ bản (hàn lâm)",ok:false,fb:"Nghiên cứu cơ bản hướng đến phát triển lý thuyết, ví dụ lý thuyết về quản trị influencer."}]},
+{q:"Nếu nhóm dùng lý thuyết có sẵn để đặt giả thuyết rồi khảo sát để kiểm định, nhóm đang theo cách tiếp cận nào?",o:[{t:"Diễn dịch, nghiên cứu định lượng",ok:true,fb:"Đi từ lý thuyết đến giả thuyết rồi kiểm định bằng dữ liệu là diễn dịch."},{t:"Quy nạp, nghiên cứu định tính",ok:false,fb:"Quy nạp đi từ quan sát để xây dựng lý thuyết, không bắt đầu bằng giả thuyết có sẵn."},{t:"Phương pháp hỗn hợp",ok:false,fb:"Hỗn hợp cần kết hợp cả định tính và định lượng; ở đây nhóm chỉ kiểm định giả thuyết bằng khảo sát."}]}]},
+{title:"Tìm 20 tài liệu cho đề tài",ctx:"Đề tài về mạng xã hội và sức khỏe tinh thần của người trẻ. Tìm bằng từ khóa tiếng Anh trên Google Scholar ra gần 5 triệu kết quả.",wrap:"Tìm kiếm có chiến lược: tách khái niệm, mở rộng bằng OR, thu hẹp bằng AND, lọc nhiễu bằng NOT và so sánh nhiều phương án.",
+steps:[
+{q:"Bước đầu tiên của search strategy là gì?",o:[{t:"Tách đề tài thành 2–3 nhóm khái niệm: social media, mental health, young people",ok:true,fb:"Mỗi nhóm thường ứng với biến độc lập, biến phụ thuộc và đối tượng nghiên cứu."},{t:"Gõ nguyên tên đề tài vào ô tìm kiếm",ok:false,fb:"Một câu dài cho kết quả thiếu chính xác và khó kiểm soát."},{t:"Chỉ đọc 20 kết quả đầu tiên",ok:false,fb:"Kết quả đầu chưa chắc là tài liệu liên quan và uy tín nhất."}]},
+{q:"Với nhóm khái niệm “young people”, nên viết như thế nào?",o:[{t:"\"young people\" AND youth AND adolescents",ok:false,fb:"AND bắt tài liệu phải chứa tất cả các từ, làm mất nhiều tài liệu phù hợp."},{t:"(\"young people\" OR youth OR adolescents OR \"young adults\")",ok:true,fb:"Các từ đồng nghĩa nối bằng OR trong ngoặc đơn để mở rộng phạm vi."},{t:"young people NOT youth",ok:false,fb:"NOT sẽ loại bỏ chính những tài liệu cần tìm."}]},
+{q:"Kết quả vẫn quá rộng. Theo nguyên tắc tuần tự, nên làm gì tiếp?",o:[{t:"Thay toàn bộ từ khóa cùng lúc",ok:false,fb:"Mỗi lần chỉ nên thay 1–2 yếu tố để biết thay đổi nào tạo ra khác biệt."},{t:"Bắt đầu hẹp với từ khóa lõi, mở rộng dần và tạo nhiều phương án tìm để so sánh",ok:true,fb:"Đây là nguyên tắc “từ lõi đến mở rộng” và “so sánh phương án”."},{t:"Gộp mọi từ đồng nghĩa vào một chuỗi thật dài",ok:false,fb:"Chuỗi quá dài nặng nề và trả về nhiều kết quả không liên quan."}]}]}]},
+
+{id:"c2",no:"2",sh:"Chương 2",title:"Xác định vấn đề nghiên cứu truyền thông",short:"Từ ý tưởng đến vấn đề nghiên cứu, khoảng trống nghiên cứu, tên đề tài, mục tiêu, câu hỏi, đối tượng và phạm vi nghiên cứu.",
+figs:[{type:"funnel",title:"Từ ý tưởng đến đề tài: đi từ rộng đến hẹp",cap:"Ví dụ trong bài giảng: thu hẹp chủ đề khủng hoảng truyền thông thành một đề tài khóa luận.",items:[["Lĩnh vực","Khủng hoảng truyền thông"],["Chuyên ngành","Các yếu tố khủng hoảng truyền thông thương hiệu"],["Khía cạnh cụ thể","Các yếu tố khủng hoảng truyền thông thương hiệu tác động đến ý định mua hàng"],["Tên đề tài","Tác động của các yếu tố khủng hoảng truyền thông thương hiệu đến ý định mua hàng của người tiêu dùng trẻ trong ngành hàng mì ăn liền tại TP. HCM"]]}],
+summary:[
+{h:"Ý tưởng, vấn đề, đề tài",p:"Ý tưởng nghiên cứu là điểm khởi đầu, có thể còn mơ hồ. Vấn đề nghiên cứu cụ thể hóa ý tưởng thành câu hỏi khoa học cần giải quyết. Đề tài là cách diễn đạt chính thức, rõ ràng của vấn đề.",terms:[["Ví dụ","Ý tưởng: quảng cáo TikTok ảnh hưởng mạnh đến giới trẻ → Vấn đề: TikTok ảnh hưởng thế nào đến thái độ và ý định mua của sinh viên? → Đề tài: Ảnh hưởng của quảng cáo trên TikTok đến ý định mua hàng của sinh viên Trường X."],["Bốn nguồn ý tưởng","Thực tiễn xã hội và truyền thông; trải nghiệm cá nhân và quan sát nghề nghiệp; khoảng trống nghiên cứu; lý thuyết và mô hình truyền thông."]]},
+{h:"Vấn đề nghiên cứu tốt",p:"Là khó khăn hoặc câu hỏi khoa học nảy sinh từ thực tiễn truyền thông, gắn với khoảng trống hay tranh luận trong lý thuyết. Vấn đề tốt vừa có ý nghĩa thực tiễn, vừa đóng góp cho lý thuyết, và phù hợp năng lực, thời gian của người nghiên cứu.",terms:[["Bốn tiêu chí","Tính thời sự, tính khoa học, tính khả thi (dữ liệu, thời gian, nguồn lực), tính phù hợp với ngành truyền thông."],["Nguyên tắc","Đi từ tổng quát đến cụ thể, từ rộng đến hẹp."]]},
+{h:"Khoảng trống nghiên cứu",p:"Là những câu hỏi chưa được giải đáp hoặc chưa được nghiên cứu đầy đủ. Muốn tìm khoảng trống phải tổng kết được các nghiên cứu liên quan.",terms:[["Evidence gap","Kết quả các nghiên cứu mâu thuẫn nhau."],["Knowledge gap","Kiến thức mong muốn chưa tồn tại."],["Practical-knowledge gap","Thực tiễn nghề nghiệp đi trước hoặc khác với phát hiện nghiên cứu."],["Methodological gap","Phương pháp hiện có chưa đủ tốt, cần cách tiếp cận mới."],["Empirical gap","Lý thuyết, kết quả chưa được kiểm chứng bằng dữ liệu thực tế."],["Theoretical gap","Thiếu áp dụng hoặc phát triển lý thuyết cho vấn đề."],["Population gap","Một nhóm dân số chưa được nghiên cứu hoặc ít được đại diện."]]},
+{h:"Tên đề tài",p:"Một câu trọn vẹn, súc tích, khoa học, hiểu một nghĩa, dùng thuật ngữ chính xác. Tên đề tài phải thể hiện vấn đề, mục tiêu, khách thể và phạm vi nghiên cứu (không gian, thời gian).",terms:[["Công thức","[Động từ hoặc cụm danh từ] + [mối quan hệ, tác động] + [biến phụ thuộc, khách thể] + [địa điểm] + [thời gian]."],["Hai cách mở đầu","Động từ: “Đánh giá vai trò của TikTok trong…”. Danh từ: “Vai trò của TikTok trong…”, “Ảnh hưởng của…”, “Mối quan hệ giữa…”."]]},
+{h:"Mục tiêu và câu hỏi nghiên cứu",p:"Mục tiêu trả lời câu hỏi “nghiên cứu này để làm gì”: mục tiêu tổng quát là phát biểu chung, mục tiêu cụ thể là các việc cần làm để đạt mục tiêu tổng quát. Kết quả nghiên cứu phải nhất quán với mục tiêu.",terms:[["Mục tiêu định lượng","Xác định các yếu tố tác động → xác định chiều tác động → đo mức độ tác động → đề xuất giải pháp."],["Mục tiêu định tính","Phân tích thực trạng, làm rõ nhận thức và sự tiếp nhận, đề xuất giải pháp."],["Câu hỏi nghiên cứu","Là mục tiêu cụ thể viết dưới dạng câu hỏi, mỗi câu ứng với một mục tiêu cụ thể. Câu hỏi nghiên cứu không phải câu hỏi khảo sát."]]},
+{h:"Đối tượng, khách thể, phạm vi",p:"Ba khái niệm hay bị nhầm khi viết đề cương.",terms:[["Đối tượng nghiên cứu","Bản chất của sự vật, hiện tượng cần làm rõ, thể hiện qua các từ khóa chính trong tên đề tài."],["Khách thể nghiên cứu","Nhóm, đơn vị cụ thể mà bạn trực tiếp thu thập dữ liệu (đối tượng khảo sát)."],["Phạm vi nghiên cứu","Giới hạn về quy mô, không gian và thời gian."]]},
+{h:"Viết tính cấp thiết (Introduction)",p:"Đi từ bối cảnh chung đến vấn đề cụ thể; đưa thông tin thực tiễn (báo cáo ngành, xu hướng) và khoa học (nghiên cứu trước); chỉ ra khoảng trống; nêu tầm quan trọng và tính mới; thể hiện mục tiêu, câu hỏi; tính ứng dụng; kết bằng tuyên bố nghiên cứu “Từ những phân tích trên, nghiên cứu này được thực hiện nhằm…”."},
+{h:"Ma trận nghiên cứu",p:"Xác định tên đề tài → liệt kê từ khóa → tìm và phân loại tài liệu theo từ khóa → đọc và lập ma trận (tác giả, năm, không gian, đối tượng khảo sát, phương pháp, biến độc lập, phụ thuộc, trung gian, điều tiết, lý thuyết nền, kết quả, hạn chế, thang đo…) → viết tổng quan và tìm khoảng trống."}],
+cards:[["Ý tưởng nghiên cứu","Ý tưởng ban đầu, có thể còn mơ hồ, rộng hoặc trực giác; là điểm khởi đầu để tìm khoảng trống và nhận dạng vấn đề."],["Khoảng trống nghiên cứu","Câu hỏi, thách thức chưa được giải đáp hoặc chưa được nghiên cứu đầy đủ trong một lĩnh vực."],["Evidence gap","Các nghiên cứu cho kết quả mâu thuẫn nhau, cần nghiên cứu thêm để lý giải."],["Population gap","Một nhóm dân số chưa được nghiên cứu hoặc ít được đại diện, ví dụ thanh niên nông thôn."],["Methodological gap","Phương pháp hiện có chưa đủ tốt; ví dụ trước đây chỉ khảo sát trực tuyến, chưa có phỏng vấn sâu."],["Mục tiêu tổng quát","Phát biểu chung về việc nghiên cứu này để làm gì."],["Mục tiêu cụ thể","Những hành động cụ thể cần thực hiện để đạt mục tiêu tổng quát."],["Câu hỏi nghiên cứu","Mục tiêu cụ thể viết dưới dạng câu hỏi; mỗi câu tương ứng một mục tiêu cụ thể."],["Khách thể nghiên cứu","Nhóm, đơn vị cụ thể mà bạn trực tiếp thu thập dữ liệu (đối tượng khảo sát)."],["Phạm vi nghiên cứu","Giới hạn về quy mô, không gian và thời gian của nghiên cứu."]],
+quiz:[
+{q:"Quan hệ đúng giữa ý tưởng, vấn đề và đề tài nghiên cứu là gì?",o:["Đề tài → ý tưởng → vấn đề","Ý tưởng → vấn đề → đề tài","Vấn đề → đề tài → ý tưởng","Ba khái niệm này giống nhau"],a:1,why:"Ý tưởng xuất phát từ quan sát hay lý thuyết, được cụ thể hóa thành vấn đề khoa học, rồi diễn đạt chính thức thành tên đề tài."},
+{q:"Hai nghiên cứu về tác động của TikTok đến nhận thức xã hội của giới trẻ cho kết quả trái ngược. Đây là loại khoảng trống nào?",o:["Knowledge gap","Evidence gap","Population gap","Theoretical gap"],a:1,why:"Evidence gap (contradictory evidence) xuất hiện khi các kết quả nghiên cứu mâu thuẫn nhau."},
+{q:"Doanh nghiệp ồ ạt dùng KOL marketing nhưng chưa có bằng chứng khoa học về hiệu quả dài hạn. Đây là khoảng trống nào?",o:["Practical-knowledge gap","Methodological gap","Empirical gap","Population gap"],a:0,why:"Thực tiễn nghề nghiệp đi trước nhưng chưa được nghiên cứu bao quát là practical-knowledge gap."},
+{q:"Các nghiên cứu trước chỉ dùng khảo sát trực tuyến, chưa có nghiên cứu phỏng vấn sâu về cùng vấn đề. Đây là khoảng trống nào?",o:["Knowledge gap","Evidence gap","Methodological gap","Theoretical gap"],a:2,why:"Khoảng trống nằm ở phương pháp nghiên cứu, nên là methodological gap."},
+{q:"Trong đề tài “Tác động của các yếu tố khủng hoảng truyền thông thương hiệu đến ý định mua hàng của người tiêu dùng trẻ trong ngành hàng mì ăn liền tại TP. HCM”, khách thể nghiên cứu là gì?",o:["Khủng hoảng truyền thông thương hiệu","Ý định mua hàng","Người tiêu dùng trẻ","Ngành mì ăn liền tại TP. HCM"],a:2,why:"Khách thể là nhóm trực tiếp thu thập dữ liệu: người tiêu dùng trẻ. Ngành hàng và địa điểm là phạm vi nghiên cứu."},
+{q:"Câu nào là câu hỏi nghiên cứu, không phải câu hỏi khảo sát?",o:["Bạn có thường xem livestream bán hàng không?","Bạn bao nhiêu tuổi?","Những yếu tố nào ảnh hưởng đến sự hài lòng của khách hàng tại chuỗi nhà hàng F&B ở TP. HCM?","Bạn đánh giá dịch vụ ở mức mấy điểm?"],a:2,why:"Câu hỏi nghiên cứu cụ thể hóa mục tiêu nghiên cứu; ba câu còn lại là câu hỏi dành cho người trả lời trong bảng hỏi."},
+{q:"Với nghiên cứu định lượng, các mục tiêu cụ thể thường đi theo trình tự nào?",o:["Phân tích thực trạng → làm rõ nhận thức → giải pháp","Xác định yếu tố → xác định chiều tác động → đo mức độ tác động → đề xuất giải pháp","Đề xuất giải pháp → xác định yếu tố → kiểm định","Mô tả mẫu → viết tổng quan → kết luận"],a:1,why:"Đây là cách phát biểu mục tiêu cho nghiên cứu định lượng; phương án đầu dành cho định tính."},
+{q:"Tiêu chí nào KHÔNG thuộc bốn tiêu chí đánh giá vấn đề nghiên cứu?",o:["Tính thời sự","Tính khả thi","Tính phù hợp với ngành truyền thông","Được nhiều người thích trên mạng xã hội"],a:3,why:"Bốn tiêu chí là tính thời sự, tính khoa học, tính khả thi và tính phù hợp với ngành truyền thông."},
+{q:"Tên đề tài cần thể hiện những yếu tố nào?",o:["Chỉ cần vấn đề nghiên cứu","Vấn đề, mục tiêu, khách thể và phạm vi nghiên cứu","Tên tác giả và năm thực hiện","Phương pháp và cỡ mẫu"],a:1,why:"Tên đề tài phải thể hiện vấn đề, mục tiêu, khách thể và phạm vi (không gian, thời gian)."},
+{q:"Phần “Tính cấp thiết của đề tài” nên mở đầu như thế nào?",o:["Nêu ngay mục tiêu và câu hỏi nghiên cứu","Đi từ bối cảnh chung, tổng quát đến vấn đề nghiên cứu cụ thể","Liệt kê tài liệu tham khảo","Trình bày cỡ mẫu"],a:1,why:"Introduction đi từ cái chung đến cái riêng, sau đó mới nêu khoảng trống, mục tiêu và tuyên bố nghiên cứu."}],
+cases:[
+{title:"Từ ý tưởng đến tên đề tài",ctx:"Bạn quan sát một chiến dịch dùng nhân vật AI dẫn livestream bán hàng mà vẫn thu hút nhiều người xem và tương tác.",wrap:"Ý tưởng chỉ thành đề tài khi được thu hẹp, có khoảng trống rõ ràng và tên đề tài thể hiện đủ vấn đề, mục tiêu, khách thể, phạm vi.",
+steps:[
+{q:"Ý tưởng này hình thành từ nguồn nào?",o:[{t:"Trải nghiệm cá nhân và quan sát nghề nghiệp",ok:true,fb:"Bài giảng dùng chính ví dụ livestream AI cho nguồn ý tưởng này."},{t:"Khoảng trống nghiên cứu từ tài liệu",ok:false,fb:"Ý tưởng ở đây đến từ việc quan sát một chiến dịch, chưa phải từ đọc tài liệu."},{t:"Lý thuyết truyền thông",ok:false,fb:"Chưa có lý thuyết nào được dùng làm điểm xuất phát."}]},
+{q:"Để chuyển ý tưởng thành vấn đề nghiên cứu, bạn cần làm gì?",o:[{t:"Đặt ngay một tên đề tài thật dài",ok:false,fb:"Tên đề tài là bước sau, khi vấn đề đã rõ."},{t:"Cụ thể hóa thành câu hỏi khoa học: người tiêu dùng cảm nhận thế nào về độ tin cậy, tính chân thực của livestream do AI dẫn dắt?",ok:true,fb:"Vấn đề nghiên cứu là sự cụ thể hóa ý tưởng thành câu hỏi khoa học cần giải quyết."},{t:"Khảo sát ngay 300 người",ok:false,fb:"Chưa xác định vấn đề và khoảng trống thì chưa biết cần đo gì."}]},
+{q:"Tên đề tài nào đạt yêu cầu nhất?",o:[{t:"Livestream AI",ok:false,fb:"Quá chung, không có mục tiêu, khách thể, phạm vi."},{t:"Tác động của livestream bán hàng do AI dẫn dắt đến niềm tin của người tiêu dùng Gen Z tại TP. HCM",ok:true,fb:"Thể hiện vấn đề (livestream AI), mục tiêu (tác động đến niềm tin), khách thể (Gen Z) và phạm vi (TP. HCM)."},{t:"Tìm hiểu xem AI có tốt hơn con người không?",ok:false,fb:"Đây là câu hỏi mơ hồ, không phải tên đề tài khoa học."}]}]},
+{title:"Viết mục tiêu và câu hỏi nghiên cứu",ctx:"Đề tài định lượng: Tác động của quảng cáo qua mạng xã hội đến ý định lựa chọn khóa học theo mô hình giáo dục STEAM của phụ huynh học sinh tại TP. HCM.",wrap:"Mỗi mục tiêu cụ thể có một câu hỏi nghiên cứu tương ứng, và kết quả cuối cùng được đối chiếu lại với các mục tiêu này.",
+steps:[
+{q:"Mục tiêu cụ thể đầu tiên nên là gì?",o:[{t:"Xác định các yếu tố của quảng cáo qua mạng xã hội tác động đến ý định lựa chọn khóa học STEAM",ok:true,fb:"Với định lượng, bước đầu là xác định các yếu tố tác động."},{t:"Phỏng vấn sâu 10 phụ huynh",ok:false,fb:"Đây là phương pháp thu thập dữ liệu, không phải mục tiêu."},{t:"Gửi lời cảm ơn người tham gia",ok:false,fb:"Đây là một bước trong bảng hỏi, không phải mục tiêu nghiên cứu."}]},
+{q:"Mục tiêu “xác định mức độ tác động của các yếu tố” tương ứng với câu hỏi nghiên cứu nào?",o:[{t:"Mức độ tác động của các yếu tố quảng cáo qua mạng xã hội đến ý định lựa chọn khóa học STEAM như thế nào?",ok:true,fb:"Câu hỏi nghiên cứu là mục tiêu cụ thể viết dưới dạng câu hỏi."},{t:"Anh/chị có con đang học tiểu học không?",ok:false,fb:"Đây là câu hỏi gạn lọc trong bảng hỏi khảo sát."},{t:"Quảng cáo có hay không?",ok:false,fb:"Mơ hồ và không gắn với mục tiêu."}]},
+{q:"Khách thể nghiên cứu của đề tài là ai?",o:[{t:"Quảng cáo qua mạng xã hội",ok:false,fb:"Đây là một phần của đối tượng nghiên cứu (từ khóa chính)."},{t:"Phụ huynh học sinh tại TP. HCM",ok:true,fb:"Đây là nhóm bạn trực tiếp khảo sát."},{t:"Mô hình giáo dục STEAM",ok:false,fb:"Đây là bối cảnh, phạm vi của đề tài."}]}]}]},
+
+{id:"c3",no:"3",sh:"Chương 3",title:"Cơ sở khoa học",short:"Khái niệm, lý thuyết nền tảng, tổng quan tài liệu, khung khái niệm và giả thuyết, trích dẫn và tài liệu tham khảo theo APA.",
+figs:[{type:"route",title:"Quy trình xây dựng cơ sở khoa học",cap:"Khung lý thuyết, tổng quan tài liệu và khung khái niệm kết hợp tạo nền tảng khoa học cho nghiên cứu.",items:["Xác định khái niệm","Tổng quan nghiên cứu trước","Lựa chọn lý thuyết","Thiết lập khung lý thuyết","Xây dựng mô hình nghiên cứu"]}],
+summary:[
+{h:"Cơ sở khoa học là gì",p:"Là những khái niệm, lý thuyết được dùng làm căn cứ cho nghiên cứu, giúp nghiên cứu có định hướng, hợp lý và đáng tin cậy.",terms:[["Khung lý thuyết","Khái niệm then chốt và lý thuyết, mô hình nền tảng."],["Tổng quan tài liệu","Đọc, tóm tắt, đánh giá nghiên cứu trước, xác định khoảng trống."],["Khung khái niệm","Biểu diễn mối quan hệ giữa các biến trong nghiên cứu hiện tại."]]},
+{h:"Khái niệm (concept)",p:"Ý tưởng, từ hoặc cụm từ mô tả một đối tượng, hiện tượng; giúp chuẩn hóa cách hiểu. Vai trò: xác định phạm vi, tạo cơ sở xây dựng lý thuyết, chuẩn hóa ngôn ngữ học thuật, hỗ trợ đo lường.",terms:[["Hai loại","Khái niệm có sẵn (social media, mental health) và khái niệm do nhà nghiên cứu xác định cho bối cảnh riêng."],["Công thức viết","Theo tác giả 1 (năm), A là… Ngoài ra, A còn được hiểu là… (tác giả 2, năm). Bên cạnh đó, theo tác giả 3 (năm)… Từ các khái niệm trên, đề tài sử dụng góc nhìn của tác giả (năm), theo đó A là…"],["Lưu ý","Trình bày theo thứ tự thời gian, có từ nối, đúc kết một khái niệm gắn với đề tài và giữ nhất quán xuyên suốt bài."]]},
+{h:"Lý thuyết nền tảng",p:"Lý thuyết là hệ thống khái niệm, biến số liên kết để mô tả, giải thích, dự đoán hiện tượng (Creswell, 2014; Neuman, 2014). Lý thuyết nền là lý thuyết liên quan trực tiếp đến vấn đề, được chọn để giải thích các mối quan hệ trong đề tài.",terms:[["TPB (Ajzen, 1991)","Thái độ, chuẩn mực chủ quan và kiểm soát hành vi nhận thức → ý định → hành vi; kiểm soát hành vi nhận thức cũng có thể tác động trực tiếp đến hành vi."],["U&G (Sử dụng và Hài lòng)","Người dùng chủ động chọn phương tiện truyền thông để đáp ứng nhu cầu và đạt sự hài lòng."],["Ba bước viết","Giới thiệu lý thuyết (tên, tác giả, năm, ý nghĩa) → minh chứng 2–4 nghiên cứu đã áp dụng → biện luận sự liên quan với đề tài."]]},
+{h:"Tổng quan tài liệu (Literature review)",p:"Thu thập, tổng hợp, phân tích có hệ thống các nghiên cứu trước để biết vấn đề đã được nghiên cứu tới đâu, tìm khoảng trống và định hình câu hỏi, mô hình.",terms:[["Cách viết","Đi theo thời gian; nhóm thành 2–4 chủ đề chính; so sánh các nghiên cứu (giống, khác, xu hướng) chứ không chỉ liệt kê; tổng kết phương pháp, lý thuyết phổ biến; biện luận khoảng trống."],["Bảng tóm tắt","Author – Year – Country – Theory/Method – Key findings – Limitations."]]},
+{h:"Khung khái niệm và giả thuyết",p:"Khung khái niệm (mô hình nghiên cứu) là sơ đồ thể hiện các biến và mối quan hệ giả định, luôn kèm phần diễn giải bằng lời. Từ khung nghiên cứu, các giả thuyết được đặt ra.",terms:[["Các loại biến","Độc lập (tác động), phụ thuộc (kết quả), trung gian (giải thích cơ chế), điều tiết (thay đổi cường độ hoặc chiều tác động)."],["Giả thuyết","Nhận định sơ bộ, kết quả dự kiến trả lời câu hỏi nghiên cứu; kiểm định là chấp nhận hay bác bỏ. Chiều (+/−) phải dựa trên lý thuyết, nghiên cứu trước và khớp với chiều câu hỏi khảo sát."],["Thang đo","Kế thừa từ nghiên cứu gốc uy tín rồi điều chỉnh văn phong cho bối cảnh đề tài."]]},
+{h:"Trích dẫn và đạo văn",p:"Đạo văn là lấy ý tưởng hoặc từ ngữ của người khác mà không ghi nguồn. Phải trích dẫn khi sao chép nguyên văn hoặc khi diễn đạt lại ý của tác giả.",terms:[["Trích dẫn trực tiếp","Đặt trong ngoặc kép, ghi tác giả, năm và trang: (Shamim & Azam, 2024, p. 15)."],["Trích dẫn gián tiếp","Diễn đạt lại ý, không cần trang: Cheung và Yue (2000) cho rằng… hoặc …(Cheung & Yue, 2000)."],["Hạn chế dùng","Tài liệu không có tác giả, năm; không rõ nguồn gốc; trích dẫn thứ cấp."]]},
+{h:"APA: trích dẫn trong bài",p:"Hai thông tin bắt buộc là họ tác giả và năm xuất bản.",terms:[["1 tác giả","(Họ, Năm): (Nguyễn, 2018); “John R. Smith” → (Smith, 2020)."],["2 tác giả","Trong ngoặc dùng &: (Nguyễn & Trần, 2020); trong câu văn dùng “và”: Nguyễn và Trần (2020)."],["Từ 3 tác giả","Họ tác giả đầu + et al. hoặc cộng sự: (Le et al., 2021)."],["Nhiều nguồn cùng ý","Sắp theo alphabet, cách nhau bằng dấu chấm phẩy: (Hoàng, 2018; Nguyễn, 2019; Trần, 2017)."]]},
+{h:"APA: danh mục tài liệu tham khảo",p:"Bắt đầu trang mới, sắp xếp theo alphabet họ tác giả, thụt lề treo (dòng đầu sát lề, các dòng sau thụt 0,5 inch). Bài báo: Họ, T. T. (Năm). Tên bài. Tên tạp chí, tập(số), trang. DOI. Mọi trích dẫn trong bài phải có trong danh mục. Zotero (miễn phí, mã nguồn mở) giúp tự động tạo trích dẫn và danh mục."}],
+cards:[["Cơ sở khoa học","Những khái niệm, lý thuyết dùng làm căn cứ cho nghiên cứu: khung lý thuyết, tổng quan tài liệu và khung khái niệm."],["Lý thuyết nền tảng","Lý thuyết liên quan trực tiếp đến vấn đề, được chọn để giải thích các mối quan hệ trong đề tài."],["TPB","Thuyết hành vi có kế hoạch (Ajzen, 1991): thái độ, chuẩn mực chủ quan, kiểm soát hành vi nhận thức → ý định → hành vi."],["Chuẩn mực chủ quan","Áp lực xã hội mà cá nhân cảm nhận từ những người quan trọng như bạn bè, gia đình, cộng đồng."],["Kiểm soát hành vi nhận thức","Mức độ một người tin rằng thực hiện hành vi là dễ hay khó (nguồn lực, kỹ năng, điều kiện)."],["Lý thuyết U&G","Người dùng chủ động lựa chọn phương tiện truyền thông để đáp ứng nhu cầu cá nhân và đạt sự hài lòng."],["Khung khái niệm","Sơ đồ các biến và mối quan hệ giả định, kèm diễn giải bằng lời; là nơi đặt ra giả thuyết."],["Biến trung gian","Biến giải thích cơ chế: biến độc lập tác động đến biến phụ thuộc thông qua nó."],["Biến điều tiết","Không giải thích sự biến thiên nhưng làm thay đổi cường độ hoặc chiều của mối quan hệ giữa các biến khác."],["Đạo văn","Lấy ý tưởng hoặc từ ngữ từ một nguồn mà không ghi nhận tác giả."],["Thụt lề treo","Định dạng danh mục APA: dòng đầu sát lề, các dòng sau thụt vào 0,5 inch."]],
+quiz:[
+{q:"Ba thành phần của cơ sở khoa học là gì?",o:["Mục tiêu, câu hỏi, giả thuyết","Khung lý thuyết, tổng quan tài liệu, khung khái niệm","Thang đo, bảng hỏi, mẫu","Khái niệm, phương pháp, kết quả"],a:1,why:"Ba thành phần này kết hợp tạo nền tảng khoa học vững chắc cho nghiên cứu."},
+{q:"Trong TPB, yếu tố nào là tiền đề trực tiếp dẫn đến hành vi?",o:["Thái độ","Chuẩn mực chủ quan","Ý định","Niềm tin"],a:2,why:"Ý định trực tiếp dẫn đến hành vi; thái độ, chuẩn mực chủ quan và kiểm soát hành vi nhận thức tác động lên ý định."},
+{q:"“Bạn bè và gia đình khuyến khích dùng sản phẩm xanh nên tôi có xu hướng làm theo.” Đây là thành phần nào của TPB?",o:["Thái độ","Chuẩn mực chủ quan","Kiểm soát hành vi nhận thức","Hành vi"],a:1,why:"Áp lực, kỳ vọng từ những người quan trọng là chuẩn mực chủ quan."},
+{q:"Lý thuyết nào giải thích việc người dùng chủ động chọn TikTok vì nó đáp ứng nhu cầu giải trí, thông tin của họ?",o:["Tháp nhu cầu Maslow","Lý thuyết Sử dụng và Hài lòng (U&G)","Mô hình Lasswell","Lý thuyết xã hội hóa tài chính gia đình"],a:1,why:"U&G cho rằng cá nhân nhận thức được nhu cầu và chủ động chọn phương tiện truyền thông đáp ứng nhu cầu, đem lại sự hài lòng."},
+{q:"Cách viết tổng quan tài liệu nào đúng hướng dẫn?",o:["Liệt kê lần lượt từng tác giả và kết quả","So sánh các nghiên cứu theo 2–4 chủ đề, chỉ ra điểm giống, khác, xu hướng và biện luận khoảng trống","Chỉ trích dẫn các nghiên cứu ủng hộ giả thuyết","Chép nguyên phần tóm tắt các bài báo"],a:1,why:"Tổng quan không chỉ liệt kê mà phải làm rõ mối liên kết logic giữa các nghiên cứu và chỉ ra khoảng trống."},
+{q:"Biến nào “không giải thích sự biến thiên nhưng làm thay đổi mối quan hệ của các biến khác”?",o:["Biến độc lập","Biến phụ thuộc","Biến trung gian","Biến điều tiết"],a:3,why:"Đây là định nghĩa biến điều tiết trong mô hình I – B – D – M của bài giảng."},
+{q:"Chiều tác động (+/−) của giả thuyết được xác định dựa vào đâu?",o:["Cảm nhận của nhóm nghiên cứu","Lý thuyết nền hoặc các nghiên cứu trước","Ý kiến của người trả lời khảo sát","Kết quả mà doanh nghiệp mong muốn"],a:1,why:"Kỳ vọng chiều tác động phải dựa trên cơ sở lý luận, không phải đánh giá chủ quan, và phải khớp với chiều câu hỏi khảo sát."},
+{q:"Trích dẫn đúng chuẩn APA cho bài của ba tác giả Lê, Trần, Phạm (2021) là:",o:["(Lê, Trần, Phạm, 2021)","(Lê & cộng sự, 2021)","(Lê, 2021)","(2021, Lê et al.)"],a:1,why:"Từ ba tác giả trở lên chỉ ghi họ tác giả đầu kèm “cộng sự” hoặc “et al.”."},
+{q:"Khi trích dẫn hai tác giả trong ngoặc đơn theo APA, dùng ký hiệu nào?",o:["và","&","+","/"],a:1,why:"Trong ngoặc dùng “&”: (Nguyễn & Trần, 2020); trong câu văn dùng “và”: Nguyễn và Trần (2020)."},
+{q:"Trích dẫn trực tiếp (nguyên văn) khác trích dẫn gián tiếp ở điểm nào?",o:["Không cần ghi năm","Đặt trong ngoặc kép và ghi số trang","Không cần ghi tác giả","Chỉ dùng cho sách"],a:1,why:"Trích dẫn nguyên văn đặt trong ngoặc kép và ghi trang, ví dụ (Shamim & Azam, 2024, p. 15). Diễn đạt lại thì không cần trang."},
+{q:"Danh mục tài liệu tham khảo theo APA được sắp xếp như thế nào?",o:["Theo năm xuất bản","Theo thứ tự xuất hiện trong bài","Theo alphabet họ của tác giả","Theo loại tài liệu"],a:2,why:"Danh mục APA sắp theo alphabet họ tác giả và dùng thụt lề treo."}],
+cases:[
+{title:"Viết đoạn khái niệm “Hình ảnh thương hiệu”",ctx:"Nhóm bạn tìm được ba định nghĩa về brand image của ba nhóm tác giả khác nhau và cần viết một đoạn khái niệm cho đề tài.",wrap:"Một đoạn khái niệm tốt trình bày nhiều góc nhìn có trích dẫn, có từ nối, rồi đúc kết một cách hiểu gắn với đề tài và giữ nhất quán.",
+steps:[
+{q:"Nên trình bày ba định nghĩa theo cách nào?",o:[{t:"Theo thứ tự thời gian, mỗi định nghĩa có trích dẫn và từ nối như “Ngoài ra”, “Bên cạnh đó”",ok:true,fb:"Đúng công thức viết khái niệm trong bài giảng."},{t:"Chép nguyên văn cả ba định nghĩa, không ghi nguồn",ok:false,fb:"Không ghi nguồn là đạo văn."},{t:"Chỉ chọn một định nghĩa ngắn nhất",ok:false,fb:"So sánh nhiều quan điểm giúp cơ sở lý thuyết vững chắc và thể hiện khả năng tổng hợp."}]},
+{q:"Câu kết đoạn nên viết thế nào?",o:[{t:"Từ các khái niệm trên, đề tài sử dụng góc nhìn của tác giả X (năm), theo đó hình ảnh thương hiệu trong nghiên cứu này là…",ok:true,fb:"Phải đúc kết khái niệm mình áp dụng và định nghĩa riêng trong phạm vi đề tài."},{t:"Như vậy có rất nhiều định nghĩa khác nhau.",ok:false,fb:"Chưa chọn được cách hiểu dùng cho đề tài."},{t:"Hình ảnh thương hiệu rất quan trọng với doanh nghiệp.",ok:false,fb:"Đây là nhận xét chung, không phải đúc kết khái niệm."}]},
+{q:"Trong toàn bài, khái niệm này nên được dùng thế nào?",o:[{t:"Mỗi chương dùng một định nghĩa khác cho phong phú",ok:false,fb:"Khái niệm phải được dùng nhất quán xuyên suốt bài."},{t:"Giữ nhất quán một cách hiểu, thang đo đo đúng nội hàm khái niệm đã định nghĩa",ok:true,fb:"Khái niệm là cơ sở để phát triển thang đo, nên phải thống nhất."},{t:"Đổi tên khái niệm khi viết bảng hỏi",ok:false,fb:"Đổi tên gây nhầm lẫn và làm thang đo lệch khỏi khái niệm."}]}]},
+{title:"Xây mô hình và giả thuyết",ctx:"Đề tài: Thái độ của người tiêu dùng đối với quảng cáo truyền hình ngành chăm sóc da. Tổng quan cho thấy các yếu tố hay được dùng: tính giải trí, giá trị thông tin, sự tin tưởng, sự không phiền toái, nhân vật nổi tiếng.",wrap:"Mô hình nghiên cứu được kế thừa từ tổng quan; mỗi mũi tên là một giả thuyết có chiều tác động dựa trên cơ sở lý luận.",
+steps:[
+{q:"“Thái độ đối với quảng cáo truyền hình” là biến gì?",o:[{t:"Biến phụ thuộc",ok:true,fb:"Đây là kết quả chịu tác động của năm yếu tố."},{t:"Biến độc lập",ok:false,fb:"Biến độc lập là năm yếu tố tác động."},{t:"Biến điều tiết",ok:false,fb:"Biến điều tiết làm thay đổi một mối quan hệ, không phải kết quả cuối."}]},
+{q:"Giả thuyết H1 viết thế nào là đúng?",o:[{t:"Tính giải trí có ảnh hưởng cùng chiều đến thái độ của người tiêu dùng đối với quảng cáo ngành chăm sóc da qua truyền hình",ok:true,fb:"Nêu rõ biến độc lập, biến phụ thuộc và chiều tác động."},{t:"Quảng cáo nên giải trí hơn",ok:false,fb:"Đây là khuyến nghị, không phải giả thuyết."},{t:"Tính giải trí là gì?",ok:false,fb:"Đây là câu hỏi về khái niệm, không phải giả thuyết."}]},
+{q:"Vì sao nhóm kỳ vọng chiều (+) cho tính giải trí?",o:[{t:"Vì nhóm thấy quảng cáo vui thì thích",ok:false,fb:"Chiều tác động không được dựa trên đánh giá chủ quan."},{t:"Vì các nghiên cứu trước (như Ducoffe, 1996; Brackett & Carr, 2001) đều đưa tính giải trí vào mô hình thái độ đối với quảng cáo",ok:true,fb:"Chiều tác động phải có căn cứ từ lý thuyết và nghiên cứu trước."},{t:"Vì muốn giả thuyết được chấp nhận",ok:false,fb:"Giả thuyết có thể bị bác bỏ, và phải báo cáo trung thực."}]}]}]},
+
+{id:"c4",no:"4",sh:"Chương 4",title:"Phương pháp nghiên cứu",short:"Thiết kế nghiên cứu định tính, định lượng, hỗn hợp; phỏng vấn sâu, thảo luận nhóm, phân tích nội dung; chọn mẫu, cỡ mẫu, thang đo và bảng hỏi.",
+figs:[{type:"table",title:"Định tính và định lượng khác nhau ở đâu",cap:"Câu hỏi và mục tiêu nghiên cứu quyết định loại dữ liệu, từ đó quyết định phương pháp.",head:["Tiêu chí","Định tính (quy nạp)","Định lượng (diễn dịch)"],rows:[["Mục đích","Xây dựng, bổ sung lý thuyết","Kiểm định lý thuyết"],["Câu hỏi","Tại sao? Như thế nào?","Bao nhiêu? Ảnh hưởng ở mức độ nào?"],["Dữ liệu","Từ ngữ, ghi chép, quan sát","Con số, đo bằng thang đo"],["Phân tích","Mô tả, diễn giải, đào sâu","Thống kê mối quan hệ giữa các biến"],["Phù hợp khi","Vấn đề còn mới, cần đào sâu","Cần khái quát kết quả trên diện rộng"],["Kỹ thuật","Phỏng vấn sâu, thảo luận nhóm, quan sát","Khảo sát bảng hỏi, thực nghiệm"],["Mẫu","Có chủ đích; dừng khi dữ liệu bão hòa","Theo công thức; chọn cỡ mẫu lớn nhất"]]},
+{type:"ladder",title:"Bốn loại thang đo",cap:"Mỗi bậc giữ tính chất của bậc dưới và thêm một tính chất mới.",items:[["Định danh","Phân loại đối tượng, không mang ý nghĩa thứ tự.","Giới tính: 1. Nam 2. Nữ"],["Thứ bậc","Có thứ tự tăng giảm, không biết khoảng cách giữa các bậc.","Học lực: Yếu, TB, Khá, Giỏi"],["Khoảng","Khoảng cách đều, hai đầu đối nghịch; Likert 5, 7, 9 mức.","1 Hoàn toàn không đồng ý … 5 Hoàn toàn đồng ý"],["Tỷ lệ","Có điểm 0 tuyệt đối.","Tuổi, số người, số lần vay"]]}],
+summary:[
+{h:"Chọn phương pháp",p:"Phương pháp nghiên cứu không chỉ mô tả cách làm mà phải giải thích vì sao chọn, có dẫn chứng khoa học. Logic xuyên suốt: câu hỏi nghiên cứu → phương pháp → công cụ → mẫu.",terms:[["Khám phá → định tính","Vấn đề còn mới, lý thuyết chưa nhiều, cần đào sâu nhận thức, suy nghĩ."],["Kiểm định → định lượng","Đã có lý thuyết, mô hình; cần dữ liệu diện rộng để đánh giá."],["Cả hai → hỗn hợp","Ví dụ: phỏng vấn sâu để điều chỉnh thang đo, rồi khảo sát diện rộng để kiểm định giả thuyết."],["Bảy nội dung cần viết","Quy trình, phương pháp, cách chọn mẫu, cỡ mẫu, cách tiếp cận mẫu, phương pháp thu thập và xử lý dữ liệu."]]},
+{h:"Nghiên cứu định tính",p:"Đưa ra phát hiện không qua quy trình thống kê (Strauss & Corbin, 1998); tìm hiểu vấn đề từ quan điểm của cá nhân, nhóm, thu thập trong bối cảnh tự nhiên (Creswell, 2013). Trả lời câu hỏi “tại sao”, “như thế nào”; kết quả không khái quát hóa cho mọi trường hợp.",terms:[["Phương pháp, công cụ","Grounded theory, case study, quan sát, phân tích nội dung, dân tộc học, thảo luận nhóm (focus group), phỏng vấn sâu."],["Mẫu và bão hòa","Mẫu phi xác suất, có chủ đích; dừng khi không còn xuất hiện mã, chủ đề mới. Bão hòa thường đạt sau khoảng 9–17 cuộc phỏng vấn, trung bình 12–13 (Hennink & Kaiser, 2022)."]]},
+{h:"Phỏng vấn sâu và thảo luận nhóm",p:"Phỏng vấn sâu hỏi trực tiếp từng người để đào sâu insight và lý do của hành vi, dùng câu hỏi bán cấu trúc. Khác phỏng vấn báo chí: quan hệ đối thoại chứ không đối nghịch, được hậu thuẫn bởi khung lý thuyết. Thảo luận nhóm do người có kinh nghiệm dẫn dắt, thành viên có đặc điểm giống nhau, ghi âm và gỡ băng sau buổi.",terms:[["Dàn bài","A. Thông tin chung (mã P01, không ghi tên thật) → B. Câu hỏi gạn lọc → C. Câu hỏi chính theo mục tiêu → D. Kết thúc. Câu hỏi mở, trung lập, mỗi câu một ý, tránh câu dẫn dắt và câu có/không."],["Ma trận tương thích","Mỗi câu hỏi phỏng vấn phải truy ngược được về mục tiêu, câu hỏi nghiên cứu và lý thuyết; câu không truy được thì bỏ."],["Ba trường phái phỏng vấn","Tân thực chứng (trung lập, theo quy chuẩn), lãng mạn (tạo sự thân thiết, dùng cho chủ đề nhạy cảm, khai thác insight), kiến tạo (kiến thức hình thành trong ngữ cảnh buổi phỏng vấn)."]]},
+{h:"Phân tích nội dung (content analysis)",p:"Khám phá mô hình, khuôn mẫu từ nội dung sản phẩm truyền thông (văn bản, phim, quảng cáo, trang web…) bằng cách mã hóa, phân loại, định lượng sự xuất hiện rồi diễn giải. Có hai kiểu: phân tích khái niệm và phân tích mối quan hệ.",terms:[["Bốn bước","Câu hỏi hoặc giả thuyết và mẫu → thiết kế: đơn vị phân tích, codebook → thu thập và mã hóa, kiểm tra độ tin cậy giữa người mã hóa → tổng hợp và diễn giải."],["Codebook","Bộ hướng dẫn mã hóa: tên biến, định nghĩa, giá trị mã, quy tắc. Mã loại trừ nhau, luôn có mã 0 “Không có” và mã “Khác”."],["Cohen's Kappa","κ = (Po − Pe) / (1 − Pe): đồng thuận giữa hai người mã hóa sau khi trừ phần trùng do ngẫu nhiên. Ngưỡng thường dùng κ ≥ 0,70; 0,61–0,80 khá, 0,81–1,00 gần như hoàn hảo (Landis & Koch, 1977)."]]},
+{h:"Nghiên cứu định lượng",p:"Kiểm định lý thuyết theo cách tiếp cận suy diễn, giải thích hiện tượng bằng phân tích thống kê. Hai phương pháp chính: khảo sát và thí nghiệm.",terms:[["Hai giai đoạn","Sơ bộ: kế thừa thang đo, phỏng vấn chuyên gia, thảo luận nhóm, khảo sát sơ bộ (khoảng 100–150 mẫu). Chính thức: bảng hỏi chính thức, khảo sát diện rộng, phân tích, kiểm định giả thuyết."],["Kế thừa thang đo","Tìm thang đo gốc uy tín → dịch xuôi, dịch ngược → điều chỉnh bối cảnh → kiểm tra sơ bộ. Thang đo phải đo đủ nội hàm khái niệm."],["Bảng hỏi","Giới thiệu (mục đích, cam kết bảo mật) → câu hỏi gạn lọc → câu hỏi chính (mỗi biến quan sát một câu, Likert 5 mức) → thông tin nhân khẩu."],["Thiết kế hỗn hợp","Đa phương pháp (song song), gắn kết, giải thích (định lượng → định tính), khám phá (định tính → định lượng)."]]},
+{h:"Chọn mẫu",p:"Mẫu là tập hợp nhỏ lấy ra từ tổng thể và phải mang tính đại diện cho tổng thể.",terms:[["Xác suất","Chọn ngẫu nhiên, biết trước xác suất; dùng khi xác định được tổng thể: ngẫu nhiên đơn giản, hệ thống (bước nhảy k), theo nhóm."],["Phi xác suất","Dựa trên sự thuận tiện, ý kiến chủ quan; dùng khi khó xác định tổng thể: thuận tiện, phán đoán, theo lớp, theo mầm (người trước giới thiệu người sau)."],["Mô tả mẫu trong khóa luận","Phương pháp chọn mẫu; tiêu chí, mô tả mẫu; cỡ mẫu và lý giải; cách tiếp cận mẫu."]]},
+{h:"Cỡ mẫu định lượng",p:"Cỡ mẫu phải có căn cứ, không chọn theo cảm tính.",terms:[["EFA","n ≥ 5 × số biến quan sát (Hair & cộng sự, 1998). 33 biến → n ≥ 165."],["Hồi quy bội","n ≥ 50 + 8 × số biến độc lập (Tabachnick & Fidell, 2007). 5 biến → n ≥ 90."],["Tổng thể lớn, không rõ quy mô","Cochran: n = Z²·p(1 − p)/e², với Z = 1,96, p = 0,5, e = 5% → khoảng 384–385."],["Biết quy mô tổng thể","Tra bảng Krejcie & Morgan (1970)."],["Nguyên tắc","Nhiều công thức thì lấy cỡ mẫu lớn nhất; thu dư 1,5–2 lần để bù phiếu không hợp lệ."]]},
+{h:"Phân tích định lượng và đạo đức",p:"Mỗi bước báo cáo kết quả so với ngưỡng chấp nhận có trích nguồn.",terms:[["Trình tự phân tích","Thống kê mô tả → Cronbach's α (≥ 0,7; ≥ 0,6 chấp nhận được; tương quan biến–tổng ≥ 0,3) → EFA (0,5 ≤ KMO ≤ 1, Bartlett p < 0,05, hệ số tải ≥ 0,5, phương sai trích ≥ 50%) → tương quan Pearson → hồi quy bội (p < 0,05, VIF < 10, chặt chẽ < 2)."],["Đạo đức","Đồng thuận (phiếu đồng ý, quyền rút lui); bảo mật (mã P01, không ghi tên thật); trung thực (không bịa, không sửa số liệu, báo cáo cả giả thuyết bị bác bỏ); liêm chính (trích dẫn đủ, trùng lặp dưới 35% với tiếng Việt, khai báo sử dụng AI)."]]}],
+cards:[["Nghiên cứu định tính","Phát hiện không qua quy trình thống kê; tìm hiểu vấn đề từ quan điểm cá nhân, nhóm; trả lời “tại sao”, “như thế nào”."],["Nghiên cứu định lượng","Kiểm định lý thuyết theo cách suy diễn; giải thích hiện tượng bằng phân tích thống kê dữ liệu định lượng."],["Bão hòa dữ liệu","Không còn xuất hiện mã, chủ đề mới; là căn cứ dừng chọn mẫu trong nghiên cứu định tính."],["Focus group","Thảo luận nhóm do người có kinh nghiệm dẫn dắt; thành viên có đặc điểm giống nhau; ghi âm và gỡ băng sau buổi."],["Câu hỏi bán cấu trúc","Chuẩn bị câu hỏi trước nhưng linh hoạt điều chỉnh, bổ sung trong lúc phỏng vấn."],["Ma trận tương thích","Bảng nối mục tiêu – câu hỏi nghiên cứu – lý thuyết – câu hỏi phỏng vấn, để mỗi câu hỏi đều có lý do."],["Codebook","Bộ hướng dẫn mã hóa: tên biến, định nghĩa, giá trị mã, quy tắc mã hóa."],["Cohen's Kappa","Mức đồng thuận giữa hai người mã hóa sau khi trừ phần trùng do ngẫu nhiên; ngưỡng thường dùng ≥ 0,70."],["Chọn mẫu theo mầm","Chọn người đầu tiên, sau đó họ giới thiệu những người tiếp theo; dùng khi không biết tổng thể."],["Công thức 5 × m","Cỡ mẫu tối thiểu cho EFA: 5 quan sát cho mỗi biến quan sát."],["Công thức 50 + 8m","Cỡ mẫu tối thiểu cho hồi quy bội; m là số biến độc lập."],["Thang đo khoảng","Khoảng cách giữa các mức đều nhau, hai đầu đối nghịch; thang Likert thường được dùng như thang khoảng."],["Thiết kế hỗn hợp giải thích","Làm định lượng trước, sau đó dùng định tính để giải thích kết quả định lượng."]],
+quiz:[
+{q:"Vấn đề còn mới, lý thuyết nền chưa nhiều, nhà nghiên cứu muốn đào sâu suy nghĩ của người tham gia. Nên chọn phương pháp nào?",o:["Định lượng, khảo sát diện rộng","Định tính, phỏng vấn sâu hoặc phỏng vấn chuyên gia","Thực nghiệm","Hồi quy tuyến tính bội"],a:1,why:"Nghiên cứu mang tính khám phá dùng định tính để thu thập dữ liệu sâu hơn."},
+{q:"Theo tổng quan của Hennink & Kaiser (2022), phỏng vấn sâu thường đạt bão hòa sau khoảng bao nhiêu cuộc?",o:["2–3 cuộc","9–17 cuộc, trung bình 12–13","50–100 cuộc","Đúng 384 cuộc"],a:1,why:"Với mẫu tương đối đồng nhất và mục tiêu hẹp, bão hòa thường đạt trong khoảng 9–17 cuộc phỏng vấn."},
+{q:"Câu hỏi phỏng vấn sâu nào phù hợp nhất?",o:["Anh/Chị có đồng ý là MV này rất hay không?","Anh/Chị có xem MV không?","Theo Anh/Chị, MV muốn gửi gắm điều gì qua hình ảnh đó?","Anh/Chị thấy MV hay và ý nghĩa, đúng không?"],a:2,why:"Câu hỏi mở, trung lập, mỗi câu một ý. Các phương án khác là câu dẫn dắt hoặc câu có/không."},
+{q:"Trường phái phỏng vấn nào tạo sự thân thiết với người được phỏng vấn, phù hợp chủ đề nhạy cảm và khai thác insight?",o:["Tân thực chứng","Lãng mạn","Kiến tạo","Thực nghiệm"],a:1,why:"Trường phái lãng mạn đòi hỏi người được phỏng vấn thấy thoải mái mới chia sẻ, thường dùng khai thác insight trong truyền thông, quảng cáo."},
+{q:"Hai người mã hóa trùng 17/20 TVC (Po = 0,85), Pe = 0,39. Hệ số Kappa xấp xỉ bao nhiêu?",o:["0,46","0,754","0,85","0,39"],a:1,why:"κ = (0,85 − 0,39) / (1 − 0,39) = 0,46 / 0,61 ≈ 0,754: mức khá, vượt ngưỡng 0,70."},
+{q:"Vì sao phân tích nội dung dùng Kappa thay vì chỉ dùng % trùng khớp?",o:["Kappa dễ tính hơn","Kappa trừ đi phần trùng khớp do ngẫu nhiên","% trùng khớp luôn bằng 0","Kappa không cần hai người mã hóa"],a:1,why:"Khi đa số mã giống nhau, hai người có thể trùng nhiều chỉ do ngẫu nhiên; Kappa loại phần này ra."},
+{q:"Mô hình có 22 biến quan sát và 7 biến độc lập. Cỡ mẫu tối thiểu theo hướng dẫn là bao nhiêu?",o:["106","110","154","22"],a:1,why:"EFA: 5 × 22 = 110; hồi quy: 50 + 8 × 7 = 106. Lấy giá trị lớn nhất là 110, và nên thu dư khoảng 220 phiếu."},
+{q:"Câu “Học lực: 1. Yếu/kém 2. TB 3. Khá 4. Giỏi 5. Xuất sắc” dùng thang đo nào?",o:["Định danh","Thứ bậc","Khoảng","Tỷ lệ"],a:1,why:"Các giá trị có thứ tự nhưng không biết khoảng cách giữa các bậc."},
+{q:"Câu “Anh/chị đã vay ngân hàng mấy lần: … lần” dùng thang đo nào?",o:["Định danh","Thứ bậc","Khoảng","Tỷ lệ"],a:3,why:"Số lần có điểm 0 tuyệt đối, là thang đo tỷ lệ."},
+{q:"Cronbach's Alpha của một thang đo đạt yêu cầu khi nào?",o:["α ≥ 0,7 (≥ 0,6 chấp nhận được) và tương quan biến–tổng ≥ 0,3","α ≤ 0,3","α bằng 0","KMO ≥ 0,5"],a:0,why:"Theo Nunnally & Bernstein (1994): α ≥ 0,7, tối thiểu 0,6; biến có tương quan biến–tổng dưới 0,3 bị loại. KMO là tiêu chí của EFA."},
+{q:"Kết quả EFA nào đạt yêu cầu?",o:["KMO = 0,82; Bartlett p < 0,05; hệ số tải ≥ 0,5; phương sai trích 62%","KMO = 0,35; Bartlett p = 0,2","Hệ số tải 0,3; phương sai trích 40%","KMO = 1,5"],a:0,why:"Ngưỡng: 0,5 ≤ KMO ≤ 1, Bartlett p < 0,05, hệ số tải ≥ 0,5, phương sai trích ≥ 50% (Hair et al., 2010)."},
+{q:"Không biết quy mô tổng thể; chọn người tham gia đầu tiên rồi để họ giới thiệu người tiếp theo. Đây là cách chọn mẫu nào?",o:["Ngẫu nhiên đơn giản","Hệ thống","Theo mầm","Theo nhóm"],a:2,why:"Chọn mẫu theo mầm là phi xác suất, phù hợp khi không biết tổng thể."},
+{q:"Thiết kế hỗn hợp “khám phá” diễn ra theo trình tự nào?",o:["Định lượng → định tính","Định tính → định lượng","Hai phương pháp chạy song song, độc lập","Chỉ làm định tính"],a:1,why:"Thiết kế khám phá làm định tính trước, sau đó dùng định lượng để khẳng định kết quả. Thiết kế giải thích thì ngược lại."}],
+cases:[
+{title:"Thiết kế nghiên cứu về MV dân gian",ctx:"Đề tài: Gen Z tiếp nhận các yếu tố dân gian trong MV ca nhạc như thế nào? Mục tiêu: nhận diện yếu tố dân gian, phân tích cách giải mã ý nghĩa, đánh giá cảm xúc và hành động sau khi xem.",wrap:"Câu hỏi “như thế nào” dẫn đến định tính; mẫu có chủ đích dừng khi bão hòa; mỗi câu hỏi phỏng vấn truy ngược được về mục tiêu.",
+steps:[
+{q:"Phương pháp phù hợp là gì?",o:[{t:"Định tính, phỏng vấn sâu bán cấu trúc",ok:true,fb:"Câu hỏi “như thế nào” và mục tiêu đào sâu cách giải mã ý nghĩa phù hợp với định tính."},{t:"Định lượng, hồi quy bội",ok:false,fb:"Đề tài không kiểm định mô hình nhân quả trên diện rộng."},{t:"Thực nghiệm",ok:false,fb:"Đề tài không thao tác biến để so sánh nhóm."}]},
+{q:"Chọn mẫu và cỡ mẫu thế nào?",o:[{t:"Ngẫu nhiên 384 người theo công thức Cochran",ok:false,fb:"Công thức này dành cho định lượng."},{t:"Có chủ đích: Gen Z 18–25 tuổi tại TP. HCM đã xem ít nhất 2 MV có yếu tố dân gian; dự kiến 12–15 người, dừng khi bão hòa",ok:true,fb:"Đây đúng là ví dụ mô tả mẫu định tính trong bài giảng."},{t:"Phỏng vấn bất kỳ ai gặp trên đường",ok:false,fb:"Mẫu không đáp ứng tiêu chí đối tượng."}]},
+{q:"Câu Q2.1 “Theo Anh/Chị, MV muốn gửi gắm điều gì qua hình ảnh đó?” phục vụ mục tiêu nào?",o:[{t:"Nhận diện yếu tố dân gian",ok:false,fb:"Mục tiêu 1 dùng câu Q1.1 về những chi tiết dân gian được chú ý."},{t:"Phân tích cách Gen Z giải mã ý nghĩa (Hall, 1980)",ok:true,fb:"Theo ma trận tương thích, Q2.1 gắn với mục tiêu 2 và lý thuyết mã hóa/giải mã."},{t:"Đánh giá hành động sau khi xem",ok:false,fb:"Mục tiêu 3 dùng câu Q3.1 về việc đã làm gì sau khi xem."}]}]},
+{title:"Tính cỡ mẫu khảo sát",ctx:"Mô hình định lượng có 5 biến độc lập, 1 biến phụ thuộc và 33 biến quan sát. Nhóm phát Google Form qua nhóm lớp và mạng xã hội.",wrap:"Tính theo từng công thức, lấy kết quả lớn nhất, thu dư để bù phiếu lỗi và ghi rõ căn cứ khoa học cho mọi con số.",
+steps:[
+{q:"Theo công thức EFA (5 × m), cỡ mẫu tối thiểu là bao nhiêu?",o:[{t:"90",ok:false,fb:"Đây là kết quả công thức hồi quy 50 + 8 × 5."},{t:"165",ok:true,fb:"5 × 33 = 165."},{t:"33",ok:false,fb:"Đây chỉ là số biến quan sát."}]},
+{q:"Theo công thức hồi quy 50 + 8m, cỡ mẫu tối thiểu là bao nhiêu?",o:[{t:"90",ok:true,fb:"50 + 8 × 5 = 90."},{t:"314",ok:false,fb:"m là số biến độc lập (5), không phải số biến quan sát (33)."},{t:"165",ok:false,fb:"Đây là kết quả công thức EFA."}]},
+{q:"Nhóm nên chốt cỡ mẫu như thế nào?",o:[{t:"Lấy 90 cho nhanh",ok:false,fb:"Khi nhiều công thức cùng áp dụng phải lấy kết quả lớn nhất."},{t:"Tối thiểu 165, thu khoảng 250–330 phiếu để bù phiếu không hợp lệ",ok:true,fb:"Lấy giá trị lớn nhất (165) và thu dư 1,5–2 lần vì mẫu thuận tiện qua form dễ có phiếu lỗi."},{t:"Bao nhiêu cũng được",ok:false,fb:"Cỡ mẫu phải có căn cứ, không chọn theo cảm tính."}]}]}]},
+
+{id:"c5a",no:"5",sh:"Chương 5 · P1",title:"Phân tích dữ liệu, phần 1: Định tính và phân tích nội dung",short:"Chuẩn bị phỏng vấn sâu, ghi chú và rã băng, mã hóa từ mã đến phạm trù và chủ đề; quy trình phân tích dữ liệu trong content analysis.",
+figs:[{type:"route",title:"Quy trình phân tích dữ liệu định tính (Yin, 2011)",cap:"Phân tích diễn ra song song với thu thập dữ liệu và viết kết quả (Creswell, 2014).",items:["Tập hợp dữ liệu","Tách mảng dữ liệu","Tập hợp lại dữ liệu","Giải thích dữ liệu","Kết luận"]},
+{type:"funnel",title:"Ba tầng phân tích: mã → phạm trù → chủ đề",cap:"Mỗi tầng trừu tượng hơn tầng trước, từ nhãn cho từng câu trả lời đến nhận định về cả bộ dữ liệu.",items:[["Mã (code)","Nhãn ngắn cho từng ý trả lời theo codebook. Ví dụ SC_UP: so sánh hướng lên."],["Phạm trù (category)","Gom ý giống nhau giữa các đáp viên, ghi riêng điểm khác. Ví dụ: “chuyển hóa so sánh thành động lực” (7/10 đáp viên)."],["Chủ đề (theme)","Gộp phạm trù từ nhiều câu hỏi thành một nhận định: “So sánh xã hội được chuyển hóa thành động lực”."]]}],
+summary:[
+{h:"Dữ liệu định tính",p:"Dữ liệu không đo đếm chính xác được: văn bản, giọng nói, video, hình ảnh; thường được chuyển thành văn bản để phân tích. Phân tích mang tính quy nạp; phổ biến nhất là phân tích theo chủ đề (thematic analysis).",terms:[["Ưu điểm","Góc nhìn sâu, chi tiết, toàn diện; linh hoạt; thể hiện cảm xúc, hành vi, bối cảnh văn hóa."],["Nhược điểm","Dễ chủ quan; chất lượng phụ thuộc người thu thập; mẫu nhỏ nên khó đại diện tổng thể."]]},
+{h:"Chuẩn bị phỏng vấn sâu",p:"Chuẩn bị bảng hỏi, thư mời có cam kết bảo mật, thiết bị ghi âm. Bảng hỏi là công cụ làm việc: in ra, hỏi và ghi chú trực tiếp trên đó.",terms:[["Cấu trúc bảng hỏi","Trước buổi: thông tin buổi phỏng vấn (mã P01), ký hiệu ghi chú. Trong buổi: giới thiệu và xin đồng ý, các phần câu hỏi, lời kết. Sau buổi: ghi chú trong 24 giờ, theo dõi rã băng."],["Sắp xếp hình phễu","Đi từ câu dễ (nhân khẩu học, thói quen) đến chủ đề trọng tâm và nhạy cảm, rồi khép lại nhẹ nhàng, kiểm tra lại cách hiểu với đáp viên (member-check)."],["Một câu hỏi gồm","Câu hỏi chính mở, các câu hỏi đào sâu (probe) chuẩn bị sẵn, không gợi ý đáp án, gắn với một khái niệm lý thuyết."]]},
+{h:"Ghi chú và rã băng",p:"Ghi chú tay và transcript dùng chung một hệ ký hiệu để người phân tích tìm lại đúng đoạn ghi âm.",terms:[["Ký hiệu","[mm:ss] mốc thời gian · ★ trích dẫn đắt giá · ? cần hỏi lại · NV biểu hiện phi ngôn ngữ · ⚑ chủ đề mới nổi · → Qx đã trả lời ở câu khác · ✗ bỏ qua hoặc từ chối."],["Quy ước transcript","Ghi người nói (PV:, P01:) và mã câu hỏi; mốc thời gian mỗi 2–3 phút; giữ nguyên văn, ghi [cười], [im lặng 5s]; thay tên riêng bằng [tên bạn], [tên trường]."]]},
+{h:"Năm bước thực hành",p:"Rã băng và tập hợp thành database → đọc và mã hóa → tách mảng: nhóm điểm giống, nhấn mạnh điểm khác và phát hiện mới → phân tích, diễn giải theo chủ đề, mỗi chủ đề có ý chính và trích dẫn → thảo luận, so sánh với các nghiên cứu trong phần tổng quan."},
+{h:"Codebook và bảng tổng hợp",p:"Mã gắn với khái niệm lý thuyết để kết quả truy ngược được về khung nghiên cứu.",terms:[["Tên mã","Tiền tố khái niệm + khía cạnh, ví dụ SC_UP, SC_LAT, EMO_NEG. Một ý trả lời có thể mang nhiều mã; mã mới nổi dùng tiền tố EMG_."],["Bảng tổng hợp IDI","Mỗi câu hỏi một hàng, mỗi đáp viên một cột; hai cột cuối là điểm giống (phạm trù chung) và điểm khác (biến thiên, ngoại lệ)."],["Một chủ đề đầy đủ","Tên là một nhận định; định nghĩa; phạm trù cấu thành và ngoại lệ; truy vết mã và câu hỏi nguồn; mức độ xuất hiện; trích dẫn đã đối chiếu biên bản gốc."]]},
+{h:"Phân tích dữ liệu trong content analysis",p:"Lượng hóa các đơn vị phân tích theo các biến trong codebook; mọi biến đều phải có kết quả tần suất. Luôn bám sát câu hỏi và mục tiêu nghiên cứu.",terms:[["Bước 1","Tổ chức dữ liệu đã mã hóa: bảng tần suất cho từng biến, nhóm biến theo chủ đề chính."],["Bước 2","Thống kê mô tả: tần suất, tỷ trọng từng giá trị trong mỗi biến; phân tích chéo giữa các biến."],["Bước 3","Diễn giải ý nghĩa từng nhóm chủ đề."],["Bước 4","Thảo luận: so sánh với nghiên cứu trước và giải thích trong bối cảnh văn hóa, xã hội."]]}],
+cards:[["Thematic analysis","Phân tích theo chủ đề: cách phổ biến nhất để phân tích dữ liệu định tính."],["Rã băng","Văn bản hóa nội dung phỏng vấn từ file ghi âm, giữ nguyên văn và ghi mốc thời gian."],["Probe","Câu hỏi đào sâu chuẩn bị sẵn đi kèm câu hỏi chính, ví dụ hỏi về cảm xúc, thời gian kéo dài, đối tượng."],["Member-check","Kiểm tra lại cách hiểu của nhà nghiên cứu với chính đáp viên ở cuối buổi phỏng vấn."],["Mã (code)","Nhãn ngắn gắn cho từng ý trả lời theo codebook, ví dụ SC_UP."],["Phạm trù (category)","Nhóm các ý giống nhau giữa các đáp viên trong một câu hỏi, kèm điểm khác và ngoại lệ."],["Chủ đề (theme)","Nhận định có diễn giải, gộp từ phạm trù của nhiều câu hỏi."],["Ký hiệu ⚑","Chủ đề mới nổi, ngoài bảng hỏi; khi mã hóa dùng tiền tố EMG_."],["Ký hiệu ★","Trích dẫn đắt giá; ghi lại từ khóa để tìm lại trong transcript."],["Phân tích chéo","Kiểm tra quan hệ giữa hai biến trong content analysis, ví dụ tỷ lệ quảng cáo dùng hình ảnh cơ bắp khi nói về “tăng sức bền”."]],
+quiz:[
+{q:"Theo Creswell (2014), phân tích dữ liệu định tính được thực hiện khi nào?",o:["Chỉ sau khi thu thập xong toàn bộ dữ liệu","Đồng thời với thu thập dữ liệu và viết kết quả","Trước khi thiết kế bảng hỏi","Chỉ khi có phần mềm NVivo"],a:1,why:"Trong định tính, phân tích diễn ra song song với thu thập và viết; các bước không nhất thiết theo trình tự cứng như định lượng."},
+{q:"Thứ tự năm bước phân tích theo Yin (2011) là:",o:["Tập hợp → tách mảng → tập hợp lại → giải thích → kết luận","Giải thích → tập hợp → kết luận → tách mảng → tập hợp lại","Kết luận → giải thích → tập hợp → tách mảng → tập hợp lại","Mã hóa → hồi quy → kiểm định → kết luận → báo cáo"],a:0,why:"Compile, disassemble, reassemble, interpret, conclude."},
+{q:"Đâu là nhược điểm của dữ liệu định tính?",o:["Không thể hiện được cảm xúc","Dễ chủ quan và mẫu nhỏ khó đại diện cho tổng thể","Không linh hoạt","Không cần người thu thập"],a:1,why:"Dữ liệu định tính dễ chủ quan, phụ thuộc người thu thập và chỉ phản ánh mẫu nhỏ."},
+{q:"Trong ghi chú phỏng vấn, “NV: im lặng ~5s” nghĩa là gì?",o:["Người phỏng vấn im lặng","Biểu hiện phi ngôn ngữ của đáp viên","Bỏ qua câu hỏi","Trích dẫn đắt giá"],a:1,why:"NV ghi biểu hiện phi ngôn ngữ; ✗ là bỏ qua, ★ là trích dẫn đắt giá."},
+{q:"Khi gõ transcript, tên riêng mà đáp viên nhắc tới nên xử lý thế nào?",o:["Giữ nguyên để chính xác","Thay bằng [tên bạn], [tên trường]","Xóa cả câu","Viết tắt chữ cái đầu"],a:1,why:"Ẩn danh hóa bằng nhãn trong ngoặc vuông để bảo mật mà vẫn giữ ngữ cảnh."},
+{q:"Đâu là một tên chủ đề được viết đúng cách?",o:["So sánh xã hội","Cảm xúc","So sánh xã hội được “chuyển hóa” thành động lực","Câu hỏi Q7"],a:2,why:"Tên chủ đề phải là một nhận định có diễn giải, không phải nhãn chung chung."},
+{q:"Ba tầng phân tích định tính theo thứ tự từ cụ thể đến trừu tượng là:",o:["Chủ đề → phạm trù → mã","Mã → phạm trù → chủ đề","Phạm trù → mã → chủ đề","Mã → chủ đề → phạm trù"],a:1,why:"Mã gắn cho từng ý, phạm trù gom ý giống nhau trong một câu hỏi, chủ đề gộp phạm trù từ nhiều câu hỏi."},
+{q:"Khi tổng hợp câu trả lời, ý kiến khác biệt giữa các đáp viên nên xử lý thế nào?",o:["Bỏ đi vì không giống số đông","Nhấn mạnh ý khác biệt và trích dẫn câu trả lời cụ thể","Gộp chung vào điểm giống","Chỉ giữ ý của đáp viên đầu tiên"],a:1,why:"Điểm giống viết thành đoạn tổng hợp; điểm khác được nhấn mạnh kèm trích dẫn vì thường mang tính khám phá."},
+{q:"Trong content analysis, bước thống kê mô tả gồm việc gì?",o:["Phỏng vấn lại người mã hóa","Tính tần suất, tỷ trọng từng giá trị của biến và phân tích chéo giữa các biến","Viết lý thuyết nền","Tính hệ số β"],a:1,why:"Thống kê mô tả chi tiết theo từng biến, từng giá trị và kiểm tra quan hệ giữa các biến bằng phân tích chéo."},
+{q:"Bước thảo luận kết quả trong content analysis yêu cầu gì?",o:["Lặp lại bảng tần suất","So sánh với nghiên cứu trước và giải thích trong bối cảnh văn hóa, xã hội","Thêm biến mới vào codebook","Tính lại Kappa"],a:1,why:"Thảo luận đối chiếu điểm tương đồng, khác biệt với nghiên cứu trước và đặt kết quả vào bối cảnh."}],
+cases:[
+{title:"Mã hóa câu trả lời Q7",ctx:"Đề tài về mạng xã hội và sức khỏe tinh thần. Q7 hỏi: “Khi so sánh bản thân với người khác trên mạng xã hội, bạn thường cảm thấy thế nào?”. ĐV1 trả lời: “So sánh về công việc thì thấy hơi áp lực, nhất là khi bạn bè cùng tuổi thành công hơn.”",wrap:"Mã gắn với khái niệm lý thuyết; phạm trù gom điểm giống và giữ điểm khác; chủ đề là một nhận định có số đáp viên và trích dẫn minh họa.",
+steps:[
+{q:"Câu trả lời của ĐV1 nên gắn mã nào?",o:[{t:"SC_LAT; EMO_NEG (so sánh ngang hàng, cảm xúc tiêu cực)",ok:true,fb:"Bạn bè cùng tuổi là so sánh ngang hàng, áp lực là cảm xúc tiêu cực; một ý có thể mang nhiều mã."},{t:"USE_PLAT",ok:false,fb:"Mã này dành cho nền tảng sử dụng."},{t:"SMI_PARA",ok:false,fb:"Mã này dành cho quan hệ parasocial với người có ảnh hưởng."}]},
+{q:"7/10 đáp viên nói họ biến việc so sánh thành động lực. Đây là gì?",o:[{t:"Một mã",ok:false,fb:"Mã gắn cho từng ý của từng người; đây là điểm chung của nhiều người."},{t:"Một phạm trù (điểm giống giữa các đáp viên)",ok:true,fb:"Phạm trù gom ý giống nhau giữa các đáp viên trong cùng câu hỏi."},{t:"Một ngoại lệ",ok:false,fb:"Đây là ý của đa số."}]},
+{q:"ĐV3, 8, 10 nói “chỉ cần tốt hơn bản thân”, từ chối so sánh. Nên làm gì?",o:[{t:"Loại bỏ vì trái với số đông",ok:false,fb:"Ngoại lệ là dữ liệu quan trọng."},{t:"Ghi vào cột điểm khác và trích dẫn minh họa",ok:true,fb:"Điểm khác và ngoại lệ được ghi riêng, trích dẫn để làm giàu chủ đề."},{t:"Sửa câu trả lời cho khớp với số đông",ok:false,fb:"Vi phạm nguyên tắc trung thực trong nghiên cứu."}]}]},
+{title:"Phân tích 52 TVC về định kiến giới",ctx:"Nhóm đã mã hóa 52 TVC của Knorr và Sunlight theo codebook 21 biến, chia hai giai đoạn 2014–2017 và 2018–2024.",wrap:"Content analysis đi từ tần suất từng biến, đến phân tích chéo, diễn giải ý nghĩa và thảo luận trong bối cảnh xã hội.",
+steps:[
+{q:"Bước đầu tiên khi phân tích là gì?",o:[{t:"Tổ chức dữ liệu: lập bảng tần suất cho từng biến",ok:true,fb:"Mọi biến trong codebook đều cần kết quả tần suất."},{t:"Viết ngay phần kết luận",ok:false,fb:"Chưa có kết quả thì chưa thể kết luận."},{t:"Chạy hồi quy",ok:false,fb:"Hồi quy thuộc phân tích dữ liệu khảo sát định lượng."}]},
+{q:"Nhóm muốn biết nam giới đóng vai nội trợ có tăng sau 2018 không. Cần làm gì?",o:[{t:"Phân tích chéo biến “vai trò” theo “giới tính” và “giai đoạn”",ok:true,fb:"Phân tích chéo cho thấy quan hệ giữa các biến; kết quả bài: từ 5 lên 21 lần."},{t:"Chỉ đếm tổng số TVC",ok:false,fb:"Tổng số không cho biết sự thay đổi giữa hai giai đoạn."},{t:"Hỏi ý kiến người xem",ok:false,fb:"Đó là nghiên cứu tiếp nhận, không phải phân tích nội dung."}]},
+{q:"Khi thảo luận kết quả, nhóm nên làm gì?",o:[{t:"So sánh với nghiên cứu trước về định kiến giới trong quảng cáo và giải thích trong bối cảnh xã hội Việt Nam",ok:true,fb:"Thảo luận đặt kết quả vào bối cảnh và đối chiếu với nghiên cứu trước."},{t:"Nhắc lại toàn bộ bảng số",ok:false,fb:"Thảo luận là diễn giải, không lặp lại số liệu."},{t:"Bỏ qua các biến không thay đổi",ok:false,fb:"Mọi biến đều phải được làm rõ kết quả."}]}]}]},
+
+{id:"c5b",no:"5",sh:"Chương 5 · P2",title:"Phân tích dữ liệu, phần 2: Định lượng",short:"Hồi quy, SPSS và SmartPLS, mô hình đo lường và mô hình cấu trúc PLS-SEM: λ, α, CR, AVE, HTMT, VIF, β, R², f², trung gian và điều tiết.",
+figs:[{type:"table",title:"Thứ tự đọc kết quả PLS-SEM",cap:"Đánh giá mô hình đo lường trước, mô hình cấu trúc sau: hệ số đường dẫn chỉ có nghĩa khi thang đo tin cậy và có giá trị. Ngưỡng là quy ước tham khảo, không thay thế lập luận lý thuyết.",head:["Bước","Chỉ số","Ngưỡng tham chiếu"],rows:[["Đo lường","Hệ số tải ngoài λ","≥ 0,708; 0,40–0,708 cân nhắc; < 0,40 thường loại"],["Đo lường","Cronbach's α, CR (ρC)","0,70–0,95; 0,60–0,70 chấp nhận cho nghiên cứu khám phá"],["Đo lường","AVE (giá trị hội tụ)","≥ 0,50"],["Đo lường","Fornell–Larcker","√AVE lớn hơn tương quan với các khái niệm khác"],["Đo lường","HTMT (giá trị phân biệt)","< 0,85; khái niệm gần nhau < 0,90"],["Cấu trúc","Inner VIF","< 3 lý tưởng; < 5 chấp nhận; ≥ 5 nghiêm trọng"],["Cấu trúc","β, t, p, CI 95%","t > 1,96; p < 0,05; CI không chứa 0"],["Cấu trúc","R²","0,25 / 0,50 / 0,75: yếu / trung bình / mạnh"],["Cấu trúc","f²","0,02 / 0,15 / 0,35: nhỏ / trung bình / lớn"],["Cấu trúc","Q²predict","> 0"]]}],
+summary:[
+{h:"Hồi quy",p:"Mô hình hóa quan hệ giữa một biến phụ thuộc Y và một hay nhiều biến độc lập X: Y = β₀ + β₁X₁ + β₂X₂ + … + ε. Mỗi phương trình hồi quy chỉ có một biến phụ thuộc.",terms:[["Ý nghĩa hệ số","β₀: giá trị Y khi mọi X bằng 0. β: X tăng 1 đơn vị thì Y đổi β đơn vị khi các X khác giữ nguyên. ε: phần biến thiên của Y không được giải thích."],["Ví dụ","Lương = 8 + 2 × kinh nghiệm + 1,5 × chứng chỉ. 3 năm, 2 chứng chỉ → 8 + 6 + 3 = 17 triệu đồng."],["Đọc kết quả","Sig. < 0,05: có ý nghĩa thống kê; Beta chuẩn hóa để so sánh mức mạnh; R² là tỷ lệ biến thiên được giải thích; VIF kiểm tra đa cộng tuyến."]]},
+{h:"SPSS và SmartPLS",p:"Cùng ý tưởng hồi quy nhưng khác cách chạy. SPSS chạy từng phương trình, đo biến bằng điểm trung bình, phải tự tạo biến tương tác cho điều tiết và dùng PROCESS (Hayes) cho trung gian. SmartPLS (PLS-SEM) ước lượng toàn bộ sơ đồ trong một lần, tối đa hóa R², không cần dữ liệu phân phối chuẩn và đánh giá thang đo ngay trong mô hình."},
+{h:"Chuẩn bị dữ liệu",p:"Mỗi dòng là một đáp viên, mỗi cột là một biến. Sàng lọc điều kiện tham gia, dữ liệu thiếu, trùng lặp, trả lời bất thường; mã hóa Likert thành số và đảo mã câu nghịch; kiểm tra tần suất; lưu nhật ký loại mẫu. Dữ liệu đưa vào SmartPLS không được có missing values."},
+{h:"Mô hình đo lường",p:"Kiểm tra thang đo có tin cậy và có giá trị hay không, theo thứ tự λ → α, CR → AVE → HTMT.",terms:[["Hệ số tải λ","Tương quan giữa câu hỏi và khái niệm; λ² là độ tin cậy chỉ báo (λ = 0,708 → λ² ≈ 0,50). λ âm thường do quên đảo mã câu nghịch. Mọi câu bị loại phải ghi rõ lý do."],["Độ tin cậy α, CR","α giả định các câu tải bằng nhau nên thường thấp hơn; CR dùng λ thực tế. Trên 0,95 có thể các câu hỏi lặp một ý."],["AVE","Trung bình λ²; cho biết khái niệm giải thích trung bình bao nhiêu phần trăm phương sai các câu hỏi của nó."],["Giá trị phân biệt","Hai thang đo phải đo hai khái niệm khác nhau. Ưu tiên HTMT; Fornell–Larcker kém nhạy khi các λ cao và gần nhau."]]},
+{h:"Mô hình cấu trúc",p:"Đánh giá quan hệ giữa các khái niệm theo giả thuyết.",terms:[["VIF","Kiểm tra trước khi đọc β; đa cộng tuyến làm sai số chuẩn tăng, β kém ổn định, có thể đổi dấu."],["Bootstrapping","Rút lặp 5.000 mẫu con có hoàn lại để ước lượng phân phối của β; kiểm định hai phía, α = 5%. Báo cáo p < 0,001 thay vì p = 0,000."],["Ý nghĩa của p","p = 0,03: nếu thực tế β = 0, xác suất gặp kết quả mạnh như vậy là 3%. p không phải xác suất giả thuyết đúng và không cho biết tác động lớn hay nhỏ."],["R², f², Q²","R² là mức giải thích trong mẫu; f² là đóng góp riêng của từng biến độc lập; Q²predict > 0 mới nói được về khả năng dự báo ngoài mẫu."]]},
+{h:"Điều tiết và trung gian",p:"Điều tiết trả lời “khi nào, với ai” quan hệ mạnh hay yếu; trung gian trả lời “vì sao” X ảnh hưởng đến Y.",terms:[["Điều tiết","Y = b₁X + b₂W + b₃(X × W). Có điều tiết khi b₃ có ý nghĩa; b₃ cùng dấu b₁ làm quan hệ mạnh lên, trái dấu làm yếu đi. Hiệu ứng chính W → Y không chứng minh điều tiết. f² của tương tác: 0,005 / 0,01 / 0,025 (Kenny, 2018)."],["Trung gian","Tác động gián tiếp = a × b, kiểm định bằng khoảng tin cậy bootstrap, không dùng Sobel; không cần X → Y có ý nghĩa trước."],["Kết luận trung gian","a×b có ý nghĩa, c′ không: toàn phần. Cả hai có ý nghĩa và cùng dấu: bổ sung (một phần); trái dấu: cạnh tranh. a×b không có ý nghĩa: không có trung gian."]]}],
+cards:[["Hệ số chặn β₀","Giá trị của Y khi mọi biến độc lập X bằng 0."],["R²","Tỷ lệ biến thiên của biến phụ thuộc được các biến độc lập giải thích trong mẫu."],["VIF","Chỉ số đa cộng tuyến, VIF = 1/(1 − R²ⱼ); trong PLS-SEM < 3 lý tưởng, ≥ 5 nghiêm trọng."],["PLS-SEM","Ước lượng cùng lúc mô hình đo lường và mô hình cấu trúc, tối đa hóa R², không cần phân phối chuẩn."],["Hệ số tải ngoài λ","Tương quan giữa một câu hỏi và khái niệm nó đo; nên ≥ 0,708."],["AVE","Phương sai trung bình được trích, bằng trung bình λ²; đạt giá trị hội tụ khi ≥ 0,50."],["HTMT","Chỉ số giá trị phân biệt; < 0,85 (khái niệm gần nhau < 0,90)."],["Bootstrapping","Rút lặp hàng nghìn mẫu con có hoàn lại để ước lượng phân phối và ý nghĩa của β."],["f²","Kích thước tác động: R² giảm bao nhiêu khi bỏ một biến; 0,02 / 0,15 / 0,35 là nhỏ / trung bình / lớn."],["Q²predict","So sai số dự báo của mô hình với dự báo bằng giá trị trung bình; > 0 là dự báo tốt hơn trung bình."],["Trung gian toàn phần","Tác động gián tiếp a×b có ý nghĩa nhưng tác động trực tiếp c′ không có ý nghĩa."],["Simple slope","Đồ thị độ dốc X → Y ở các mức W thấp, trung bình, cao để diễn giải hiệu ứng điều tiết."]],
+quiz:[
+{q:"Phương trình Lương = 8 + 2X₁ + 1,5X₂ (X₁: số năm kinh nghiệm, X₂: số chứng chỉ, đơn vị triệu đồng). Người có 3 năm kinh nghiệm và 2 chứng chỉ có lương dự đoán bao nhiêu?",o:["13,5 triệu","17 triệu","11,5 triệu","20 triệu"],a:1,why:"8 + 2 × 3 + 1,5 × 2 = 8 + 6 + 3 = 17 triệu đồng."},
+{q:"Hệ số β₁ = 2 trong phương trình trên có nghĩa là gì?",o:["Lương khởi điểm là 2 triệu","Thêm 1 năm kinh nghiệm, lương tăng trung bình 2 triệu khi số chứng chỉ giữ nguyên","Mô hình có 2 biến độc lập","R² bằng 2"],a:1,why:"β cho biết Y thay đổi bao nhiêu khi X tăng 1 đơn vị, các biến khác giữ nguyên."},
+{q:"Vì sao phải đánh giá mô hình đo lường trước mô hình cấu trúc?",o:["Vì SmartPLS bắt buộc theo thứ tự menu","Vì thang đo sai làm β bị chệch và dẫn đến kết luận giả thuyết sai","Vì mô hình đo lường dễ hơn","Thứ tự không quan trọng"],a:1,why:"Hệ số đường dẫn chỉ có nghĩa khi thang đo tin cậy và có giá trị."},
+{q:"Một câu hỏi có hệ số tải λ = −0,62. Nguyên nhân thường gặp là gì?",o:["Mẫu quá lớn","Quên đảo mã câu hỏi nghịch hoặc đặc tả mô hình sai","AVE quá cao","Đa cộng tuyến"],a:1,why:"λ âm hay trái kỳ vọng cần kiểm tra đảo mã, chiều đo và đặc tả mô hình trước khi quyết định."},
+{q:"AVE = 0,603 được diễn giải thế nào?",o:["60,3% đáp viên đồng ý","Khái niệm giải thích trung bình 60,3% phương sai của các câu hỏi đo nó","Mô hình dự báo đúng 60,3%","R² bằng 0,603"],a:1,why:"AVE là trung bình λ²; ≥ 0,50 là đạt giá trị hội tụ."},
+{q:"Cronbach's α của một thang đo là 0,97. Điều này gợi ý gì?",o:["Thang đo hoàn hảo, không cần xem lại","Các câu có thể đang hỏi lặp một ý, nên xem lại nội dung","Thang đo không đạt độ tin cậy","Phải loại cả thang đo"],a:1,why:"Khuyến nghị 0,70–0,95; trên 0,95 có thể các câu hỏi trùng ý."},
+{q:"HTMT giữa CSE và CPI là 0,867. Kết luận nào đúng?",o:["Đạt ngưỡng 0,85","Đạt ngưỡng 0,90 dành cho khái niệm gần nhau, nhưng chưa đạt 0,85","Vi phạm cả hai ngưỡng","HTMT phải lớn hơn 1 mới đạt"],a:1,why:"0,867 nhỏ hơn 0,90 nhưng lớn hơn 0,85; dùng được nếu hai khái niệm gần nhau về lý thuyết."},
+{q:"Kết quả bootstrapping nào cho phép ủng hộ giả thuyết H1 (+)?",o:["β = 0,692; p < 0,001; CI 95% không chứa 0","β = 0,10; p = 0,40","β = −0,30; p < 0,001","CI 95% từ −0,05 đến 0,20"],a:0,why:"Cần p < 0,05, CI không chứa 0 và β cùng chiều với giả thuyết. β = −0,30 có ý nghĩa nhưng ngược chiều."},
+{q:"Hệ số tương tác AIA × AIL → CSE là β = −0,092 (p = 0,034), trong khi quan hệ AIL → CSE dương. Kết luận?",o:["Không có điều tiết","AIA điều tiết, làm quan hệ dương AIL → CSE yếu đi khi AIA tăng","AIA làm quan hệ AIL → CSE mạnh lên","AIA là biến trung gian"],a:1,why:"Hệ số tương tác có ý nghĩa và trái dấu với quan hệ chính nên quan hệ yếu đi khi biến điều tiết tăng."},
+{q:"Tác động gián tiếp a×b có ý nghĩa nhưng tác động trực tiếp c′ không có ý nghĩa. Đây là:",o:["Không có trung gian","Trung gian toàn phần","Trung gian bổ sung","Trung gian cạnh tranh"],a:1,why:"Toàn bộ tác động của X lên Y đi qua biến trung gian M."},
+{q:"Tương tác H5 có p = 0,034 nhưng f² = 0,018. Điều này nói lên gì?",o:["Tác động rất lớn","Có ý nghĩa thống kê không đồng nghĩa với hiệu ứng lớn","Giá trị p bị sai","Phải loại H5"],a:1,why:"p chỉ cho biết tác động khác 0; f² mới cho biết độ lớn."},
+{q:"R² của CPI = 0,600 nghĩa là gì?",o:["Mô hình dự báo đúng 60% người ngoài mẫu","60% biến thiên của CPI được các biến trỏ vào nó giải thích trong mẫu","60% đáp viên có CPI cao","Hệ số β bằng 0,6"],a:1,why:"R² là mức giải thích trong mẫu; muốn nói về dự báo ngoài mẫu phải dùng PLSpredict (Q²predict)."},
+{q:"Inner VIF của các biến dự báo đều dưới 1,7. Kết luận?",o:["Đa cộng tuyến nghiêm trọng","Không đáng lo về đa cộng tuyến","Phải gộp biến","Phải bổ sung biến"],a:1,why:"VIF < 3 là không đáng lo; từ 5 trở lên mới là nghiêm trọng."}],
+cases:[
+{title:"Đọc kết quả mô hình đo lường",ctx:"Mô hình chấp nhận AI tạo sinh: GAIA → AIL → CSE → CPI, AIA điều tiết quan hệ AIL → CSE. Lần chạy đầu: AIA1 có λ = 0,668, AIA2 có λ = 0,681; thang đo AIA có CR = 0,905, AVE = 0,618.",wrap:"Đọc theo thứ tự λ → độ tin cậy → AVE → giá trị phân biệt; mọi quyết định giữ hay loại đều phải có căn cứ và được ghi lại.",
+steps:[
+{q:"AIA1 và AIA2 có λ dưới 0,708. Nên làm gì?",o:[{t:"Loại ngay cả hai câu",ok:false,fb:"Câu trong khoảng 0,40–0,708 chỉ loại khi việc loại giúp CR, AVE đạt ngưỡng và không mất nội dung."},{t:"Giữ lại vì CR = 0,905 và AVE = 0,618 đã đạt ngưỡng",ok:true,fb:"Đây đúng là quyết định trong ví dụ bài giảng."},{t:"Đảo chiều hai câu hỏi",ok:false,fb:"Chỉ đảo mã khi đó là câu hỏi nghịch."}]},
+{q:"Fornell–Larcker lần 1: √AVE của CSE = 0,812, tương quan CPI–CSE = 0,823; HTMT CSE–CPI = 0,929. Kết luận?",o:[{t:"Đạt giá trị phân biệt",ok:false,fb:"√AVE nhỏ hơn tương quan và HTMT vượt cả hai ngưỡng."},{t:"Vi phạm giá trị phân biệt; rà soát nội dung câu hỏi, cross-loadings rồi chạy lại",ok:true,fb:"Hai thang đo đang chồng lấn; cần xử lý có căn cứ trước khi đọc β."},{t:"Bỏ qua và đọc β luôn",ok:false,fb:"β giữa hai khái niệm trùng lặp phản ánh sự trùng đo lường, không phải quan hệ lý thuyết."}]},
+{q:"Lần chạy 2: HTMT CSE–CPI = 0,867. Cách viết nào đúng?",o:[{t:"HTMT đạt ngưỡng 0,90 dành cho các khái niệm gần nhau về lý thuyết (Henseler và cộng sự, 2015), dù chưa đạt 0,85",ok:true,fb:"Báo cáo trung thực cả ngưỡng đã dùng và nguồn của ngưỡng."},{t:"HTMT nhỏ hơn 0,85 nên rất tốt",ok:false,fb:"0,867 lớn hơn 0,85."},{t:"Không cần báo cáo HTMT",ok:false,fb:"HTMT là chỉ số ưu tiên để đánh giá giá trị phân biệt."}]}]},
+{title:"Kiểm định giả thuyết bằng bootstrapping",ctx:"Kết quả: H1 GAIA → AIL có β = 0,692 (p < 0,001); H5 AIA × AIL → CSE có β = −0,092 (p = 0,034, f² = 0,018); R² của CPI = 0,600.",wrap:"Báo cáo đủ β, p, CI, f² và R²; kết luận điều tiết từ hệ số tương tác; tách bạch ý nghĩa thống kê với độ lớn tác động.",
+steps:[
+{q:"Viết kết luận cho H1 thế nào?",o:[{t:"GAIA liên hệ dương với AIL (β = 0,692; p < 0,001), ủng hộ H1",ok:true,fb:"Nêu chiều, độ lớn, mức ý nghĩa và kết luận về giả thuyết."},{t:"GAIA chắc chắn gây ra AIL với xác suất 100%",ok:false,fb:"p không phải xác suất giả thuyết đúng."},{t:"p = 0,000 nên H1 đúng tuyệt đối",ok:false,fb:"Báo cáo p < 0,001 thay vì p = 0,000."}]},
+{q:"Về H5 (điều tiết), nhận định nào đúng?",o:[{t:"Có điều tiết: lo âu AI làm quan hệ AIL → CSE yếu đi; nên vẽ simple slope và báo cáo f² để diễn giải độ lớn",ok:true,fb:"Hệ số tương tác âm, có ý nghĩa; p có ý nghĩa không đồng nghĩa với hiệu ứng lớn."},{t:"Kết luận điều tiết dựa vào p của đường AIA → CSE",ok:false,fb:"AIA → CSE là hiệu ứng chính; điều tiết được kết luận từ hệ số tương tác."},{t:"AIA làm quan hệ AIL → CSE mạnh lên",ok:false,fb:"Hệ số tương tác âm, trái dấu với quan hệ dương AIL → CSE."}]},
+{q:"Kết quả R² = 0,600 của CPI nên viết thế nào?",o:[{t:"Mô hình giải thích 60,0% phương sai của CPI trong mẫu, mức trung bình theo ngưỡng tham khảo",ok:true,fb:"R² từ 0,50 đến dưới 0,75 thuộc mức trung bình; R² chỉ phản ánh mức giải thích trong mẫu."},{t:"Mô hình dự báo đúng 60% hành vi người tiêu dùng ngoài mẫu",ok:false,fb:"Dự báo ngoài mẫu phải dùng PLSpredict."},{t:"R² thấp nên mô hình không dùng được",ok:false,fb:"0,600 không thấp; trong nghiên cứu hành vi, R² 0,20 vẫn có thể là cao."}]}]}]}
+]};
+
+const KEY='nctt-progress-v2';
+let P;try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){P={}}
+if(!Array.isArray(P.wrong))P.wrong=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const cp=id=>{if(!P[id])P[id]={read:0,known:[],best:0,cases:[]};return P[id]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+const L='ABCD';
+const EXN=15;
+const allQ=[];D.chapters.forEach(c=>c.quiz.forEach((q,i)=>allQ.push(Object.assign({},q,{id:c.id+'-'+i,ch:c}))));
+const qById=id=>allQ.find(q=>q.id===id);
+const mark=(id,ok)=>{const w=P.wrong,k=w.indexOf(id);if(ok&&k>-1)w.splice(k,1);if(!ok&&k<0)w.push(id);save()};
+const parts=c=>{const p=cp(c.id);return[['Tóm tắt',p.read?1:0],['Flashcard',p.known.length/c.cards.length],['Quiz',p.best/c.quiz.length],['Tình huống',p.cases.length/c.cases.length]]};
+const pct=c=>Math.round(parts(c).reduce((a,x)=>a+x[1],0)/4*100);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const perm=(s,key,n)=>s.perms[key]||(s.perms[key]=shuffle([...Array(n).keys()]));
+const msg=(s,n)=>s/n>=.8?'Rất tốt! Bạn đã nắm chắc phần này.':s/n>=.5?'Khá ổn. Xem lại các câu sai bên dưới để lấp chỗ hổng.':'Cần ôn thêm. Đọc lại phần tóm tắt và luyện flashcard trước khi thử lại.';
+const foot=()=>`<footer class="band foot"><div class="wrap"><span>Nội dung được tóm tắt từ bài giảng học phần Nghiên cứu truyền thông của Th.S Trần Ngọc Anh Vũ. Tiến độ được lưu ngay trên trình duyệt của bạn, không cần đăng nhập.</span><button class="btn ghost" data-act="reset">Xóa tiến độ</button></div></footer>`;
+const top=(t,tabs)=>`<header class="top ${tabs?'':'solo'}"><div class="wrap"><a href="#home">← Tất cả chương</a><h1>${t}</h1>${tabs||''}</div></header>`;
+const TABS=[['sum','Tóm tắt'],['fc','Flashcard'],['qz','Quiz'],['cs','Tình huống']];
+const pane=()=>document.getElementById('pane');
+
+let ch=null,tab='sum',S={},EX=null,tick=null,onKey=null;
+
+const optsHtml=(texts,p,act,cls,dis,em)=>`<div class="opts">${p.map((oi,pos)=>{const c=cls(oi);return `<button class="opt ${c}" data-act="${act}" data-v="${oi}" ${dis?'disabled':''}><kbd>${L[pos]}</kbd><span>${esc(texts[oi])}${em?em(c):''}</span></button>`}).join('')}</div>`;
+const gradeEm=c=>c==='ok'?'<em>✓ Đáp án đúng</em>':c==='bad'?'<em>✗ Bạn chọn</em>':'';
+const revItem=(q,pick,n)=>{const ok=pick===q.a;const tag=pick==null?'<span class="tag no">Bỏ trống</span>':ok?'<span class="tag yes">✓ Đúng</span>':'<span class="tag no">✗ Sai</span>';return `<article>${tag}<h3>${n?n+'. ':''}${esc(q.q)}</h3>${pick!=null&&!ok?`<p>Bạn chọn: ${esc(q.o[pick])}</p>`:''}<p><b>Đáp án: ${esc(q.o[q.a])}</b></p><p class="mute">${esc(q.why)}</p></article>`};
+
+function renderHome(){
+  const all=D.chapters,tot=Math.round(all.reduce((a,c)=>a+pct(c),0)/all.length);
+  const known=all.reduce((a,c)=>a+cp(c.id).known.length,0),cards=all.reduce((a,c)=>a+c.cards.length,0);
+  app.innerHTML=`<header class="hero band"><div class="wrap"><div><h1>Nghiên cứu truyền thông</h1><p>Ôn tập 5 chương của học phần qua tóm tắt, flashcard, quiz và bài tập tình huống. Tự học theo nhịp của bạn, ôn lại đúng chỗ còn hổng.</p>
+  <ol class="chain">${['Ai','Nói gì','Kênh nào','Với ai','Tác động gì'].map(x=>`<li><span>${x}</span></li>`).join('')}</ol><p class="cap">Mô hình Lasswell (1948): năm câu hỏi nền tảng của nghiên cứu truyền thông.</p></div>
+  <div class="dial"><span>Tiến độ toàn môn</span><b>${tot}%</b><div class="meter"><i style="width:${tot}%"></i></div><div class="stats"><span>Thẻ đã nhớ<br><strong>${known}/${cards}</strong></span><span>Câu sai cần ôn<br><strong>${P.wrong.length}</strong></span></div></div></div></header>
+  <main class="band"><div class="wrap"><h2 class="sec">Các chương</h2><p class="note">${all.length} phần học · ${cards} flashcard · ${allQ.length} câu quiz · ${all.reduce((a,c)=>a+c.cases.length,0)} tình huống</p>
+  <div class="chs">${all.map(c=>{const p=pct(c);return `<a class="ch" href="#${c.id}"><span class="no">${c.no}</span><div><h2>${esc(c.title)}</h2><p class="mute">${esc(c.short)}</p><div class="parts">${parts(c).map(([n,v])=>`<span class="${v>=1?'done':''}">${v>=1?'✓ ':''}${n} ${Math.round(v*100)}%</span>`).join('')}</div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn">${p?'Học tiếp':'Bắt đầu'}</span></a>`}).join('')}</div>
+  <div class="exam-row"><a class="tile" href="#exam"><h2>Thi thử tổng hợp</h2><p>${EXN} câu ngẫu nhiên từ cả ${all.length} phần học, giới hạn ${EXN} phút, chấm điểm và giải thích từng câu sau khi nộp.</p><span class="btn">Vào thi thử</span></a>
+  <a class="tile alt" href="#exam"><h2>Ôn lại câu sai</h2><p>${P.wrong.length?`Bạn đang có ${P.wrong.length} câu từng trả lời sai. Làm lại đến khi đúng hết.`:'Chưa có câu sai nào. Câu bạn làm sai ở quiz và thi thử sẽ tự động được gom vào đây.'}</p><span class="btn ghost">Xem câu sai</span></a></div></div></main>
+  <section class="band" style="padding-top:0"><div class="wrap"><h2 class="sec">Thông tin học phần</h2><div class="ig">
+  <div><h3>Giảng viên</h3><p>Th.S Trần Ngọc Anh Vũ<br><span class="mute">Khoa Quan hệ công chúng và Truyền thông</span></p></div>
+  <div><h3>Thời lượng</h3><p>2 tín chỉ (1 lý thuyết, 1 thực hành), 45 tiết, 15 buổi học trên lớp, mỗi tuần một buổi.</p></div>
+  <div><h3>Đánh giá</h3><div class="wbar" role="img" aria-label="Bài tập 20%, giữa kỳ 30%, cuối kỳ 50%"><i style="flex:20">20%</i><i style="flex:30">30%</i><i style="flex:50">50%</i></div><p class="mute">Bài tập nhóm và cá nhân · Giữa kỳ: thuyết trình đề cương · Cuối kỳ: tiểu luận theo format khóa luận. Vắng 3 buổi bị cấm thi cuối kỳ.</p></div>
+  </div></div></section>${foot()}`;
+}
+
+function renderCh(){
+  app.innerHTML=top(`Chương ${ch.no}. ${esc(ch.title)}`,`<div class="tabs" role="tablist">${TABS.map(([k,n])=>`<button role="tab" data-act="tab" data-v="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>`)+`<main class="band"><div class="wrap" id="pane"></div></main>${foot()}`;
+  renderPane();
+}
+function renderPane(){
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===tab));
+  onKey=null;
+  ({sum:pSum,fc:pFc,qz:pQz,cs:pCs})[tab]();
+}
+function fig(f){
+  const head=`<figcaption><h2>${esc(f.title)}</h2>${f.cap?`<p class="mute">${esc(f.cap)}</p>`:''}</figcaption>`;
+  let body='';
+  if(f.type==='route')body=`<div class="route" style="grid-template-columns:repeat(${f.items.length},minmax(0,1fr))">${f.items.map((x,i)=>`<div><b>${i+1}</b><span>${esc(x)}</span></div>`).join('')}</div>`;
+  else if(f.type==='ladder')body=`<div class="ladder">${f.items.map((x,i)=>`<div style="--h:${110+i*40}px"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><small>Ví dụ: ${esc(x[2])}</small></div>`).join('')}</div>`;
+  else if(f.type==='funnel')body=`<div class="funnel">${f.items.map((x,i)=>`<div style="--i:${i}"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div>`;
+  else if(f.type==='table')body=`<div class="scroll"><table class="tbl stack"><thead><tr>${f.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(f.head[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<figure class="figw">${head}${body}</figure>`;
+}
+function pSum(){
+  const p=cp(ch.id);
+  pane().innerHTML=`${(ch.figs||[]).map(fig).join('')}<div class="cg">${ch.summary.map(s=>`<article><h3>${esc(s.h)}</h3>${s.p?`<p>${esc(s.p)}</p>`:''}${s.terms?`<dl>${s.terms.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>`:''}</article>`).join('')}</div>
+  <div class="done-row"><button class="btn ${p.read?'ghost':''}" data-act="read">${p.read?'✓ Đã đọc xong (bấm để bỏ đánh dấu)':'Mình đã đọc xong phần này'}</button><button class="btn ghost" data-act="tab" data-v="fc">Sang flashcard →</button></div>`;
+}
+const fcList=()=>{const p=cp(ch.id);let l=ch.cards.map((c,i)=>i);if(S.fc.only)l=l.filter(i=>!p.known.includes(i));return l};
+function pFc(){
+  const p=cp(ch.id),s=S.fc||(S.fc={i:0,flip:false,only:false}),list=fcList();
+  if(!list.length){pane().innerHTML=`<div class="empty"><h2>Bạn đã nhớ hết ${ch.cards.length} thẻ của phần này.</h2><p class="mute">Ôn lại toàn bộ để giữ trí nhớ, hoặc chuyển sang làm quiz.</p><div class="fcbar"><button class="btn ghost" data-act="fcall">Xem lại tất cả thẻ</button><button class="btn" data-act="tab" data-v="qz">Làm quiz →</button></div></div>`;return}
+  if(s.i>=list.length)s.i=0;
+  const idx=list[s.i],c=ch.cards[idx],k=p.known.includes(idx);
+  pane().innerHTML=`<div class="fchead"><span>Thẻ ${s.i+1}/${list.length}${s.only?' chưa nhớ':''}</span><label class="sw"><input type="checkbox" id="fc-only" data-act="only" ${s.only?'checked':''}> Chỉ ôn thẻ chưa nhớ</label></div>
+  <button class="fc ${s.flip?'back':''}" data-act="flip" aria-label="Lật thẻ">${s.flip?`<span class="def">${esc(c[1])}</span>`:`<span class="term">${esc(c[0])}</span>`}<span class="hint">${s.flip?esc(c[0])+' · bấm để lật lại':'Bấm vào thẻ để xem định nghĩa'}</span></button>
+  <div class="fcbar"><button class="btn ghost" data-act="fcprev" ${s.i?'':'disabled'}>← Trước</button><button class="btn ghost" data-act="fcknow" data-v="0">Chưa nhớ</button><button class="btn" data-act="fcknow" data-v="1">${k?'✓ Đã nhớ':'Đã nhớ'}</button><button class="btn ghost" data-act="fcnext">Sau →</button></div>
+  <div class="dots">${ch.cards.map((x,i)=>`<i class="${p.known.includes(i)?'k':''} ${i===idx?'cur':''}"></i>`).join('')}</div><p class="mute center">Đã nhớ ${p.known.length}/${ch.cards.length} thẻ · phím cách để lật, phím ← → để chuyển thẻ</p>`;
+  onKey=e=>{if(e.key===' '){e.preventDefault();A.flip()}else if(e.key==='ArrowRight')A.fcnext();else if(e.key==='ArrowLeft'&&s.i)A.fcprev()};
+}
+const newQz=()=>({order:shuffle(ch.quiz.map((q,i)=>i)),i:0,pick:null,score:0,wrong:[],perms:{}});
+function pQz(){
+  const s=S.qz||(S.qz=newQz());
+  if(s.i>=s.order.length){
+    pane().innerHTML=`<div class="qbox center"><p class="mute">Kết quả quiz phần này</p><div class="score">${s.score}/${s.order.length}</div><p>${msg(s.score,s.order.length)} Điểm cao nhất của bạn: ${cp(ch.id).best}/${ch.quiz.length}.</p>${s.wrong.length?`<div class="rev">${s.wrong.map(([i,pk])=>revItem(ch.quiz[i],pk)).join('')}</div>`:''}<div class="fcbar"><button class="btn" data-act="qredo">Làm lại quiz</button><button class="btn ghost" data-act="tab" data-v="cs">Sang tình huống →</button></div></div>`;
+    return;
+  }
+  const qi=s.order[s.i],q=ch.quiz[qi],p=perm(s,qi,q.o.length);
+  const cls=oi=>s.pick==null?'':oi===q.a?'ok':oi===s.pick?'bad':'';
+  pane().innerHTML=`<div class="qbox"><div class="qhead"><span>Câu ${s.i+1}/${s.order.length}</span><span>Đúng ${s.score}</span></div><div class="bar"><i style="width:${s.i/s.order.length*100}%"></i></div>
+  <h2 class="q">${esc(q.q)}</h2>${optsHtml(q.o,p,'qpick',cls,s.pick!=null,gradeEm)}${s.pick!=null?`<div class="fb ${s.pick===q.a?'':'no'}"><b>${s.pick===q.a?'Chính xác!':'Chưa đúng.'}</b>${esc(q.why)}</div><div class="fcbar"><button class="btn" data-act="qnext">${s.i+1<s.order.length?'Câu tiếp →':'Xem kết quả'}</button></div>`:`<p class="mute">Mẹo: bấm phím 1–4 để chọn nhanh.</p>`}</div>`;
+  onKey=e=>{const n='1234'.indexOf(e.key);if(n>-1&&s.pick==null&&n<p.length)A.qpick(p[n]);else if(e.key==='Enter'&&s.pick!=null)A.qnext()};
+}
+function pCs(){
+  const p=cp(ch.id),s=S.cs||(S.cs={c:0,step:0,pick:null,perms:{}}),c=ch.cases[s.c],done=s.step>=c.steps.length,st=c.steps[s.step];
+  const okNow=!done&&s.pick!=null&&st.o[s.pick].ok;
+  let body,pm=[];
+  if(done){body=`<div class="fb"><b>Hoàn thành tình huống!</b>${esc(c.wrap)}</div><div class="fcbar"><button class="btn ghost" data-act="crestart">Làm lại</button>${s.c+1<ch.cases.length?`<button class="btn" data-act="cpick" data-v="${s.c+1}">Tình huống tiếp →</button>`:`<button class="btn" data-act="home">Về trang chủ</button>`}</div>`}
+  else{
+    pm=perm(s,s.c+'-'+s.step,st.o.length);
+    const o=s.pick!=null?st.o[s.pick]:null;
+    body=`<p class="mute">Bước ${s.step+1}/${c.steps.length}</p><h3 class="q">${esc(st.q)}</h3>${optsHtml(st.o.map(x=>x.t),pm,'cans',oi=>s.pick===oi?(st.o[oi].ok?'ok':'bad'):'',okNow)}${o?`<div class="fb ${o.ok?'':'no'}"><b>${o.ok?'Hợp lý!':'Chưa phù hợp, hãy thử lựa chọn khác.'}</b>${esc(o.fb)}</div>`:''}${okNow?`<div class="fcbar"><button class="btn" data-act="cnext">${s.step+1<c.steps.length?'Bước tiếp →':'Hoàn thành'}</button></div>`:''}`;
+  }
+  pane().innerHTML=`<div class="cases"><div class="clist">${ch.cases.map((x,i)=>`<button data-act="cpick" data-v="${i}" aria-current="${i===s.c}"><strong>${esc(x.title)}</strong><small>${p.cases.includes(i)?'✓ Đã hoàn thành':x.steps.length+' bước'}</small></button>`).join('')}</div>
+  <div><div class="ctx"><h2>${esc(c.title)}</h2><p>${esc(c.ctx)}</p></div><div class="steps">${c.steps.map((x,i)=>`<i class="${done||i<s.step||(i===s.step&&okNow)?'on':''}"></i>`).join('')}</div>${body}</div></div>`;
+  onKey=e=>{const n='1234'.indexOf(e.key);if(n>-1&&!done&&!okNow&&n<pm.length)A.cans(pm[n]);else if(e.key==='Enter'&&okNow)A.cnext()};
+}
+
+function renderExam(){
+  clearInterval(tick);onKey=null;
+  if(!EX){
+    const w=P.wrong.length;
+    app.innerHTML=top('Thi thử tổng hợp')+`<main class="band"><div class="wrap"><div class="exam-row" style="margin-top:0">
+    <div class="tile"><h2>Đề ngẫu nhiên</h2><p>${EXN} câu lấy ngẫu nhiên từ ${allQ.length} câu của ${D.chapters.length} phần học. Thời gian ${EXN} phút. Đáp án và giải thích hiện sau khi nộp bài.</p><button class="btn" data-act="exgo" data-v="rand">Bắt đầu làm bài</button></div>
+    <div class="tile alt"><h2>Ôn lại câu sai</h2><p>${w?`Bạn có ${w} câu từng trả lời sai. Không giới hạn thời gian; câu nào làm đúng sẽ được gỡ khỏi danh sách.`:'Chưa có câu sai nào. Hãy làm quiz ở từng chương hoặc thi thử trước.'}</p><button class="btn" data-act="exgo" data-v="wrong" ${w?'':'disabled'}>Làm lại ${w} câu sai</button></div></div></div></main>`+foot();
+    return;
+  }
+  const title=EX.mode==='wrong'?'Ôn lại câu sai':'Thi thử tổng hợp';
+  if(!EX.done){
+    const q=qById(EX.ids[EX.i]),n=Object.keys(EX.ans).length,p=perm(EX,q.id,q.o.length);
+    app.innerHTML=top(title)+`<main class="band"><div class="wrap qbox"><div class="qhead"><span>Câu ${EX.i+1}/${EX.ids.length} · ${esc(q.ch.sh)}</span>${EX.end?'<span class="timer" id="tm" aria-label="Thời gian còn lại"></span>':''}</div>
+    <div class="qnav">${EX.ids.map((id,i)=>`<button data-act="exjump" data-v="${i}" class="${EX.ans[id]!=null?'a':''} ${i===EX.i?'cur':''}" aria-label="Câu ${i+1}">${i+1}</button>`).join('')}</div>
+    <h2 class="q">${esc(q.q)}</h2>${optsHtml(q.o,p,'exans',oi=>EX.ans[q.id]===oi?'sel':'',false)}
+    <div class="fcbar"><button class="btn ghost" data-act="exjump" data-v="${EX.i-1}" ${EX.i?'':'disabled'}>← Câu trước</button>${EX.i+1<EX.ids.length?`<button class="btn ghost" data-act="exjump" data-v="${EX.i+1}">Câu sau →</button>`:''}<button class="btn" data-act="exsubmit">Nộp bài (${n}/${EX.ids.length})</button></div></div></main>`+foot();
+    if(EX.end){const t=()=>{const r=Math.max(0,EX.end-Date.now()),el=document.getElementById('tm');if(el)el.textContent=String(Math.floor(r/60000)).padStart(2,'0')+':'+String(Math.floor(r/1000)%60).padStart(2,'0');if(r<=0)A.exsubmit()};tick=setInterval(t,1000);t()}
+    onKey=e=>{const k='1234'.indexOf(e.key);if(k>-1&&k<p.length)A.exans(p[k]);else if(e.key==='ArrowRight'&&EX.i+1<EX.ids.length)A.exjump(EX.i+1);else if(e.key==='ArrowLeft'&&EX.i)A.exjump(EX.i-1)};
+    return;
+  }
+  const res=EX.ids.map(id=>{const q=qById(id),pk=EX.ans[id]??null;return{q,pk,ok:pk===q.a}});
+  const sc=res.filter(r=>r.ok).length;
+  const rows=D.chapters.map(c=>{const r=res.filter(x=>x.q.ch===c);if(!r.length)return '';const ok=r.filter(x=>x.ok).length;return `<div class="brow"><span>${esc(c.sh)}</span><div class="bar"><i style="width:${ok/r.length*100}%"></i></div><span>${ok}/${r.length}</span></div>`}).join('');
+  app.innerHTML=top(title)+`<main class="band"><div class="wrap"><div class="resgrid"><div><p class="mute">Điểm của bạn</p><div class="score">${sc}/${res.length}</div><p>${msg(sc,res.length)}</p></div><div><h3>Kết quả theo chương</h3>${rows}<p class="mute">Câu sai và câu bỏ trống đã được thêm vào mục Ôn lại câu sai.</p></div></div>
+  <h2 class="sec">Xem lại bài làm</h2><div class="rev">${res.map((r,i)=>revItem(r.q,r.pk,i+1)).join('')}</div><div class="fcbar"><button class="btn" data-act="exnew">Làm đề khác</button>${P.wrong.length?`<button class="btn ghost" data-act="exgo" data-v="wrong">Ôn ${P.wrong.length} câu sai</button>`:''}</div></div></main>`+foot();
+}
+
+const A={
+  tab:v=>{tab=v;renderPane()},
+  read:()=>{const p=cp(ch.id);p.read=p.read?0:1;save();renderPane()},
+  flip:()=>{S.fc.flip=!S.fc.flip;renderPane()},
+  only:()=>{S.fc.only=!S.fc.only;S.fc.i=0;S.fc.flip=false;renderPane()},
+  fcall:()=>{S.fc.only=false;S.fc.i=0;renderPane()},
+  fcnext:()=>{S.fc.i=(S.fc.i+1)%fcList().length;S.fc.flip=false;renderPane()},
+  fcprev:()=>{S.fc.i=Math.max(0,S.fc.i-1);S.fc.flip=false;renderPane()},
+  fcknow:v=>{const p=cp(ch.id),s=S.fc,list=fcList(),idx=list[s.i],k=p.known.indexOf(idx),yes=+v===1;
+    if(yes){if(k<0)p.known.push(idx)}else if(k>-1)p.known.splice(k,1);
+    save();s.flip=false;if(!(s.only&&yes))s.i=(s.i+1)%list.length;renderPane()},
+  qpick:v=>{const s=S.qz,n=+v,idx=s.order[s.i],q=ch.quiz[idx];if(s.pick!=null)return;s.pick=n;const ok=n===q.a;if(ok)s.score++;else s.wrong.push([idx,n]);mark(ch.id+'-'+idx,ok);renderPane()},
+  qnext:()=>{const s=S.qz;s.i++;s.pick=null;if(s.i>=s.order.length){const p=cp(ch.id);if(s.score>p.best){p.best=s.score;save()}}renderPane()},
+  qredo:()=>{S.qz=newQz();renderPane()},
+  cpick:v=>{S.cs={c:+v,step:0,pick:null,perms:{}};renderPane()},
+  cans:v=>{S.cs.pick=+v;renderPane()},
+  cnext:()=>{const s=S.cs,c=ch.cases[s.c];s.step++;s.pick=null;if(s.step>=c.steps.length){const p=cp(ch.id);if(!p.cases.includes(s.c)){p.cases.push(s.c);save()}}renderPane()},
+  crestart:()=>{S.cs.step=0;S.cs.pick=null;S.cs.perms={};renderPane()},
+  home:()=>{location.hash='home'},
+  exgo:v=>{const ids=v==='wrong'?shuffle(P.wrong.filter(qById)):shuffle(allQ.map(q=>q.id)).slice(0,EXN);if(!ids.length)return;EX={mode:v,ids,i:0,ans:{},perms:{},end:v==='wrong'?0:Date.now()+EXN*60000,done:false};renderExam();scrollTo(0,0)},
+  exans:v=>{EX.ans[EX.ids[EX.i]]=+v;renderExam()},
+  exjump:v=>{EX.i=+v;renderExam()},
+  exsubmit:()=>{if(!EX||EX.done)return;clearInterval(tick);EX.done=true;EX.ids.forEach(id=>mark(id,EX.ans[id]===qById(id).a));renderExam();scrollTo(0,0)},
+  exnew:()=>{EX=null;renderExam()},
+  reset:(v,b)=>{if(b.dataset.sure){P={wrong:[]};save();S={};EX=null;route()}else{b.dataset.sure='1';b.textContent='Bấm lần nữa để xóa hết'}}
+};
+
+function route(){
+  clearInterval(tick);onKey=null;
+  const h=location.hash.slice(1),c=D.chapters.find(x=>x.id===h);
+  if(c){if(ch!==c){ch=c;tab='sum';S={}}renderCh()}
+  else if(h==='exam'){renderExam()}
+  else{renderHome()}
+  scrollTo(0,0);
+}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f)f(b.dataset.v,b)});
+document.addEventListener('keydown',e=>{if(!onKey||e.target.closest('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a'))return;onKey(e)});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Ôn tập Nghiên cứu truyền thông
+
+Web miễn phí để sinh viên tự ôn học phần **Nghiên cứu truyền thông** qua tóm tắt, flashcard, quiz, tình huống và thi thử. Không cần đăng nhập; tiến độ được lưu trên trình duyệt của từng sinh viên.
+
+**Link web:** xem mục *About* ở góc phải trang repo này (dạng `https://<tài-khoản>.github.io/nctt-web/`).
+
+## Nội dung
+
+| Phần | Chủ đề |
+|---|---|
+| Chương 1 | Tổng quan nghiên cứu truyền thông |
+| Chương 2 | Xác định vấn đề nghiên cứu truyền thông |
+| Chương 3 | Cơ sở khoa học |
+| Chương 4 | Phương pháp nghiên cứu |
+| Chương 5 · P1 | Phân tích dữ liệu định tính và phân tích nội dung |
+| Chương 5 · P2 | Phân tích dữ liệu định lượng (PLS-SEM) |
+
+Tổng cộng 66 flashcard, 68 câu quiz có giải thích, 12 tình huống nhiều bước và đề thi thử 15 câu.
+
+## Các file
+
+- `index.html`: toàn bộ web (một file duy nhất).
+- `CLAUDE.md`: ghi chú phát triển, cấu trúc dữ liệu và cách cập nhật. Đưa file này cho Claude khi muốn thêm chức năng.
+- `tools/`: script R dùng để đóng gói và đẩy bản cập nhật lên GitHub.
+
+## Cập nhật web
+
+Mở file `day_len_github.R` mới nhất trong RStudio và bấm **Source**. Script ghi đè các file, commit, đẩy lên GitHub; trang web tự cập nhật sau 1–2 phút.
