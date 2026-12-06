@@ -12,7 +12,7 @@ File này là "bộ nhớ" của dự án. Khi muốn phát triển thêm, hãy 
 
 - Toàn bộ web nằm trong **một file `index.html`**: HTML, CSS, JavaScript và dữ liệu. Không cần build, không dùng thư viện. Chỉ tải font Be Vietnam Pro từ Google Fonts (không có mạng thì dùng font hệ thống).
 - Chạy được khi mở file trực tiếp, trên GitHub Pages hoặc bất kỳ host tĩnh nào.
-- Điều hướng bằng hash: `#home`, `#c1`, `#c2`, `#c3`, `#c4`, `#c5a`, `#c5b`, `#exam`.
+- Điều hướng bằng hash: `#home`, `#c1`, `#c2`, `#c3`, `#c4`, `#c5a`, `#c5b`, `#exam`, `#apa`.
 - Mỗi chương có 4 tab: Tóm tắt, Flashcard, Quiz, Tình huống. Thêm thi thử (`EXN = 15` câu, 15 phút) và ôn lại câu sai.
 - Tiến độ lưu trong `localStorage`, key `nctt-progress-v2`, dạng
   `{ "<chapterId>": {read, known:[cardIdx], best, cases:[caseIdx]}, wrong:["c1-3", ...] }`.
@@ -44,6 +44,18 @@ Lưu ý khi sửa dữ liệu:
 - Chuỗi JS dùng nháy kép `"`; trong nội dung dùng ngoặc kép cong “ ” cho tiếng Việt, nếu cần nháy thẳng thì viết `\"`.
 - Số thập phân viết theo kiểu Việt Nam (0,70), dấu gạch nối khoảng (0,70–0,95).
 
+## Mục riêng: Hướng dẫn trích dẫn APA 7 (`#apa`, thêm ngày 06/12/2026)
+
+- Không thuộc chương nào; trang chủ có thẻ riêng ở mục “Kỹ năng học thuật”. Không tính vào tiến độ toàn môn và không có câu trong thi thử.
+- 4 tab: Trích dẫn trong bài (`it`), Danh mục TLTK (`ref`), Các trường hợp (`case`, có phần “Lỗi thường gặp”), Thực hành sắp xếp (`prac`).
+- Nguồn ví dụ lấy từ danh mục tài liệu tham khảo của bài “Mapping the landscape of green customer citizenship behavior: A bibliometric analysis and systematic review” (Tran, Huynh, & Pham), đã chuẩn hóa theo APA 7 (gạch ngang ngắn cho khoảng trang, chữ Article cho mã bài, bỏ “Advance online publication”).
+- Dữ liệu trong `index.html`:
+  - `const R = {khóa: "mục TLTK đầy đủ"}`: kho nguồn dùng chung. Phần in nghiêng đánh dấu bằng `*...*`, hàm `fmt()` đổi thành `<i>`.
+  - `const APA = {source, tabs:[...], ex:[...]}`. Mỗi tab có `intro`, tùy chọn `table` {title, cap, head, rows}, `anat` (sơ đồ 4 phần của một mục), `blocks` [{h, p, list, rules:[[quy tắc, ví dụ]], tpl:[mẫu], ex:[chuỗi hoặc [nhãn, chuỗi]], note}], `errors` [[sai, đúng, giải thích]].
+  - Bài thực hành `ex`: `{id, type, title, task, items, extra?, why}`. `type` là `list` (sắp xếp danh mục), `parts` (ghép các mảnh thành một mục) hoặc `intext` (sắp xếp trong một ngoặc). **`items` ghi theo đúng thứ tự đáp án**; web tự xáo khi hiển thị. `extra` là các mảnh thừa (mảnh gây nhiễu) không được dùng.
+- Cách làm bài: chạm từng mục theo thứ tự (dùng tốt trên điện thoại, không cần kéo thả), chạm lại để trả về, bấm Kiểm tra; sai thì Thử lại hoặc Xem đáp án.
+- Tiến độ lưu ở `P.apa = {read:{it,ref,case}, done:{a1,...}}` trong cùng key localStorage. `id` bài thực hành phải ổn định; thêm bài mới thì dùng id mới.
+
 ## Thiết kế
 
 - Màu: đỏ tín hiệu `#d13b23` (chủ đạo), xanh nhạt `--sky`, chữ gần đen; có chế độ tối qua `light-dark()`.
@@ -69,3 +81,4 @@ Lưu ý khi sửa dữ liệu:
 - Bảng xếp hạng hoặc để giảng viên xem kết quả của lớp: cần nơi lưu dữ liệu chung (ví dụ Google Sheets qua Apps Script, Supabase, Firebase), không làm được với host tĩnh đơn thuần.
 - Lọc thi thử theo chương, chọn số câu và thời gian.
 - In hoặc xuất bộ flashcard.
+- APA 7: thêm bài thực hành “tìm lỗi trong một mục TLTK”, bài chuyển trích dẫn trong ngoặc ↔ trong câu, mẫu cho luận văn, báo chí, phương tiện truyền thông (video YouTube, bài đăng mạng xã hội).

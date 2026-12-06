@@ -17,6 +17,8 @@ Web miễn phí để sinh viên tự ôn học phần **Nghiên cứu truyền 
 
 Tổng cộng 66 flashcard, 68 câu quiz có giải thích, 12 tình huống nhiều bước và đề thi thử 15 câu.
 
+**Mục riêng: Hướng dẫn trích dẫn APA 7** (`#apa`): lý thuyết trích dẫn trong bài, cách làm danh mục tài liệu tham khảo, các trường hợp và lỗi thường gặp, cùng 11 bài thực hành sắp xếp (sắp xếp danh mục, ghép một mục TLTK, sắp xếp trích dẫn trong ngoặc).
+
 ## Các file
 
 - `index.html`: toàn bộ web (một file duy nhất).

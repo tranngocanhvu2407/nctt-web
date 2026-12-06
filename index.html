@@ -88,7 +88,7 @@ a.tile:hover{outline:2px solid var(--skyink)}
 .top h1{font-size:clamp(26px,4vw,40px);font-weight:800;margin:2px 0 14px}
 .top.solo h1{margin-bottom:0}
 .tabs{display:flex;gap:4px;overflow-x:auto}
-.tabs button{border:0;background:transparent;color:#fff;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;min-height:44px}
+.tabs button{flex:none;border:0;background:transparent;color:#fff;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;min-height:44px}
 .tabs button:hover{background:rgba(255,255,255,.14)}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .figw{margin:0 0 36px}
@@ -181,6 +181,49 @@ a.tile:hover{outline:2px solid var(--skyink)}
 .empty{text-align:center;max-width:620px;margin:0 auto;padding:30px 0}
 .empty h2{font-size:26px}
 @media(max-width:800px){.cases{grid-template-columns:minmax(0,1fr)}.resgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.lead{font-size:18px;max-width:72ch;margin:0 0 24px}
+.small{font-size:14px}
+.gap{margin-top:40px}
+.ul,.ol{margin:8px 0 0;padding-left:1.3em}.ul li,.ol li{margin:5px 0}
+.ol li{padding-left:.3em}
+.tpl{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:var(--sky);color:var(--skyink);font-size:14px;overflow-wrap:anywhere}
+.refx{margin:8px 0 0;padding:10px 14px 10px calc(14px + 1.5em);text-indent:-1.5em;background:var(--card);border-radius:10px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.fb .refx,.fb .ol{background:transparent}
+.exl{margin-top:12px}.exl>span{font-size:13px;font-weight:600;color:var(--mute)}
+.anat{font-size:clamp(16px,2vw,20px);line-height:2.2;padding:18px 20px;border:1.5px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+.anat span{padding:3px 6px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s0{background:var(--sky);color:var(--skyink)}
+.s1{background:color-mix(in srgb,var(--red) 22%,var(--bg))}
+.s2{background:color-mix(in srgb,var(--ink) 12%,var(--bg))}
+.s3{background:color-mix(in srgb,#e0a100 30%,var(--bg))}
+.alg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.alg div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:center;font-size:14px}
+.alg i{grid-row:span 2;width:18px;height:18px;border-radius:5px}
+.alg span{grid-column:2;color:var(--mute)}
+.errs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.errs article{border:1.5px solid var(--line);border-radius:14px;padding:16px 20px}
+.lbl{margin:10px 0 0;font-size:13px;font-weight:600}.lbl.no{color:var(--bad)}.lbl.yes{color:var(--ok)}
+.zl{font-size:14px;color:var(--mute);margin:16px 0 6px}
+.clist .zl{margin:10px 0 0}.clist .zl:first-child{margin-top:0}
+.zone{display:grid;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:60px}
+.zone.ans{border-style:solid;border-color:var(--skyink);background:color-mix(in srgb,var(--sky) 40%,var(--bg))}
+.zone.inl{display:flex;flex-wrap:wrap;align-items:flex-start}
+.zone>p{margin:8px 4px}
+.tl{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;line-height:1.5}
+.tl:hover:not(:disabled){border-color:var(--ink)}
+.tl:disabled{cursor:default}
+.tl b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:13px}
+.tl span{overflow-wrap:anywhere}
+.zone:not(.inl) .tl span{padding-left:1.5em;text-indent:-1.5em}
+.tl.ok{border-color:var(--ok);background:var(--okbg)}.tl.bad{border-color:var(--bad);background:var(--badbg)}
+a.apa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px;border-radius:16px;background:var(--sky);color:var(--skyink);text-decoration:none}
+a.apa:hover{outline:2px solid var(--skyink)}
+.apa .big{font-size:44px;font-weight:800;color:var(--red);line-height:1;white-space:nowrap}
+.apa h2{font-size:23px}.apa p{margin:6px 0 0}
+@media(max-width:800px){.errs{grid-template-columns:minmax(0,1fr)}.prac .clist{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x proximity}.prac .clist button{flex:none;width:200px;scroll-snap-align:start}.prac .clist .zl{display:none}}
+@media(max-width:700px){.alg{grid-template-columns:repeat(2,minmax(0,1fr))}a.apa{grid-template-columns:minmax(0,1fr);gap:10px}.apa .big{font-size:32px}}
 </style>
 <div id="app"><header class="hero band"><div class="wrap"><div><h1>Nghiên cứu truyền thông</h1><p>Đang tải bài học…</p></div></div></header></div>
 <script>
@@ -403,6 +446,103 @@ steps:[
 {q:"Kết quả R² = 0,600 của CPI nên viết thế nào?",o:[{t:"Mô hình giải thích 60,0% phương sai của CPI trong mẫu, mức trung bình theo ngưỡng tham khảo",ok:true,fb:"R² từ 0,50 đến dưới 0,75 thuộc mức trung bình; R² chỉ phản ánh mức giải thích trong mẫu."},{t:"Mô hình dự báo đúng 60% hành vi người tiêu dùng ngoài mẫu",ok:false,fb:"Dự báo ngoài mẫu phải dùng PLSpredict."},{t:"R² thấp nên mô hình không dùng được",ok:false,fb:"0,600 không thấp; trong nghiên cứu hành vi, R² 0,20 vẫn có thể là cao."}]}]}]}
 ]};
 
+const R={
+ajzen:"Ajzen, I. (1991). The theory of planned behavior. *Organizational Behavior and Human Decision Processes*, *50*(2), 179–211. https://doi.org/10.1016/0749-5978(91)90020-T",
+blau:"Blau, P. M. (1964). *Exchange and power in social life*. John Wiley & Sons.",
+groth:"Groth, M. (2005). Customers as good soldiers: Examining citizenship behaviors in internet service deliveries. *Journal of Management*, *31*(1), 7–27. https://doi.org/10.1177/0149206304271375",
+organ:"Organ, D. W. (1988). *Organizational citizenship behavior: The good soldier syndrome*. Lexington Books.",
+snyder:"Snyder, H. (2019). Literature review as a research methodology: An overview and guidelines. *Journal of Business Research*, *104*, 333–339. https://doi.org/10.1016/j.jbusres.2019.07.039",
+yigong:"Yi, Y., & Gong, T. (2013). Customer value co-creation behavior: Scale development and validation. *Journal of Business Research*, *66*(9), 1279–1284. https://doi.org/10.1016/j.jbusres.2012.02.026",
+yim:"Yim, J. S. C., Andajani, E., Yap, L. K., & Lim, K. L. (2026). Caught between comfort and conscience: Hotel guests’ ambivalence towards sustainability practices during leisure stay and their customer citizenship behavior. *International Journal of Hospitality Management*, *134*, Article 104572. https://doi.org/10.1016/j.ijhm.2026.104572",
+han:"Han, M., & Rhee, K. (2021). The structural effect of airlines ecofriendly activities on corporate trust and customer citizenship behavior. *International Journal of Entrepreneurship*, *25*(3), 1–13. https://econpapers.repec.org/RePEc:ris:ijentr:0185",
+hwangJ:"Hwang, J., & Lyu, S. O. (2020). Relationships among green image, consumer attitudes, desire, and customer citizenship behavior in the airline industry. *International Journal of Sustainable Transportation*, *14*(6), 437–447. https://doi.org/10.1080/15568318.2019.1573280",
+hwangK1:"Hwang, K., & Lee, B. (2019). Pride, mindfulness, public self-awareness, affective satisfaction, and customer citizenship behaviour among green restaurant customers. *International Journal of Hospitality Management*, *83*, 169–179. https://doi.org/10.1016/j.ijhm.2019.05.009",
+hwangK2:"Hwang, K., Lee, B., & Hahn, J. (2020). Green restaurant consumers’ pride and social healthy narcissism influencing self-actualization and self-transcendence that drive customer citizenship behavior. *Sustainability*, *12*(24), Article 10339. https://doi.org/10.3390/su122410339",
+abdouH:"Abdou, A. H., Hassan, T. H., Salem, A. E., Albakhit, A. I., Almakhayitah, M. Y., & Salama, W. (2022). The nexus between environmentally sustainable practices, green satisfaction, and customer citizenship behavior in eco-friendly hotels: Social exchange theory perspective. *Sustainability*, *14*(19), Article 12791. https://doi.org/10.3390/su141912791",
+abdouS:"Abdou, A. H., Shehata, H. S., Mahmoud, H. M. E., Albakhit, A. I., & Almakhayitah, M. Y. (2022). The effect of environmentally sustainable practices on customer citizenship behavior in eco-friendly hotels: Does the green perceived value matter? *Sustainability*, *14*(12), Article 7167. https://doi.org/10.3390/su14127167",
+mubC:"Mubushar, M., Cerchione, R., Rasool, S., Centobelli, P., & Morelli, M. (2025). The effect of corporate social responsibility on customer engagement and citizenship behavior. *Corporate Social Responsibility and Environmental Management*, *32*(1), 580–598. https://doi.org/10.1002/csr.2960",
+mubR:"Mubushar, M., Rasool, S., Haider, M. I., & Cerchione, R. (2021). The impact of corporate social responsibility activities on stakeholders’ value co-creation behaviour. *Corporate Social Responsibility and Environmental Management*, *28*(6), 1906–1920. https://doi.org/10.1002/csr.2168",
+vt20:"Van Tonder, E., Fullerton, S., & de Beer, L. T. (2020). Cognitive and emotional factors contributing to green customer citizenship behaviours: A moderated mediation model. *Journal of Consumer Marketing*, *37*(6), 639–650. https://doi.org/10.1108/JCM-06-2019-3268",
+vt23:"Van Tonder, E., Fullerton, S., De Beer, L. T., & Saunders, S. G. (2023). Social and personal factors influencing green customer citizenship behaviours: The role of subjective norm, internal values and attitudes. *Journal of Retailing and Consumer Services*, *71*, Article 103190. https://doi.org/10.1016/j.jretconser.2022.103190",
+thai:"Thai, K. P., & Nguyen, Q. H. (2022). How green hotel practices stimulates customer citizenship behavior? Examining the role of green hotel image and customer satisfaction in Vietnam. *GeoJournal of Tourism and Geosites*, *40*(1), 274–282. https://doi.org/10.30892/gtg.40133-829",
+tran:"Tran, D. V., Nguyen, D. M., & Nguyen, T. (2025). Fostering green customer citizenship behavioral intentions through green hotel practices: The roles of pride, moral elevation, and hotel star ratings. *Journal of Sustainable Tourism*, *33*(1), 122–142. https://doi.org/10.1080/09669582.2024.2316296",
+tranfield:"Tranfield, D., Denyer, D., & Smart, P. (2003). Towards a methodology for developing evidence-informed management knowledge by means of systematic review. *British Journal of Management*, *14*(3), 207–222. https://doi.org/10.1111/1467-8551.00375",
+tuan:"Tuan, L. T. (2018). Activating tourists’ citizenship behavior for the environment: The roles of CSR and frontline employees’ citizenship behavior for the environment. *Journal of Sustainable Tourism*, *26*(7), 1178–1203. https://doi.org/10.1080/09669582.2017.1330337",
+wangJ:"Wang, J., Deng, Y., Liu, Z., Peng, H., & Yang, X. (2025). Optimal strategy for enterprises’ green technology innovation considering individual disappointment avoidance and altruistic reference based on differential game theory. *Clean Technologies and Environmental Policy*, *27*(3), 1311–1332. https://doi.org/10.1007/s10098-024-02881-4",
+wangX:"Wang, X., Zhong, L., Wang, Z., & Xia, Q. (2026). Wake up green power: Experimental research on how hotel biophilic design nudges green customer citizenship behaviour. *Current Issues in Tourism*, *29*(11), 2126–2144. https://doi.org/10.1080/13683500.2025.2454271",
+waris:"Waris, I., Suki, N. M., Ahmed, A., & Barkat, W. (2024). Environmental corporate social responsibility initiatives and green customer citizenship behavior in tourism industry: The mediating roles of green trust, customer-company identification and green corporate image. *Social Responsibility Journal*, *20*(6), 1138–1156. https://doi.org/10.1108/SRJ-07-2023-0378",
+zhang:"Zhang, X., Wan, J., & Jin, Y. (2023). Exploring the outcomes of customer engagement in DSR: The role of affective commitment and gamification affordance. *Sustainability*, *15*(6), Article 5037. https://doi.org/10.3390/su15065037",
+guan:"Guan, B., Xiao, T., & Deng, H. (2026). From agility to action: How AI chatbot promotes green customer citizenship behavior. *Journal of Sustainable Tourism*. https://doi.org/10.1080/09669582.2026.2616653",
+vaneck:"van Eck, N. J., & Waltman, L. (2014). Visualizing bibliometric networks. In Y. Ding, R. Rousseau, & D. Wolfram (Eds.), *Measuring scholarly impact: Methods and practice* (pp. 285–320). Springer. https://doi.org/10.1007/978-3-319-10377-8_13",
+mehr:"Mehrabian, A., & Russell, J. A. (1974). *An approach to environmental psychology*. MIT Press.",
+hoang:"Hoang, V. H., & Vu, D. D. (2025). The effect of green hotel practices on green customer citizenship behavior: Exploring the roles of customer trust and identification. *Innovative Marketing*, *21*(4), 119–129. https://doi.org/10.21511/im.21(4).2025.09",
+donthu:"Donthu, N., Kumar, S., Mukherjee, D., Pandey, N., & Lim, W. M. (2021). How to conduct a bibliometric analysis: An overview and guidelines. *Journal of Business Research*, *133*, 285–296. https://doi.org/10.1016/j.jbusres.2021.04.070",
+stern:"Stern, P. C., Dietz, T., Abel, T., Guagnano, G. A., & Kalof, L. (1999). A value-belief-norm theory of support for social movements: The case of environmentalism. *Human Ecology Review*, *6*(2), 81–97. https://www.humanecologyreview.org/pastissues/her62/62sternetal.pdf"
+};
+const APA={
+source:"Các nguồn ví dụ và bài thực hành lấy từ danh mục tài liệu tham khảo của bài nghiên cứu “Mapping the landscape of green customer citizenship behavior: A bibliometric analysis and systematic review” (Tran, Huynh, & Pham), đã được chuẩn hóa theo APA 7.",
+tabs:[
+{id:"it",label:"Trích dẫn trong bài",intro:"Mỗi ý lấy từ nguồn khác đều cần một trích dẫn trong bài, và mỗi trích dẫn trong bài phải khớp với đúng một mục trong danh mục tài liệu tham khảo. APA 7 dùng hệ thống tác giả – năm: chỉ cần họ tác giả và năm xuất bản.",
+table:{title:"Bảng tra nhanh",cap:"Trong ngoặc luôn dùng “&”. Câu văn tiếng Anh dùng “and”, “et al.”; câu văn tiếng Việt dùng “và”, “và cộng sự”. Ví dụ về tổ chức là ví dụ minh họa.",head:["Trường hợp","Trích dẫn trong ngoặc","Trích dẫn trong câu"],rows:[
+["1 tác giả","(Ajzen, 1991)","Ajzen (1991)"],
+["2 tác giả","(Hwang & Lyu, 2020)","Hwang và Lyu (2020)"],
+["3 tác giả trở lên","(Donthu et al., 2021)","Donthu và cộng sự (2021)"],
+["Tổ chức, lần đầu","(World Health Organization [WHO], 2023)","World Health Organization (WHO, 2023)"],
+["Tổ chức, các lần sau","(WHO, 2023)","WHO (2023)"],
+["Nhiều nguồn","(Ajzen, 1991; Blau, 1964)","Ajzen (1991) và Blau (1964)"],
+["Trích nguyên văn","(Snyder, 2019, p. x)","Snyder (2019, p. x)"]]},
+blocks:[
+{h:"Trích dẫn trong ngoặc và trong câu",p:"Trích dẫn trong ngoặc (parenthetical) đặt họ tác giả và năm trong ngoặc đơn, thường ở cuối câu, trước dấu chấm. Trích dẫn trong câu (narrative) đưa họ tác giả vào câu làm chủ ngữ, năm đặt trong ngoặc ngay sau tên.",ex:[["Trong ngoặc","Khách hàng có thể tự nguyện giúp doanh nghiệp và những khách hàng khác, vượt ra ngoài vai trò mua hàng (Groth, 2005)."],["Trong câu","Groth (2005) ví khách hàng như những “người lính tốt” của doanh nghiệp dịch vụ."]]},
+{h:"Từ 3 tác giả: dùng et al. ngay từ lần đầu",p:"APA 7 rút gọn thành họ tác giả đầu + et al. ngay ở lần trích dẫn đầu tiên. APA 6 từng yêu cầu ghi đủ tên ở lần đầu, nhiều bài cũ vẫn làm theo cách này.",ex:[["Đúng","(Tran et al., 2025)"],["Chưa đúng theo APA 7","(Tran, Nguyen, & Nguyen, 2025)"]]},
+{h:"Khi et al. làm hai nguồn trông giống nhau",p:"Nếu hai nguồn cùng năm rút gọn thành cùng một dạng et al., ghi thêm tên tác giả cho đến khi phân biệt được, và đặt dấu phẩy trước et al.",ex:[["Hai bài của Abdou cùng năm 2022","(Abdou, Hassan, et al., 2022) và (Abdou, Shehata, et al., 2022)"]]},
+{h:"Tác giả đầu khác người nhưng trùng họ",p:"Thêm chữ viết tắt tên của tác giả đầu vào mọi trích dẫn trong bài để người đọc không nhầm.",ex:[["Hai tác giả Hwang","(J. Hwang & Lyu, 2020; K. Hwang & Lee, 2019)"],["Hai tác giả Wang","(J. Wang et al., 2025; X. Wang et al., 2026)"]]},
+{h:"Nhiều nguồn trong một ngoặc",p:"Sắp các nguồn theo đúng thứ tự của danh mục tài liệu tham khảo (alphabet họ tác giả đầu), ngăn cách bằng dấu chấm phẩy. Cùng nhóm tác giả khác năm: ghi tên một lần, các năm tăng dần, ngăn cách bằng dấu phẩy.",ex:[["Khác tác giả","(Ajzen, 1991; Blau, 1964; Organ, 1988)"],["Cùng nhóm tác giả","(Van Tonder et al., 2020, 2023)"],["Cùng tác giả, cùng năm","(Họ, 2026a, 2026b): thêm a, b theo thứ tự tên bài trong danh mục"]]},
+{h:"Trích nguyên văn",p:"Đặt phần trích trong ngoặc kép và ghi vị trí: p. cho một trang, pp. cho nhiều trang, para. cho số đoạn khi tài liệu không đánh trang. Trích từ 40 từ trở lên thì tách thành khối thụt lề riêng, không dùng ngoặc kép.",tpl:["(Họ, Năm, p. 12)","(Họ, Năm, pp. 12–13)","(Họ, Năm, para. 4)"]},
+{h:"Trích dẫn thứ cấp",p:"Chỉ dùng khi thật sự không tìm được bản gốc. Ghi nguồn gốc kèm “as cited in” (bài tiếng Việt: “trích trong”). Danh mục tài liệu tham khảo chỉ liệt kê nguồn bạn đã đọc, ở ví dụ này là Groth (2005).",tpl:["(Organ, 1988, as cited in Groth, 2005)"],note:"Ví dụ minh họa cách viết."},
+{h:"Trích lại trong cùng một đoạn",p:"Trong cùng một đoạn văn, trích dẫn trong câu từ lần thứ hai có thể bỏ năm nếu không gây nhầm lẫn. Trích dẫn trong ngoặc thì luôn ghi năm."},
+{h:"Bài viết bằng tiếng Việt",p:"Câu văn dùng “và” thay cho “and”, “và cộng sự” thay cho “et al.”; trong ngoặc giữ “&”. Tác giả người Việt trong tài liệu tiếng Anh ghi theo họ như trên bài gốc: Nguyen (2026), Hoang và Vu (2025). Nếu khoa hoặc tạp chí có quy định riêng thì làm theo quy định đó."}]},
+{id:"ref",label:"Danh mục TLTK",intro:"Danh mục tài liệu tham khảo liệt kê mọi nguồn đã trích trong bài, và chỉ những nguồn đó. Mỗi mục trả lời bốn câu hỏi theo đúng thứ tự: ai viết, khi nào, viết gì, tìm ở đâu.",
+anat:{title:"Bốn phần của một mục tài liệu tham khảo",cap:"Mỗi phần kết thúc bằng một dấu chấm, trừ DOI ở cuối.",parts:[["Tác giả","Ai viết?","Ajzen, I."],["Năm","Khi nào?","(1991)."],["Tiêu đề","Viết gì?","The theory of planned behavior."],["Nguồn","Tìm ở đâu?","*Organizational Behavior and Human Decision Processes*, *50*(2), 179–211. https://doi.org/10.1016/0749-5978(91)90020-T"]]},
+blocks:[
+{h:"Định dạng chung",list:["Bắt đầu ở trang mới, tiêu đề “Tài liệu tham khảo” (References) in đậm, căn giữa.","Giãn dòng đôi; thụt lề treo 0,5 inch (1,27 cm): dòng đầu sát lề, các dòng sau thụt vào.","Sắp xếp theo alphabet họ của tác giả đầu tiên.","Nguồn nào có trong danh mục thì phải được trích trong bài, và ngược lại."]},
+{h:"Tác giả",list:["Họ, rồi chữ cái đầu của tên đệm và tên, mỗi chữ có dấu chấm và cách nhau: Abdou, A. H.","Có dấu phẩy trước & ở tác giả cuối: Hwang, K., Lee, B., & Hahn, J.","Ghi đủ tối đa 20 tác giả. Từ 21 tác giả: ghi 19 người đầu, dấu ba chấm, rồi tác giả cuối cùng.","Tác giả là tổ chức thì viết đầy đủ tên tổ chức. Không có tác giả thì đưa tiêu đề lên vị trí tác giả."]},
+{h:"Năm",list:["Đặt trong ngoặc đơn, sau đó là dấu chấm: (2025).","Bài đăng trực tuyến trước khi có số tạp chí: ghi năm đăng trực tuyến.","Không có năm: (n.d.); đang in: (in press)."]},
+{h:"Tiêu đề",list:["Viết hoa kiểu câu (sentence case): chỉ viết hoa chữ đầu tiên, chữ đầu sau dấu hai chấm và danh từ riêng.","Tên bài báo, chương sách không in nghiêng.","Tên sách, báo cáo, trang web độc lập in nghiêng: *Exchange and power in social life*.","Tiêu đề đã kết thúc bằng dấu ? hoặc ! thì không thêm dấu chấm."]},
+{h:"Nguồn",list:["Tên tạp chí viết hoa các từ chính và in nghiêng; số tập in nghiêng, số kỳ trong ngoặc không in nghiêng: *Sustainability*, *14*(12).","Khoảng trang dùng gạch ngang ngắn (en dash): 179–211. Bài dùng mã bài thay cho trang thì ghi Article 7167.","DOI viết dạng đường link https://doi.org/…, không thêm “Retrieved from” hay “doi:”, không có dấu chấm ở cuối.","Sách chỉ ghi nhà xuất bản, không ghi địa điểm xuất bản."]},
+{h:"Quy tắc sắp xếp danh mục",rules:[["Xét họ tác giả đầu, từng chữ cái một","Ajzen → Blau → Groth → Organ"],["Không có gì đứng trước có chữ","Tran trước Tranfield; Yi trước Yim"],["Khác người nhưng trùng họ: xét chữ cái viết tắt của tên","Hwang, J. trước Hwang, K.; Wang, J. trước Wang, X."],["Cùng tác giả đầu: xét họ tác giả thứ hai, rồi thứ ba","Mubushar, Cerchione… (2025) trước Mubushar, Rasool… (2021), dù năm lớn hơn"],["Danh sách tác giả ngắn hơn đứng trước","Hwang, K., & Lee, B. (2019) trước Hwang, K., Lee, B., & Hahn, J. (2020)"],["Cùng tác giả: năm cũ trước, năm mới sau","Họ, A. (2019) trước Họ, A. (2023)"],["Cùng tác giả, cùng năm: thêm a, b theo tên bài","Họ, A. (2022a). Bài A… và Họ, A. (2022b). Bài B…"]]}]},
+{id:"case",label:"Các trường hợp",intro:"Mẫu cho các loại nguồn hay gặp khi viết tiểu luận và khóa luận. Phần in nghiêng trong mẫu là phần cần in nghiêng khi trình bày.",
+blocks:[
+{h:"Bài báo tạp chí",tpl:["Họ, A. A., & Họ, B. B. (Năm). Tên bài báo. *Tên Tạp Chí*, *tập*(số), trang–trang. https://doi.org/xxxx"],ex:[R.ajzen,R.hoang]},
+{h:"Bài báo có mã bài (article number)",p:"Nhiều tạp chí trực tuyến không đánh số trang mà dùng mã bài. Ghi chữ Article trước mã bài.",ex:[R.abdouS,R.zhang]},
+{h:"Bài đăng trực tuyến trước (online first)",p:"Chưa có tập, số, trang thì kết thúc bằng tên tạp chí và DOI. APA 7 không ghi cụm “Advance online publication”.",ex:[R.guan]},
+{h:"Bài báo không có DOI",p:"Ghi đường link ổn định dẫn tới bài nếu có; không có thì kết thúc ở số trang.",ex:[R.han,R.stern]},
+{h:"Sách",tpl:["Họ, A. A. (Năm). *Tên sách viết hoa kiểu câu*. Nhà xuất bản."],ex:[R.blau,R.mehr]},
+{h:"Chương trong sách có người biên tập",p:"Tên người biên tập viết chữ viết tắt trước, họ sau; một người dùng (Ed.), nhiều người dùng (Eds.).",tpl:["Họ, A. A. (Năm). Tên chương. In B. B. Họ (Ed.), *Tên sách* (pp. trang–trang). Nhà xuất bản. https://doi.org/xxxx"],ex:[R.vaneck]},
+{h:"Nguồn có nhiều tác giả",p:"Ghi đủ đến 20 tác giả. Hướng dẫn PRISMA 2020 (Page et al., 2021) có hơn 20 tác giả, nên trong danh mục chỉ ghi 19 tác giả đầu, dấu …, rồi tác giả cuối cùng.",ex:[R.donthu]},
+{h:"Báo cáo của tổ chức, trang web",p:"Khi tác giả và nhà xuất bản là một thì bỏ phần nhà xuất bản. Chỉ ghi ngày truy cập khi nội dung trang thường xuyên thay đổi.",tpl:["Tên Tổ Chức. (Năm). *Tên báo cáo* (Số hiệu nếu có). URL","Họ, A. A. (Năm, Ngày Tháng). *Tên bài viết*. Tên Website. URL"]},
+{h:"Tài liệu tiếng Việt",p:"Giữ nguyên tiêu đề tiếng Việt. Nếu bài của bạn viết bằng tiếng Anh, thêm bản dịch tiêu đề trong ngoặc vuông ngay sau tiêu đề gốc. Cách ghi tên tác giả người Việt (đầy đủ hay viết tắt) làm theo quy định của khoa hoặc tạp chí."}],
+errors:[
+["Mehrabian, A. & Russell, J.A. (1974). An Approach to Environmental Psychology. The MIT Press, Cambridge.",R.mehr,"Thiếu dấu phẩy trước &; các chữ viết tắt tên phải cách nhau; tên sách viết hoa kiểu câu và in nghiêng; APA 7 bỏ địa điểm xuất bản."],
+["Mongeon, P., & Paul-Hus, A. (2016). The Journal Coverage of Web of Science and Scopus: A Comparative Analysis. Scientometrics, 106, 213-228.","Mongeon, P., & Paul-Hus, A. (2016). The journal coverage of Web of Science and Scopus: A comparative analysis. *Scientometrics*, *106*(1), 213–228. https://doi.org/10.1007/s11192-015-1765-5","Tên bài viết hoa kiểu câu, chỉ giữ hoa ở tên riêng (Web of Science, Scopus); thiếu số kỳ; tên tạp chí và số tập in nghiêng; khoảng trang dùng gạch ngang ngắn."],
+["… Does the green perceived value matter?. Sustainability, 14(12), 7167.","… Does the green perceived value matter? *Sustainability*, *14*(12), Article 7167.","Tiêu đề đã có dấu ? thì không thêm dấu chấm; mã bài ghi kèm chữ Article."],
+["Guan, B., Xiao, T., & Deng, H. (2026). From agility to action… *Journal of Sustainable Tourism*. Advance online publication. https://doi.org/…","Guan, B., Xiao, T., & Deng, H. (2026). From agility to action… *Journal of Sustainable Tourism*. https://doi.org/…","“Advance online publication” là cách ghi của APA 6; APA 7 bỏ cụm này."],
+["Groth, M. (2005). … *Journal of Management*, 31(1), 7-27. doi:10.1177/0149206304271375","Groth, M. (2005). … *Journal of Management*, *31*(1), 7–27. https://doi.org/10.1177/0149206304271375","DOI viết dạng đường link https://doi.org/; số tập in nghiêng."],
+["Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., … Moher, D. (2021).","Ghi đủ 19 tác giả đầu, sau đó dấu … và tác giả cuối cùng.","Dấu ba chấm chỉ dùng khi nguồn có từ 21 tác giả trở lên, và chỉ đặt sau tác giả thứ 19."],
+["(Tran, Nguyen, & Nguyen, 2025) ở lần trích dẫn đầu tiên","(Tran et al., 2025)","APA 7 dùng et al. ngay từ lần đầu cho nguồn có từ 3 tác giả."]]}],
+ex:[
+{id:"a1",type:"list",title:"Sắp xếp cơ bản",task:"Chạm lần lượt các tài liệu theo đúng thứ tự trong danh mục tài liệu tham khảo.",items:[R.ajzen,R.blau,R.groth,R.organ,R.snyder,R.yigong],why:"Danh mục sắp theo họ của tác giả đầu tiên, xét từng chữ cái một. Năm xuất bản không ảnh hưởng đến thứ tự."},
+{id:"a2",type:"list",title:"Không có gì đứng trước có chữ",task:"Sắp xếp sáu tài liệu dưới đây. Chú ý các họ giống nhau ở những chữ cái đầu.",items:[R.han,R.hwangJ,R.hwangK1,R.hwangK2,R.yigong,R.yim],why:"Han trước Hwang (a đứng trước w). Hwang, J. trước Hwang, K. vì hai tác giả khác người: xét chữ viết tắt của tên. Hwang & Lee (2019) trước Hwang, Lee, & Hahn (2020) vì danh sách tác giả ngắn hơn. Yi trước Yim: không có gì đứng trước có chữ."},
+{id:"a3",type:"list",title:"Cùng tác giả đầu tiên",task:"Sáu tài liệu có ba cặp trùng tác giả đầu. Hãy sắp xếp đúng thứ tự.",items:[R.abdouH,R.abdouS,R.mubC,R.mubR,R.vt20,R.vt23],why:"Cùng tác giả đầu thì xét họ tác giả thứ hai: Hassan trước Shehata, Cerchione trước Rasool (dù bài Cerchione xuất bản năm 2025, muộn hơn). Hai bài Van Tonder trùng ba tác giả đầu, nên bài có danh sách ngắn hơn (2020) đứng trước."},
+{id:"a4",type:"list",title:"Tổng hợp tám tài liệu",task:"Sắp xếp tám tài liệu này như trong một danh mục thật.",items:[R.thai,R.tran,R.tranfield,R.tuan,R.wangJ,R.wangX,R.waris,R.zhang],why:"Thai → Tran → Tranfield (Tran trước Tranfield) → Tuan; Wang, J. trước Wang, X.; Wang trước Waris (n đứng trước r); Zhang cuối cùng."},
+{id:"b1",type:"parts",title:"Ghép mục bài báo tạp chí",task:"Ghép các mảnh thành một mục tài liệu tham khảo đúng chuẩn APA 7.",items:["Ajzen, I.","(1991).","The theory of planned behavior.","*Organizational Behavior and Human Decision Processes*,","*50*(2),","179–211.","https://doi.org/10.1016/0749-5978(91)90020-T"],why:"Tác giả → năm → tên bài → tên tạp chí, tập(số), trang → DOI."},
+{id:"b2",type:"parts",title:"Ghép mục sách",task:"Ghép các mảnh thành mục sách theo APA 7. Có một mảnh thừa không được dùng.",items:["Mehrabian, A., & Russell, J. A.","(1974).","*An approach to environmental psychology*.","MIT Press."],extra:["Cambridge, MA:"],why:"Sách gồm tác giả, năm, tên sách in nghiêng, nhà xuất bản. APA 7 không ghi địa điểm xuất bản nên “Cambridge, MA:” là mảnh thừa."},
+{id:"b3",type:"parts",title:"Ghép mục chương sách",task:"Ghép mục cho một chương trong sách có người biên tập.",items:["van Eck, N. J., & Waltman, L.","(2014).","Visualizing bibliometric networks.","In Y. Ding, R. Rousseau, & D. Wolfram (Eds.),","*Measuring scholarly impact: Methods and practice*","(pp. 285–320).","Springer.","https://doi.org/10.1007/978-3-319-10377-8_13"],why:"Tên chương không in nghiêng; sau đó là “In” + người biên tập (Eds.), tên sách in nghiêng, số trang của chương, nhà xuất bản, DOI."},
+{id:"b4",type:"parts",title:"Ghép mục bài online first",task:"Bài đã đăng trực tuyến nhưng chưa có số tạp chí. Có một mảnh thừa.",items:["Guan, B., Xiao, T., & Deng, H.","(2026).","From agility to action: How AI chatbot promotes green customer citizenship behavior.","*Journal of Sustainable Tourism*.","https://doi.org/10.1080/09669582.2026.2616653"],extra:["Advance online publication."],why:"Chưa có tập, số, trang thì kết thúc bằng tên tạp chí và DOI. “Advance online publication” là cách ghi của APA 6."},
+{id:"b5",type:"parts",title:"Ghép mục bài có mã bài",task:"Bài báo dùng mã bài thay cho số trang. Có một mảnh thừa.",items:["Zhang, X., Wan, J., & Jin, Y.","(2023).","Exploring the outcomes of customer engagement in DSR: The role of affective commitment and gamification affordance.","*Sustainability*,","*15*(6),","Article 5037.","https://doi.org/10.3390/su15065037"],extra:["Retrieved from"],why:"Mã bài ghi kèm chữ Article ở vị trí số trang. DOI viết thẳng dạng đường link, không có “Retrieved from”."},
+{id:"c1",type:"intext",title:"Sắp xếp trích dẫn trong ngoặc",task:"Năm nguồn cùng được trích cho một ý. Sắp xếp chúng trong một cặp ngoặc đơn.",items:["Ajzen, 1991","Blau, 1964","Groth, 2005","Organ, 1988","Yi & Gong, 2013"],why:"Các nguồn trong cùng một ngoặc sắp theo thứ tự alphabet như trong danh mục, ngăn cách bằng dấu chấm phẩy."},
+{id:"c2",type:"intext",title:"Trích dẫn trong ngoặc nâng cao",task:"Sắp xếp năm trích dẫn, có hai tác giả trùng họ Wang và một nhóm tác giả có hai bài.",items:["Hoang & Vu, 2025","Tuan, 2018","Van Tonder et al., 2020, 2023","J. Wang et al., 2025","X. Wang et al., 2026"],why:"Hoang → Tuan → Van Tonder → Wang. Hai tác giả Wang khác người nên có chữ viết tắt tên và sắp theo chữ viết tắt đó (J trước X). Hai bài Van Tonder gộp chung một tên, các năm tăng dần."}]
+};
+
 const KEY='nctt-progress-v2';
 let P;try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){P={}}
 if(!Array.isArray(P.wrong))P.wrong=[];
@@ -434,12 +574,15 @@ const revItem=(q,pick,n)=>{const ok=pick===q.a;const tag=pick==null?'<span class
 function renderHome(){
   const all=D.chapters,tot=Math.round(all.reduce((a,c)=>a+pct(c),0)/all.length);
   const known=all.reduce((a,c)=>a+cp(c.id).known.length,0),cards=all.reduce((a,c)=>a+c.cards.length,0);
-  app.innerHTML=`<header class="hero band"><div class="wrap"><div><h1>Nghiên cứu truyền thông</h1><p>Ôn tập 5 chương của học phần qua tóm tắt, flashcard, quiz và bài tập tình huống. Tự học theo nhịp của bạn, ôn lại đúng chỗ còn hổng.</p>
+  app.innerHTML=`<header class="hero band"><div class="wrap"><div><h1>Nghiên cứu truyền thông</h1><p>Ôn tập 5 chương của học phần qua tóm tắt, flashcard, quiz, bài tập tình huống, kèm hướng dẫn trích dẫn APA 7. Tự học theo nhịp của bạn, ôn lại đúng chỗ còn hổng.</p>
   <ol class="chain">${['Ai','Nói gì','Kênh nào','Với ai','Tác động gì'].map(x=>`<li><span>${x}</span></li>`).join('')}</ol><p class="cap">Mô hình Lasswell (1948): năm câu hỏi nền tảng của nghiên cứu truyền thông.</p></div>
   <div class="dial"><span>Tiến độ toàn môn</span><b>${tot}%</b><div class="meter"><i style="width:${tot}%"></i></div><div class="stats"><span>Thẻ đã nhớ<br><strong>${known}/${cards}</strong></span><span>Câu sai cần ôn<br><strong>${P.wrong.length}</strong></span></div></div></div></header>
   <main class="band"><div class="wrap"><h2 class="sec">Các chương</h2><p class="note">${all.length} phần học · ${cards} flashcard · ${allQ.length} câu quiz · ${all.reduce((a,c)=>a+c.cases.length,0)} tình huống</p>
   <div class="chs">${all.map(c=>{const p=pct(c);return `<a class="ch" href="#${c.id}"><span class="no">${c.no}</span><div><h2>${esc(c.title)}</h2><p class="mute">${esc(c.short)}</p><div class="parts">${parts(c).map(([n,v])=>`<span class="${v>=1?'done':''}">${v>=1?'✓ ':''}${n} ${Math.round(v*100)}%</span>`).join('')}</div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn">${p?'Học tiếp':'Bắt đầu'}</span></a>`}).join('')}</div>
-  <div class="exam-row"><a class="tile" href="#exam"><h2>Thi thử tổng hợp</h2><p>${EXN} câu ngẫu nhiên từ cả ${all.length} phần học, giới hạn ${EXN} phút, chấm điểm và giải thích từng câu sau khi nộp.</p><span class="btn">Vào thi thử</span></a>
+  <h2 class="sec gap">Kỹ năng học thuật</h2><p class="note">Mục riêng, dùng khi viết tiểu luận và khóa luận.</p>
+  <a class="apa" href="#apa"><span class="big">APA 7</span><div><h2>Hướng dẫn trích dẫn APA 7</h2><p>Cách trích dẫn trong bài, cách làm danh mục tài liệu tham khảo, các trường hợp thường gặp và ${APA.ex.length} bài thực hành sắp xếp với nguồn thật.</p><div class="bar"><i style="width:${apaPct()}%"></i></div></div><span class="btn">${apaPct()?'Học tiếp':'Bắt đầu'}</span></a>
+  <h2 class="sec gap">Ôn tập tổng hợp</h2>
+  <div class="exam-row" style="margin-top:0"><a class="tile" href="#exam"><h2>Thi thử tổng hợp</h2><p>${EXN} câu ngẫu nhiên từ cả ${all.length} phần học, giới hạn ${EXN} phút, chấm điểm và giải thích từng câu sau khi nộp.</p><span class="btn">Vào thi thử</span></a>
   <a class="tile alt" href="#exam"><h2>Ôn lại câu sai</h2><p>${P.wrong.length?`Bạn đang có ${P.wrong.length} câu từng trả lời sai. Làm lại đến khi đúng hết.`:'Chưa có câu sai nào. Câu bạn làm sai ở quiz và thi thử sẽ tự động được gom vào đây.'}</p><span class="btn ghost">Xem câu sai</span></a></div></div></main>
   <section class="band" style="padding-top:0"><div class="wrap"><h2 class="sec">Thông tin học phần</h2><div class="ig">
   <div><h3>Giảng viên</h3><p>Th.S Trần Ngọc Anh Vũ<br><span class="mute">Khoa Quan hệ công chúng và Truyền thông</span></p></div>
@@ -538,6 +681,55 @@ function renderExam(){
   <h2 class="sec">Xem lại bài làm</h2><div class="rev">${res.map((r,i)=>revItem(r.q,r.pk,i+1)).join('')}</div><div class="fcbar"><button class="btn" data-act="exnew">Làm đề khác</button>${P.wrong.length?`<button class="btn ghost" data-act="exgo" data-v="wrong">Ôn ${P.wrong.length} câu sai</button>`:''}</div></div></main>`+foot();
 }
 
+const fmt=s=>esc(s).replace(/\*(.+?)\*/g,'<i>$1</i>');
+const AP=()=>{if(!P.apa||typeof P.apa!=='object')P.apa={};P.apa.read=P.apa.read||{};P.apa.done=P.apa.done||{};return P.apa};
+const apaPct=()=>{const a=AP(),n=APA.tabs.length+APA.ex.length,k=APA.tabs.filter(t=>a.read[t.id]).length+APA.ex.filter(e=>a.done[e.id]).length;return Math.round(k/n*100)};
+const ATABS=[...APA.tabs.map(t=>[t.id,t.label]),['prac','Thực hành sắp xếp']];
+const EXT={list:'Sắp xếp danh mục TLTK',parts:'Ghép một mục TLTK',intext:'Sắp xếp trích dẫn trong ngoặc'};
+let apaTab='it',AS={cur:0,st:{}};
+const apaBlock=b=>`<article><h3>${esc(b.h)}</h3>${b.p?`<p>${fmt(b.p)}</p>`:''}${b.list?`<ul class="ul">${b.list.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`:''}${b.rules?`<dl>${b.rules.map(([r,e])=>`<dt>${esc(r)}</dt><dd>${fmt(e)}</dd>`).join('')}</dl>`:''}${b.tpl?b.tpl.map(x=>`<p class="tpl">${fmt(x)}</p>`).join(''):''}${b.ex?b.ex.map(e=>Array.isArray(e)?`<div class="exl"><span>${esc(e[0])}</span><div class="refx">${fmt(e[1])}</div></div>`:`<div class="refx">${fmt(e)}</div>`).join(''):''}${b.note?`<p class="mute small">${esc(b.note)}</p>`:''}</article>`;
+const apaTable=t=>`<figure class="figw"><figcaption><h2>${esc(t.title)}</h2><p class="mute">${esc(t.cap)}</p></figcaption><div class="scroll"><table class="tbl stack"><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(t.head[i])}">${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`;
+const anat=a=>`<figure class="figw"><figcaption><h2>${esc(a.title)}</h2><p class="mute">${esc(a.cap)}</p></figcaption><div class="anat">${a.parts.map((p,i)=>`<span class="s${i}">${fmt(p[2])}</span>`).join(' ')}</div><div class="alg">${a.parts.map((p,i)=>`<div><i class="s${i}"></i><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div></figure>`;
+const errs=l=>`<h2 class="sec gap">Lỗi thường gặp</h2><div class="errs">${l.map(([w,r,y])=>`<article><p class="lbl no">✗ Chưa đúng</p><div class="refx">${fmt(w)}</div><p class="lbl yes">✓ Đúng theo APA 7</p><div class="refx">${fmt(r)}</div><p class="mute small">${esc(y)}</p></article>`).join('')}</div>`;
+function renderApa(){
+  app.innerHTML=top('Hướng dẫn trích dẫn APA 7',`<div class="tabs" role="tablist">${ATABS.map(([k,n])=>`<button role="tab" data-act="atab" data-v="${k}" aria-selected="${k===apaTab}">${n}</button>`).join('')}</div>`)+`<main class="band"><div class="wrap" id="pane"></div></main>${foot()}`;
+  renderApaPane();
+}
+function renderApaPane(){
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===apaTab));
+  const tb=document.querySelector('.tabs'),ta=tb&&tb.querySelector('[aria-selected=true]');if(ta)tb.scrollLeft=ta.offsetLeft-tb.offsetLeft-16;
+  onKey=null;
+  if(apaTab==='prac')return pPrac();
+  const t=APA.tabs.find(x=>x.id===apaTab),a=AP(),i=ATABS.findIndex(x=>x[0]===apaTab),nx=ATABS[i+1];
+  if(!a.read[t.id]){a.read[t.id]=1;save()}
+  pane().innerHTML=`<p class="lead">${fmt(t.intro)}</p>${t.table?apaTable(t.table):''}${t.anat?anat(t.anat):''}<div class="cg">${t.blocks.map(apaBlock).join('')}</div>${t.errors?errs(t.errors):''}<div class="done-row"><button class="btn" data-act="atab" data-v="${nx[0]}">Tiếp: ${nx[1]} →</button></div><p class="mute small">${esc(APA.source)}</p>`;
+}
+const curEx=()=>{const e=APA.ex[AS.cur],all=e.items.concat(e.extra||[]);const s=AS.st[e.id]||(AS.st[e.id]={pool:shuffle(all.map((x,j)=>j)),ans:[],checked:false,reveal:false});return{e,all,s}};
+function pPrac(){
+  const a=AP(),{e,all,s}=curEx(),n=e.items.length,used=new Set(s.ans),pool=s.pool.filter(j=>!used.has(j));
+  const ok=s.ans.length===n&&s.ans.every((j,k)=>j===k),hits=s.ans.filter((j,k)=>j===k).length,inl=e.type!=='list';
+  const join=arr=>e.type==='intext'?'('+arr.join('; ')+')':arr.join(' ');
+  const canCheck=s.ans.length>0&&(e.extra?true:pool.length===0);
+  let groups='',last='';
+  APA.ex.forEach((x,i)=>{if(x.type!==last){groups+=`<p class="zl">${EXT[x.type]}</p>`;last=x.type}groups+=`<button data-act="aex" data-v="${i}" aria-current="${i===AS.cur}"><strong>${esc(x.title)}</strong><small>${a.done[x.id]?'✓ Đã hoàn thành':x.items.length+(x.extra?' mảnh, có mảnh thừa':x.type==='list'?' tài liệu':' mục')}</small></button>`});
+  let fb='';
+  if(s.checked&&ok)fb=`<div class="fb"><b>Chính xác!</b>${esc(e.why)}</div>`;
+  else if(s.checked&&!s.reveal)fb=`<div class="fb no"><b>Chưa đúng: ${hits}/${n} vị trí đúng.</b>Các mục viền đỏ đang sai vị trí${e.extra?' hoặc là mảnh thừa':''}. Bấm “Thử lại” để sửa, hoặc “Xem đáp án”.</div>`;
+  else if(s.reveal)fb=`<div class="fb no"><b>Đáp án đúng</b>${e.type==='list'?`<ol class="ol">${e.items.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>`:`<div class="refx">${fmt(join(e.items))}</div>`}<p>${esc(e.why)}</p></div>`;
+  const btns=!s.checked?`<button class="btn ghost" data-act="sclear" ${s.ans.length?'':'disabled'}>Xóa hết</button><button class="btn" data-act="scheck" ${canCheck?'':'disabled'}>Kiểm tra</button>`
+    :ok||s.reveal?`<button class="btn ghost" data-act="sredo">Làm lại bài này</button><button class="btn" data-act="snext">Bài tiếp →</button>`
+    :`<button class="btn ghost" data-act="sreveal">Xem đáp án</button><button class="btn" data-act="sretry">Thử lại</button>`;
+  pane().innerHTML=`<div class="cases prac"><div class="clist">${groups}</div><div>
+  <div class="ctx"><h2>${esc(e.title)}</h2><p>${esc(e.task)}</p></div>
+  <p class="zl">Thứ tự của bạn (${s.ans.length}/${n})${s.checked?'':' · chạm vào một mục để trả lại'}</p>
+  <div class="zone ans ${inl?'inl':''}">${s.ans.length?s.ans.map((j,k)=>`<button class="tl ${s.checked?(j===k?'ok':'bad'):''}" data-act="sback" data-v="${k}" ${s.checked?'disabled':''}>${inl?'':`<b>${k+1}</b>`}<span>${fmt(all[j])}</span></button>`).join(''):'<p class="mute">Chạm vào các mục bên dưới theo đúng thứ tự.</p>'}</div>
+  ${inl&&s.ans.length?`<p class="zl">Xem trước</p><div class="refx">${fmt(join(s.ans.map(j=>all[j])))}</div>`:''}
+  ${s.checked?'':`<p class="zl">${e.extra?'Các mảnh (có mảnh thừa không dùng đến)':'Các mục cần sắp xếp'}</p><div class="zone ${inl?'inl':''}">${pool.length?pool.map(j=>`<button class="tl" data-act="spick" data-v="${j}"><span>${fmt(all[j])}</span></button>`).join(''):'<p class="mute">Đã dùng hết. Bấm “Kiểm tra”.</p>'}</div>`}
+  ${fb}<div class="fcbar">${btns}</div></div></div>`;
+  const cl=pane().querySelector('.clist'),cur=cl&&cl.querySelector('[aria-current=true]');
+  if(cur&&getComputedStyle(cl).display==='flex')cl.scrollLeft=cur.offsetLeft-cl.offsetLeft-8;
+}
+
 const A={
   tab:v=>{tab=v;renderPane()},
   read:()=>{const p=cp(ch.id);p.read=p.read?0:1;save();renderPane()},
@@ -562,7 +754,17 @@ const A={
   exjump:v=>{EX.i=+v;renderExam()},
   exsubmit:()=>{if(!EX||EX.done)return;clearInterval(tick);EX.done=true;EX.ids.forEach(id=>mark(id,EX.ans[id]===qById(id).a));renderExam();scrollTo(0,0)},
   exnew:()=>{EX=null;renderExam()},
-  reset:(v,b)=>{if(b.dataset.sure){P={wrong:[]};save();S={};EX=null;route()}else{b.dataset.sure='1';b.textContent='Bấm lần nữa để xóa hết'}}
+  atab:v=>{apaTab=v;renderApaPane();scrollTo(0,0)},
+  aex:v=>{AS.cur=+v;renderApaPane()},
+  spick:v=>{const {s}=curEx();if(s.checked)return;s.ans.push(+v);renderApaPane()},
+  sback:v=>{const {s}=curEx();if(s.checked)return;s.ans.splice(+v,1);renderApaPane()},
+  sclear:()=>{const {s}=curEx();s.ans=[];renderApaPane()},
+  scheck:()=>{const {e,s}=curEx();s.checked=true;if(s.ans.length===e.items.length&&s.ans.every((j,k)=>j===k)){AP().done[e.id]=1;save()}renderApaPane()},
+  sretry:()=>{const {s}=curEx();s.checked=false;renderApaPane()},
+  sreveal:()=>{const {s}=curEx();s.reveal=true;renderApaPane()},
+  sredo:()=>{delete AS.st[APA.ex[AS.cur].id];renderApaPane()},
+  snext:()=>{AS.cur=(AS.cur+1)%APA.ex.length;renderApaPane();scrollTo(0,0)},
+  reset:(v,b)=>{if(b.dataset.sure){P={wrong:[]};save();S={};EX=null;AS={cur:0,st:{}};route()}else{b.dataset.sure='1';b.textContent='Bấm lần nữa để xóa hết'}}
 };
 
 function route(){
@@ -570,6 +772,7 @@ function route(){
   const h=location.hash.slice(1),c=D.chapters.find(x=>x.id===h);
   if(c){if(ch!==c){ch=c;tab='sum';S={}}renderCh()}
   else if(h==='exam'){renderExam()}
+  else if(h==='apa'){renderApa()}
   else{renderHome()}
   scrollTo(0,0);
 }
