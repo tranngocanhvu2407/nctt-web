@@ -12,7 +12,7 @@ File này là "bộ nhớ" của dự án. Khi muốn phát triển thêm, hãy 
 
 - Toàn bộ web nằm trong **một file `index.html`**: HTML, CSS, JavaScript và dữ liệu. Không cần build, không dùng thư viện. Chỉ tải font Be Vietnam Pro từ Google Fonts (không có mạng thì dùng font hệ thống).
 - Chạy được khi mở file trực tiếp, trên GitHub Pages hoặc bất kỳ host tĩnh nào.
-- Điều hướng bằng hash: `#home`, `#c1`, `#c2`, `#c3`, `#c4`, `#c5a`, `#c5b`, `#exam`, `#apa`, `#kltn`.
+- Điều hướng bằng hash: `#home`, `#c1`, `#c2`, `#c3`, `#c4`, `#c5a`, `#c5b`, `#exam`, `#apa`, `#kltn`, `#theory`, `#theory/<id>` (ví dụ `#theory/hall`).
 - Mỗi chương có 4 tab: Tóm tắt, Flashcard, Quiz, Tình huống. Thêm thi thử (`EXN = 15` câu, 15 phút) và ôn lại câu sai.
 - Tiến độ lưu trong `localStorage`, key `nctt-progress-v2`, dạng
   `{ "<chapterId>": {read, known:[cardIdx], best, cases:[caseIdx]}, wrong:["c1-3", ...] }`.
@@ -66,6 +66,13 @@ Lưu ý khi sửa dữ liệu:
   - `const RUB = [{id, name, w, when, crit:[[tiêu chí, trọng số %, Tốt, Khá, Trung bình, Yếu]], after}]` và `const LEV` (4 mức điểm).
   - `const KL = {note, tabs:[...]}`. Mỗi tab: `id, label, title?, role?, intro`, tùy chọn `stack` (sơ đồ bố cục), `steps` (lộ trình), `weights:true` (thanh tỉ trọng, máy tính, rubric), `outline` (mục cần có), `rubric` [[người chấm, tiêu chí, %]], `figs` (dùng chung `fig()`), `blocks` (dùng chung `apaBlock`, thêm `link:[href, nhãn]`), `table`, `errs` [[chưa đúng, nên viết]].
 - Mốc thời gian là của K29. Khóa sau cần cập nhật `steps` trong tab `tq` và dòng `KL.note`.
+
+## Mục riêng: Communication Theory (`#theory`, thêm ngày 12/12/2026)
+
+- Giới thiệu lần lượt từng lý thuyết nền. Trang chủ có mục “Communication Theory” (lưới thẻ `thGrid()`, kèm thẻ “Lý thuyết tiếp theo · Đang biên soạn”); `#theory` là trang danh sách; `#theory/<id>` là trang một lý thuyết, có tab (`tTab`, action `ttab`).
+- Lý thuyết 01: Encoding/Decoding, Hall (1980). Nguồn: bài luận gốc (bản trích tr. 117–127, sách gốc tr. 128–138, chênh 11) và bài giảng pptx “Encoding/Decoding: Lý thuyết tiếp nhận và thực hành phân tích truyền thông” (ví dụ MILO, Bắc Bling; mọi phát ngôn khán giả là giả định). 7 tab: Tổng quan, Mô hình & khái niệm (có sơ đồ `edDiag()` vẽ lại từ tr. 120), Ba vị thế giải mã, Trường hợp phân tích, Vận dụng trong nghiên cứu (codebook, câu hỏi phỏng vấn, mẫu viết lý thuyết nền), Phê bình & tài liệu (Parkin 1971, Morley 1980, Hall 1994, Shaw 2017), Luyện tập phân loại 8 câu (trạng thái `TP`, không lưu localStorage).
+- **Thêm lý thuyết mới**: thêm một object vào mảng `TH` (`id, no, name, vn, author, tag, blurb, src, tabs:[{id,label,parts:[...]}]`, tùy chọn `pos`, `prac`). Các loại `parts` (`k`): `p` đoạn dẫn, `q` trích dẫn ngắn (t, c, v), `b` khối nội dung dùng chung `apaBlock` (+`link`), `t` bảng (`apaTable`), `h` tiêu đề mục, `e` bảng hiểu sai (`rows`), `diag` sơ đồ riêng của Hall, `pos` ba vị thế, `steps` quy trình, `refs` danh mục APA, `prac` bài luyện tập. Các khối `b` liền nhau tự gom thành lưới 2 cột. Không cần sửa route hay trang chủ.
+- Giữ quy tắc bản quyền: mỗi nguồn trích nguyên văn tối đa một câu ngắn; còn lại diễn giải kèm số trang.
 
 ## Thiết kế
 
