@@ -19,6 +19,8 @@ Tổng cộng 66 flashcard, 68 câu quiz có giải thích, 12 tình huống nhi
 
 **Mục riêng: Hướng dẫn trích dẫn APA 7** (`#apa`): lý thuyết trích dẫn trong bài, cách làm danh mục tài liệu tham khảo, các trường hợp và lỗi thường gặp, cùng 11 bài thực hành sắp xếp (sắp xếp danh mục, ghép một mục TLTK, sắp xếp trích dẫn trong ngoặc).
 
+**Điểm danh buổi học** (`#diemdanh`): sinh viên làm đúng 10/10 câu trắc nghiệm trong thời gian điểm danh đầu buổi; kết quả ghi về Google Sheet của giảng viên qua Google Apps Script (`tools/diem_danh_apps_script.gs`).
+
 **Mục riêng: Communication Theory** (`#theory`): giới thiệu lần lượt các lý thuyết nền. Lý thuyết đầu tiên là Encoding/Decoding của Stuart Hall (1980): mô hình, khái niệm then chốt, ba vị thế giải mã, phân tích trường hợp MILO và Bắc Bling, cách vận dụng trong nghiên cứu, phê bình, tài liệu tham khảo và 8 câu luyện tập phân loại.
 
 **Mục riêng: Hướng dẫn viết Khóa luận tốt nghiệp** (`#kltn`): bố cục 5 chương và phần kết luận, kiến nghị; cách viết, lỗi thường gặp và tiêu chí chấm liên quan của từng chương; lộ trình K29; tỉ trọng điểm, máy tính điểm và 3 rubric chấm; quy định liêm chính học thuật và sử dụng AI.

@@ -13,6 +13,10 @@ REPO   <- "nctt-web"                                # ten repo, cung la duong da
 FOLDER <- file.path(path.expand("~"), "nctt-web")   # noi luu ma nguon tren may ban
 MSG    <- "Cap nhat web on tap NCTT"                # ghi chu cho lan cap nhat nay
 
+# Link Web App cua Google Apps Script diem danh (dang https://script.google.com/macros/s/.../exec).
+# Chi can dan 1 lan; de trong "" thi giu nguyen link da gan truoc do.
+DIEM_DANH_URL <- ""
+
 FILES <- list() # @@FILES@@
 
 local({
@@ -64,6 +68,12 @@ local({
       tmp <- file.path(tempdir(), paste0("nctt-", format(Sys.time(), "%H%M%S")))
       gert::git_clone(auth_url, tmp, password = tok, verbose = FALSE)
       file.copy(file.path(tmp, ".git"), FOLDER, recursive = TRUE)
+      tryCatch({                                  # lay day du file hien co tren GitHub ve thu muc
+        br <- gert::git_branch_list(local = TRUE, repo = FOLDER)$name
+        if ("main" %in% br) gert::git_branch_checkout("main", force = TRUE, repo = FOLDER)
+        else gert::git_branch_create("main", ref = "origin/main", checkout = TRUE, repo = FOLDER)
+        gert::git_reset_hard(ref = "origin/main", repo = FOLDER)
+      }, error = function(e) say("Luu y: chua lay duoc file cu ve may (", conditionMessage(e), ")."))
     } else {
       gert::git_init(FOLDER)
     }
@@ -78,9 +88,20 @@ local({
     writeBin(if (length(b)) memDecompress(b, "gzip") else raw(0), f)
   }
 
+  extra <- character(0)
+  u <- trimws(DIEM_DANH_URL)
+  if (nzchar(u)) {
+    if (!grepl("^https://script\\.google\\.com/(a/macros/[^/]+|macros)/s/[A-Za-z0-9_-]+/exec$", u))
+      stop("Link diem danh chua dung. Link dung co dang https://script.google.com/macros/s/.../exec (copy o buoc Deploy cua Apps Script).")
+    writeLines(paste0('{"url":"', u, '"}'), file.path(FOLDER, "diemdanh.json"))
+    extra <- "diemdanh.json"
+    say("Da gan link diem danh: ", u)
+  }
+
   # ---- 5. Commit va day len ---------------------------------------------
-  gert::git_add(names(FILES), repo = FOLDER)
-  if (nrow(gert::git_status(repo = FOLDER)) > 0) {
+  gert::git_add(c(names(FILES), extra), repo = FOLDER)
+  st <- gert::git_status(repo = FOLDER)
+  if (any(st$staged)) {
     gert::git_commit(MSG, author = sig, committer = sig, repo = FOLDER)
   } else say("Khong co thay doi moi so voi lan truoc.")
   cur <- gert::git_branch(repo = FOLDER)

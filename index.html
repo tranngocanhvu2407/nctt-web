@@ -352,6 +352,40 @@ a.apa.k .big{color:var(--skyink)}
 @media(max-width:900px){.pos{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.ths,.tpl2{grid-template-columns:minmax(0,1fr)}.edg{grid-template-columns:minmax(0,1fr)}.eda{flex-direction:row;justify-content:center;gap:8px}.eda b::before{content:"↓";font-size:24px}.thc .no{font-size:34px}.tq blockquote{font-size:19px}}
 </style>
+<style>
+a.ddb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin:0 0 30px;padding:18px 22px;border-radius:16px;background:var(--red);color:#fff;text-decoration:none}
+a.ddb:hover{outline:3px solid var(--ink)}
+a.ddb .big{font-size:34px;line-height:1}
+a.ddb h2{font-size:21px;margin:0}a.ddb p{margin:2px 0 0;opacity:.92}
+a.ddb .btn{background:#fff;color:var(--red)}
+.ddform{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.ddbox{padding:22px;border:1.5px solid var(--line);border-radius:16px}
+.ddbox.soft{background:var(--card);border-color:transparent}
+.ddbox h2{font-size:20px;margin-bottom:12px}
+.ddbox label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;margin-bottom:14px}
+.ddbox input,.ddbox select{min-height:48px;font:inherit;font-size:17px;font-weight:400;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.ddbox input:focus,.ddbox select:focus{outline:3px solid var(--sky);border-color:var(--ink)}
+.ddmsg{padding:10px 14px;border-radius:10px;background:var(--badbg);color:var(--bad);font-weight:600}
+.ddbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;margin-bottom:16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600}
+.ddbar span{font-size:14px}
+.ddbar b{font-size:24px;font-variant-numeric:tabular-nums}.ddbar b.low{color:#ff8a75}
+.ddq{list-style:none;margin:0;padding:0;counter-reset:q;display:grid;gap:14px}
+.ddq li{padding:18px;border:1.5px solid var(--line);border-radius:16px;counter-increment:q}
+.ddq .s{font-size:17px;font-weight:600;margin:0 0 12px}
+.ddq .s::before{content:"Câu " counter(q) ". ";color:var(--red)}
+.ddq .tpo{flex-direction:column;align-items:stretch}
+.ddq .tpo button{text-align:left;border-radius:12px}
+.tpo button.sel{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.ddsend{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:12px 0;background:var(--bg);font-weight:600;border-top:1px solid var(--line)}
+.ddres{padding:28px;border-radius:18px;text-align:center;margin-bottom:18px}
+.ddres .big{display:block;font-size:56px;font-weight:800;line-height:1.1}
+.ddres h2{font-size:26px;margin:6px 0}
+.ddres.ok{background:var(--okbg)}.ddres.ok .big{color:var(--ok)}
+.ddres.bad{background:var(--badbg)}.ddres.bad .big{color:var(--bad)}
+.ddres.mid{background:var(--card)}.ddres.mid .big{color:var(--red)}
+.ddres .btn{margin-top:10px}
+@media(max-width:800px){.ddform{grid-template-columns:minmax(0,1fr)}a.ddb{grid-template-columns:auto minmax(0,1fr)}a.ddb .btn{grid-column:1/-1;justify-self:start}}
+</style>
 <div id="app"><header class="hero band"><div class="wrap"><div><h1>Nghiên cứu truyền thông</h1><p>Đang tải bài học…</p></div></div></header></div>
 <script>
 {
@@ -895,7 +929,7 @@ function renderHome(){
   app.innerHTML=`<header class="hero band"><div class="wrap"><div><h1>Nghiên cứu truyền thông</h1><p>Ôn tập 5 chương của học phần qua tóm tắt, flashcard, quiz, bài tập tình huống, kèm lý thuyết nền, hướng dẫn trích dẫn APA 7 và viết khóa luận. Tự học theo nhịp của bạn, ôn lại đúng chỗ còn hổng.</p>
   <ol class="chain">${['Ai','Nói gì','Kênh nào','Với ai','Tác động gì'].map(x=>`<li><span>${x}</span></li>`).join('')}</ol><p class="cap">Mô hình Lasswell (1948): năm câu hỏi nền tảng của nghiên cứu truyền thông.</p></div>
   <div class="dial"><span>Tiến độ toàn môn</span><b>${tot}%</b><div class="meter"><i style="width:${tot}%"></i></div><div class="stats"><span>Thẻ đã nhớ<br><strong>${known}/${cards}</strong></span><span>Câu sai cần ôn<br><strong>${P.wrong.length}</strong></span></div></div></div></header>
-  <main class="band"><div class="wrap"><h2 class="sec">Các chương</h2><p class="note">${all.length} phần học · ${cards} flashcard · ${allQ.length} câu quiz · ${all.reduce((a,c)=>a+c.cases.length,0)} tình huống</p>
+  <main class="band"><div class="wrap"><a class="ddb" href="#diemdanh"><span class="big">✓</span><div><h2>Điểm danh buổi học</h2><p>Làm đúng 10/10 câu trắc nghiệm trong thời gian điểm danh đầu buổi để được ghi nhận có mặt.</p></div><span class="btn">Vào điểm danh</span></a><h2 class="sec">Các chương</h2><p class="note">${all.length} phần học · ${cards} flashcard · ${allQ.length} câu quiz · ${all.reduce((a,c)=>a+c.cases.length,0)} tình huống</p>
   <div class="chs">${all.map(c=>{const p=pct(c);return `<a class="ch" href="#${c.id}"><span class="no">${c.no}</span><div><h2>${esc(c.title)}</h2><p class="mute">${esc(c.short)}</p><div class="parts">${parts(c).map(([n,v])=>`<span class="${v>=1?'done':''}">${v>=1?'✓ ':''}${n} ${Math.round(v*100)}%</span>`).join('')}</div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn">${p?'Học tiếp':'Bắt đầu'}</span></a>`}).join('')}</div>
   <h2 class="sec gap">Communication Theory</h2><p class="note">Lý thuyết nền cho nghiên cứu truyền thông, giới thiệu lần lượt từng lý thuyết. <a href="#theory">Xem tất cả →</a></p>
   ${thGrid()}
@@ -1131,6 +1165,90 @@ function renderTPane(){
   pane().innerHTML=`<a class="crumb" href="#theory">← Communication Theory</a>${h}<div class="done-row kn">${pv?`<button class="btn ghost" data-act="ttab" data-v="${pv.id}">← ${esc(pv.label)}</button>`:''}${nx?`<button class="btn" data-act="ttab" data-v="${nx.id}">Tiếp: ${esc(nx.label)} →</button>`:''}</div><p class="mute small">${esc(T.src)}</p>`;
 }
 
+const DDK='nctt-dd';
+let DD={url:null,cfg:null,ph:'form',msg:'',busy:false};
+const ddMe=()=>{try{return JSON.parse(localStorage.getItem(DDK))||{}}catch(e){return {}}};
+const ddQ=id=>{const [c,i]=id.split(':'),C=D.chapters.find(x=>x.id===c);return C&&C.quiz[+i]};
+const ddNow=()=>Date.now()+(DD.off||0);
+const ddClock=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+async function ddCall(body){
+  const r=await fetch(DD.url,{method:'POST',body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.json();
+}
+async function renderDD(){
+  app.innerHTML=top('Điểm danh buổi học')+`<main class="band"><div class="wrap" id="pane"><p class="lead">Đang kết nối máy chủ điểm danh…</p></div></main>${foot()}`;
+  if(DD.url==null){try{const r=await fetch('diemdanh.json',{cache:'no-store'});DD.url=r.ok?((await r.json()).url||''):''}catch(e){DD.url=''}}
+  if(location.hash!=='#diemdanh')return;
+  if(!DD.url){pane().innerHTML=`<div class="ddbox"><h2>Điểm danh chưa được bật</h2><p>Giảng viên chưa kết nối máy chủ điểm danh cho web này. Hãy điểm danh theo hướng dẫn của giảng viên trên lớp.</p></div>`;return}
+  if(DD.ph==='form'||DD.ph==='done')await ddLoad();
+  ddDraw();
+}
+async function ddLoad(){
+  try{const c=await ddCall({action:'config'});if(c.ok){DD.cfg=c;DD.off=c.now-Date.now()}else DD.msg=c.msg}
+  catch(e){DD.msg='Không kết nối được máy chủ điểm danh. Kiểm tra mạng rồi tải lại trang.'}
+}
+function ddDraw(){
+  clearInterval(tick);const p=pane();if(!p)return;
+  if(DD.ph==='quiz')return ddQuiz();
+  if(DD.ph==='done')return ddDone();
+  const me=ddMe(),L=(DD.cfg&&DD.cfg.lops)||[];
+  const st=l=>l.open?`đang mở đến ${new Date(l.end).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'})}`:l.next?`mở lúc ${l.next.gio} ngày ${l.next.ngay}`:'không có buổi sắp tới';
+  p.innerHTML=`<p class="lead">Điểm danh bằng 10 câu trắc nghiệm trong thời gian điểm danh đầu buổi. Đúng đủ 10/10 mới được ghi nhận có mặt; chưa đạt thì làm lượt mới với bộ câu khác, làm bao nhiêu lượt cũng được cho đến khi hết giờ.</p>
+  <div class="ddform"><div class="ddbox"><h2>Thông tin của bạn</h2>
+  <label for="dd-lop">Lớp học phần<select id="dd-lop">${L.length?L.map(l=>`<option value="${esc(l.lop)}" ${l.lop===me.lop?'selected':''}>${esc(l.lop)} · ${st(l)}</option>`).join(''):'<option value="">Chưa có lớp nào</option>'}</select></label>
+  <label for="dd-mssv">MSSV<input id="dd-mssv" autocomplete="off" inputmode="text" maxlength="15" value="${esc(me.mssv||'')}" placeholder="Ví dụ 2273201080001"></label>
+  <label for="dd-ten">Họ và tên<input id="dd-ten" autocomplete="name" maxlength="60" value="${esc(me.ten||'')}" placeholder="Nguyễn Văn A"></label>
+  ${DD.msg?`<p class="ddmsg" role="alert">${esc(DD.msg)}</p>`:''}
+  <button class="btn" data-act="ddstart" ${DD.busy||!L.length?'disabled':''}>${DD.busy?'Đang lấy câu hỏi…':'Bắt đầu điểm danh'}</button></div>
+  <div class="ddbox soft"><h2>Quy tắc</h2><ul class="ul"><li>Chỉ làm được trong khung giờ điểm danh của buổi học. Giờ tính theo máy chủ, không theo điện thoại.</li><li>Mỗi lượt có 10 câu ngẫu nhiên. Web chỉ báo số câu đúng, không báo câu nào sai.</li><li>Nộp sau khi hết giờ thì lượt đó không được ghi nhận.</li><li>Nhập đúng MSSV của chính mình. Điểm danh hộ là vi phạm quy chế.</li></ul></div></div>`;
+}
+function ddQuiz(){
+  const q=DD.q,n=q.ids.length,got=q.ans.filter(x=>x!=null).length;
+  pane().innerHTML=`<div class="ddbar"><span>${esc(q.lop)} · MSSV ${esc(q.mssv)} · Lượt ${q.lan}</span><b id="dd-clock" aria-live="off">${ddClock(q.end-ddNow())}</b></div>
+  ${DD.msg?`<p class="ddmsg" role="alert">${esc(DD.msg)}</p>`:''}
+  <ol class="ddq">${q.ids.map((id,i)=>{const it=ddQ(id);if(!it)return `<li><p>Câu hỏi không tải được. Hãy tải lại trang.</p></li>`;return `<li><p class="s">${esc(it.q)}</p><div class="tpo">${q.perm[i].map(o=>`<button data-act="ddpick" data-v="${i}:${o}" class="${q.ans[i]===o?'sel':''}" aria-pressed="${q.ans[i]===o}">${esc(it.o[o])}</button>`).join('')}</div></li>`}).join('')}</ol>
+  <div class="ddsend"><span id="dd-got">Đã chọn ${got}/${n}</span><button class="btn" id="dd-sub" data-act="ddsubmit" ${got<n||DD.busy?'disabled':''}>${DD.busy?'Đang chấm…':'Nộp bài'}</button></div>`;
+  tick=setInterval(()=>{const el=document.getElementById('dd-clock');if(!el){clearInterval(tick);return}const left=q.end-ddNow();el.textContent=ddClock(left);el.classList.toggle('low',left<120000);if(left<=0){clearInterval(tick);DD.ph='done';DD.res={late:true,msg:'Đã hết giờ điểm danh. Lượt đang làm không được ghi nhận.'};ddDraw()}},500);
+}
+function ddDone(){
+  const r=DD.res||{},q=DD.q||{};
+  const box=r.pass?`<div class="ddres ok"><span class="big">✓</span><h2>Đã điểm danh</h2><p><b>MSSV ${esc(r.mssv||q.mssv)}</b> · Lớp ${esc(r.lop||q.lop)} · Buổi ${esc(r.ngay||q.ngay)} · lúc ${esc(r.at||'')}</p><p class="mute">Kết quả đã được ghi vào danh sách của giảng viên. Có thể chụp màn hình lại để đối chiếu khi cần.</p></div>`
+  :r.late||r.closed?`<div class="ddres bad"><span class="big">✕</span><h2>${r.closed?'Không thể điểm danh':'Không được ghi nhận'}</h2><p>${esc(r.msg||'')}</p>${r.retry?`<button class="btn" data-act="ddstart" ${DD.busy?'disabled':''}>${DD.busy?'Đang lấy câu hỏi…':'Làm lượt mới'}</button>`:''}</div>`
+  :`<div class="ddres mid"><span class="big">${r.score}/${r.total}</span><h2>Chưa đủ 10/10</h2><p>Bạn cần trả lời đúng tất cả các câu. Lượt mới sẽ có 10 câu khác. Thời gian còn lại: <b id="dd-clock">${ddClock((q.end||0)-ddNow())}</b></p><button class="btn" data-act="ddstart" ${DD.busy?'disabled':''}>${DD.busy?'Đang lấy câu hỏi…':'Làm lượt mới'}</button></div>`;
+  pane().innerHTML=box+(DD.msg?`<p class="ddmsg" role="alert">${esc(DD.msg)}</p>`:'')+`<p><button class="btn ghost" data-act="ddback">← Về màn hình điểm danh</button></p>`;
+  if(!r.pass&&!r.late&&!r.closed)tick=setInterval(()=>{const el=document.getElementById('dd-clock');if(!el){clearInterval(tick);return}const left=(q.end||0)-ddNow();el.textContent=ddClock(left);if(left<=0){clearInterval(tick);DD.res={late:true,msg:'Đã hết giờ điểm danh.'};ddDraw()}},500);
+}
+async function ddStart(){
+  if(DD.busy)return;
+  const prev=DD.q;let lop,mssv,ten;
+  if(DD.ph==='form'){
+    lop=(document.getElementById('dd-lop')||{}).value;mssv=((document.getElementById('dd-mssv')||{}).value||'').trim().toUpperCase();ten=((document.getElementById('dd-ten')||{}).value||'').trim().replace(/\s+/g,' ');
+    if(!/^[A-Z0-9]{6,15}$/.test(mssv)){DD.msg='MSSV chỉ gồm chữ và số, từ 6 đến 15 ký tự.';return ddDraw()}
+    if(ten.length<2){DD.msg='Hãy nhập họ và tên.';return ddDraw()}
+    try{localStorage.setItem(DDK,JSON.stringify({lop,mssv,ten}))}catch(e){}
+  }else{lop=prev.lop;mssv=prev.mssv;ten=prev.ten}
+  DD.busy=true;DD.msg='';ddDraw();
+  try{
+    const r=await ddCall({action:'start',lop,mssv,ten});
+    DD.busy=false;
+    if(!r.ok){if(DD.ph==='form'){DD.msg=r.msg;ddDraw()}else{DD.res={closed:true,msg:r.msg};DD.ph='done';ddDraw()}return}
+    DD.off=r.now-Date.now();
+    DD.q={token:r.token,ids:r.ids,end:r.end,lan:r.lan,lop,mssv,ten,ngay:r.ngay,ans:r.ids.map(()=>null),perm:r.ids.map(id=>{const it=ddQ(id);return shuffle((it?it.o:[]).map((_,i)=>i))})};
+    DD.ph='quiz';ddDraw();scrollTo(0,0);
+  }catch(e){DD.busy=false;DD.msg='Không kết nối được máy chủ. Kiểm tra mạng rồi bấm lại.';ddDraw()}
+}
+async function ddSubmit(){
+  const q=DD.q;if(DD.busy||!q||q.ans.some(x=>x==null))return;
+  DD.busy=true;DD.msg='';const b=document.getElementById('dd-sub');if(b){b.disabled=true;b.textContent='Đang chấm…'}
+  try{
+    const r=await ddCall({action:'submit',token:q.token,ans:q.ans});
+    DD.busy=false;
+    if(!r.ok){DD.res={closed:true,retry:true,msg:r.msg};DD.ph='done';ddDraw();return}
+    DD.res=r;DD.ph='done';ddDraw();scrollTo(0,0);
+  }catch(e){DD.busy=false;DD.msg='Không gửi được bài. Kiểm tra mạng rồi bấm Nộp bài lại.';ddDraw()}
+}
+
 const A={
   tab:v=>{tab=v;renderPane()},
   read:()=>{const p=cp(ch.id);p.read=p.read?0:1;save();renderPane()},
@@ -1157,6 +1275,12 @@ const A={
   exnew:()=>{EX=null;renderExam()},
   atab:v=>{apaTab=v;renderApaPane();scrollTo(0,0)},
   ttab:v=>{tTab=v;renderTPane();scrollTo(0,0)},
+  ddstart:()=>ddStart(),
+  ddsubmit:()=>ddSubmit(),
+  ddback:()=>{DD.ph='form';DD.msg='';DD.res=null;renderDD()},
+  ddpick:v=>{const [i,o]=v.split(':').map(Number),q=DD.q;if(!q||DD.ph!=='quiz')return;q.ans[i]=o;
+    document.querySelectorAll(`[data-act=ddpick][data-v^="${i}:"]`).forEach(b=>{const on=b.dataset.v===i+':'+o;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+    const g=q.ans.filter(x=>x!=null).length,el=document.getElementById('dd-got'),sb=document.getElementById('dd-sub');if(el)el.textContent=`Đã chọn ${g}/${q.ids.length}`;if(sb)sb.disabled=g<q.ids.length||DD.busy},
   tpick:v=>{const [i,o]=v.split(':');if(TP[i]==null){TP[i]=o;const y=scrollY;renderTPane();scrollTo(0,y)}},
   tprst:()=>{TP={};renderTPane();scrollTo(0,0)},
   ktab:v=>{kTab=v;if(location.hash!=='#kltn'){location.hash='kltn'}else{renderKPane();scrollTo(0,0)}},
@@ -1179,6 +1303,7 @@ function route(){
   else if(h==='exam'){renderExam()}
   else if(h==='apa'){renderApa()}
   else if(h==='kltn'){renderK()}
+  else if(h==='diemdanh'){renderDD()}
   else if(h==='theory'){renderTI()}
   else if(h.startsWith('theory/')){const t=TH.find(x=>'theory/'+x.id===h);t?renderT(t):renderTI()}
   else{renderHome()}

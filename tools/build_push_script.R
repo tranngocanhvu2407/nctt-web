@@ -3,7 +3,8 @@
 # Ket qua: day_len_github.R (nhung toan bo file duoi dang gzip + hex, chi gom ky tu ASCII).
 
 files <- c("index.html", "README.md", "CLAUDE.md", ".nojekyll",
-           "tools/day_len_github_template.R", "tools/build_push_script.R")
+           "tools/day_len_github_template.R", "tools/build_push_script.R",
+           "diemdanh-bank.json", "tools/make_bank.js", "tools/diem_danh_apps_script.gs")
 enc <- function(f) {
   n <- file.info(f)$size
   if (n == 0) return('""')

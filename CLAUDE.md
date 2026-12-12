@@ -67,6 +67,16 @@ Lưu ý khi sửa dữ liệu:
   - `const KL = {note, tabs:[...]}`. Mỗi tab: `id, label, title?, role?, intro`, tùy chọn `stack` (sơ đồ bố cục), `steps` (lộ trình), `weights:true` (thanh tỉ trọng, máy tính, rubric), `outline` (mục cần có), `rubric` [[người chấm, tiêu chí, %]], `figs` (dùng chung `fig()`), `blocks` (dùng chung `apaBlock`, thêm `link:[href, nhãn]`), `table`, `errs` [[chưa đúng, nên viết]].
 - Mốc thời gian là của K29. Khóa sau cần cập nhật `steps` trong tab `tq` và dòng `KL.note`.
 
+## Điểm danh bằng quiz (`#diemdanh`, thêm ngày 12/12/2026)
+
+- Quy tắc giảng viên chọn: mỗi buổi mở điểm danh trong N phút đầu giờ (mặc định 30); sinh viên chọn lớp, nhập MSSV và họ tên, làm 10 câu ngẫu nhiên; đúng 10/10 mới ghi “Có mặt”, chưa đạt thì làm lượt mới với bộ câu khác; quá giờ thì không ghi nhận. Không dùng mã buổi học, không kiểm tra MSSV với danh sách lớp, hỗ trợ nhiều lớp học phần.
+- Máy chủ: Google Apps Script gắn vào Google Sheet của giảng viên, mã ở `tools/diem_danh_apps_script.gs`. Sheet “Lịch học” (Lớp, Ngày dd/mm/yyyy, Giờ bắt đầu hh:mm, Số phút, Chương c1,c2… để trống = tất cả), “Điểm danh” (mỗi MSSV một dòng mỗi buổi khi đạt), “Nhật ký” (mọi lượt nộp), menu “Điểm danh NCTT” có Cài đặt lần đầu và Tạo bảng tổng hợp theo lớp (sheet “TH <lớp>”).
+- Giờ tính theo máy chủ (UTC+7). Máy chủ chọn câu, giữ lượt bằng token trong CacheService, chấm bằng `diemdanh-bank.json` lấy từ GitHub Pages (cache 1 giờ). Web chỉ hiển thị câu theo id `chương:chỉ số` từ `D.chapters[].quiz`, không báo câu nào sai.
+- **Khi thêm hoặc sửa câu quiz**: chạy `node tools/make_bank.js` để tạo lại `diemdanh-bank.json` trước khi build. Chỉ thêm câu vào cuối mảng để không lệch id.
+- Link Web App nằm trong `diemdanh.json` trên repo (`{"url":"https://script.google.com/macros/s/.../exec"}`). File này KHÔNG nằm trong danh sách build; người dùng gắn link bằng biến `DIEM_DANH_URL` ở đầu `day_len_github.R`, các lần đẩy sau để trống thì link được giữ nguyên. Thiếu file thì trang báo “Điểm danh chưa được bật”.
+- Kiểm thử: `/tmp/ddtest/gas_mock.js` giả lập Apps Script (SpreadsheetApp, CacheService…) chạy HTTP ở cổng 8787; Playwright chạy các luồng đạt, chưa đạt rồi làm lại, đã điểm danh, chưa mở, đã đóng, nộp trễ, token giả.
+- Giới hạn đã báo giảng viên: không chứng minh sinh viên có mặt trong lớp (có thể làm từ xa hoặc làm hộ); đáp án quiz vốn công khai trên web ôn tập.
+
 ## Mục riêng: Communication Theory (`#theory`, thêm ngày 12/12/2026)
 
 - Giới thiệu lần lượt từng lý thuyết nền. Trang chủ có mục “Communication Theory” (lưới thẻ `thGrid()`, kèm thẻ “Lý thuyết tiếp theo · Đang biên soạn”); `#theory` là trang danh sách; `#theory/<id>` là trang một lý thuyết, có tab (`tTab`, action `ttab`).
