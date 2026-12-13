@@ -3,62 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ôn tập Nghiên cứu truyền thông</title>
+<title>NCTT Learning Hub · Ôn tập Nghiên cứu truyền thông</title>
+<meta name="description" content="Ôn tập học phần Nghiên cứu truyền thông: tóm tắt, flashcard, quiz, tình huống, thi thử, lý thuyết nền, APA 7, hướng dẫn khóa luận.">
+<meta name="theme-color" content="#F6F7FA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study tool: friendly, focused, no clutter
-   IDEA an "on air" study booklet: red broadcast signal band over index cards
-   PICTURE the working study map itself; Lasswell chain in the band
-   COLOUR white / near-black, signal red #d13b23 dominant, sky #dcebff support, ink accent
-   TYPE Be Vietnam Pro 800 + Be Vietnam Pro (full Vietnamese diacritics)
-   LAYOUT red band: title left, progress dial right; chapter rows full width; stacks under 700px */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#151515,#f2f2f2);--mute:light-dark(#585858,#ababab);--line:light-dark(#e2e2e2,#2f2f2f);--card:light-dark(#f5f5f3,#1c1c1c);--sky:light-dark(#dcebff,#18232f);--skyink:light-dark(#0b3a6f,#a9cdf5);--red:#d13b23;--ok:light-dark(#17703f,#62d394);--okbg:light-dark(#e6f6ec,#11301f);--bad:light-dark(#b42318,#ff8a80);--badbg:light-dark(#fdeae8,#3a1714)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* NCTT Learning Hub · Modern Academic Minimalism (Phase 1, 13/12/2026)
+   TOKENS  màu theo brief; khoảng cách bội số 8px (--s1…--s8); bo góc 12/16/24 (--r1…--r3); bóng nhẹ (--sh1, --sh2)
+   NOTE    --red, --sky, --card… là tên biến cũ, được giữ để các khối cũ tự đổi theo bảng màu mới. Chỉ có chế độ sáng.
+   TYPE    Be Vietnam Pro 400/500/600/700, đủ dấu tiếng Việt */
+:root{color-scheme:light;
+--page:#F6F7FA;--bg:#FFFFFF;--surface:#FFFFFF;--hero:#DCE7F5;--ink:#22252A;--ink2:#3B4350;--mute:#5F6875;--line:#E5E8EE;--line2:#D2D7DF;
+--accent:#E3EE66;--accent2:#F3F8C2;--card:#EEF1F6;--soft:#F1F3F7;--sky:#DCE7F5;--skyink:#1E3A5F;--red:#22252A;--amber:#F6E7BD;
+--ok:#17703F;--okbg:#E6F4EB;--bad:#B42318;--badbg:#FDECEA;
+--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;
+--r1:12px;--r2:16px;--r3:24px;--pill:999px;
+--sh1:0 1px 2px rgba(34,37,42,.05),0 1px 3px rgba(34,37,42,.04);--sh2:0 6px 24px rgba(34,37,42,.08);
+--navh:64px;--bnh:64px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+html{scroll-padding-top:calc(var(--navh) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.2;letter-spacing:-.015em;margin:0;text-wrap:balance;font-weight:700}
+a{color:var(--skyink);text-underline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--skyink);outline-offset:2px}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;white-space:nowrap}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:var(--pill);border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .12s ease,background-color .12s ease,border-color .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover:not(:disabled){border-color:var(--ink)}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
 .mute{color:var(--mute)}.center{text-align:center}.scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:480px){.btn{white-space:normal;text-align:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <style>
-.hero{background:var(--red);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800}
-.hero p{max-width:58ch;margin:14px 0 0;font-size:17px}
-.chain{display:flex;flex-wrap:wrap;gap:8px 0;margin:24px 0 0;padding:0;list-style:none}
-.chain li{display:flex;align-items:center;font-weight:600;font-size:14px}
-.chain span{background:#fff;color:var(--red);padding:6px 12px;border-radius:999px;white-space:nowrap}
-.chain li+li::before{content:"";width:14px;height:2px;background:#fff}
-.hero .cap{font-size:14px;margin-top:8px;opacity:.92}
-.dial{background:rgba(0,0,0,.2);border-radius:16px;padding:20px}
-.dial b{display:block;font-size:clamp(52px,7vw,76px);font-weight:800;line-height:1;margin-top:4px}
-.meter{height:10px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden;margin:14px 0}
-.meter i{display:block;height:100%;background:#fff}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
-.stats strong{font-size:20px}
 .sec{font-size:28px;margin:0 0 6px}
 .note{font-size:14px;color:var(--mute);margin:0 0 18px}
-.chs{display:grid;gap:14px}
-a.ch,a.tile{color:inherit;text-decoration:none}
+a.tile{color:inherit;text-decoration:none}
 .ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 22px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .15s}
-.ch:hover{border-color:var(--ink)}
-.ch .no{font-size:48px;font-weight:800;color:var(--red);line-height:1;width:1.1em}
-.ch h2{font-size:23px}
-.ch p{margin:6px 0 0}
-.parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.parts span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
-.parts span.done{background:var(--sky);color:var(--skyink);border-color:transparent}
 .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;background:var(--red);transition:width .3s}
 .exam-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
@@ -76,21 +67,10 @@ a.tile:hover{outline:2px solid var(--skyink)}
 .wbar i:nth-child(1){background:var(--sky);color:var(--skyink)}
 .wbar i:nth-child(2){background:var(--skyink);color:var(--bg)}
 .wbar i:nth-child(3){background:var(--red);color:#fff}
-.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 @media(max-width:800px){.ig{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr);gap:10px}.ch .no{font-size:32px}.exam-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.exam-row{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
-.top{background:var(--red);color:#fff;padding:12px max(5vw,16px) 0}
-.top.solo{padding-bottom:22px}
-.top a{color:#fff;font-weight:600;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
-.top h1{font-size:clamp(26px,4vw,40px);font-weight:800;margin:2px 0 14px}
-.top.solo h1{margin-bottom:0}
-.tabs{display:flex;gap:4px;overflow-x:auto}
-.tabs button{flex:none;border:0;background:transparent;color:#fff;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;min-height:44px}
-.tabs button:hover{background:rgba(255,255,255,.14)}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .figw{margin:0 0 36px}
 .figw h2{font-size:24px;margin-bottom:6px}
 .figw figcaption p{margin:0 0 18px}
@@ -386,7 +366,262 @@ a.ddb .btn{background:#fff;color:var(--red)}
 .ddres .btn{margin-top:10px}
 @media(max-width:800px){.ddform{grid-template-columns:minmax(0,1fr)}a.ddb{grid-template-columns:auto minmax(0,1fr)}a.ddb .btn{grid-column:1/-1;justify-self:start}}
 </style>
-<div id="app"><header class="hero band"><div class="wrap"><div><h1>Nghiên cứu truyền thông</h1><p>Đang tải bài học…</p></div></div></header></div>
+<style>
+/* ===== Khung app: điều hướng, tìm kiếm, chân trang (Phase 1) ===== */
+.skip{position:fixed;left:16px;top:-80px;z-index:200;padding:10px 16px;border-radius:var(--r1);background:var(--ink);color:#fff;font-weight:600;border:0}
+.skip:focus{top:12px}
+.nav{position:sticky;top:0;z-index:60;background:rgba(246,247,250,.88);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.navin{max-width:1200px;margin:0 auto;height:var(--navh);display:flex;align-items:center;gap:var(--s3);padding:0 max(4vw,16px)}
+@supports (width:max(1px,2px)){.navin{padding:0 max(4vw,16px)}}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:16px;white-space:nowrap;min-height:44px}
+.brand b{font-weight:700}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:-.02em}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:var(--pill);color:var(--ink2);font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap}
+.links a:hover{background:var(--soft);color:var(--ink)}
+.links a[aria-current=page]{background:var(--ink);color:#fff}
+.links a.live::after{content:"";width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--okbg)}
+.srch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px 8px 14px;border-radius:var(--pill);border:1px solid var(--line2);background:var(--surface);color:var(--mute);font-size:15px;white-space:nowrap}
+.srch:hover{border-color:var(--ink);color:var(--ink)}
+.srch kbd,.hsearch kbd{font:600 12px/1 inherit;font-family:inherit;padding:4px 7px;border-radius:6px;background:var(--soft);color:var(--ink2);border:1px solid var(--line)}
+.bnav{display:none}
+@media(max-width:1080px){.srch span,.srch kbd{display:none}.srch{padding:0;width:44px;justify-content:center}}
+@media(max-width:860px){
+  :root{--navh:56px}
+  .links{display:none}.srch{margin-left:auto}
+  body{padding-bottom:calc(var(--bnh) + env(safe-area-inset-bottom))}
+  .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bnav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--bnh);color:var(--mute);font-size:12px;font-weight:500;text-decoration:none}
+  .bnav a span.pi{display:grid;place-items:center;width:44px;height:28px;border-radius:var(--pill)}
+  .bnav a[aria-current=page]{color:var(--ink);font-weight:600}
+  .bnav a[aria-current=page] span.pi{background:var(--accent)}
+  .bnav a.live span.pi{background:var(--okbg);color:var(--ok)}
+  .bnav a.live::after{content:"";position:absolute;top:8px;right:calc(50% - 22px);width:9px;height:9px;border-radius:50%;background:var(--ok);border:2px solid #fff}
+}
+/* trang con: tiêu đề sáng thay dải đỏ */
+.top{background:transparent;color:var(--ink);padding:var(--s3) max(4vw,16px) 0}
+.top.solo{padding-bottom:0}
+.top a.back,.top>.wrap>a:first-child{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--mute);font-weight:500;font-size:15px;text-decoration:none}
+.top a.back:hover{color:var(--ink)}
+.top h1{font-size:clamp(26px,3.4vw,40px);font-weight:700;margin:4px 0 var(--s2);color:var(--ink)}
+.top.solo h1{margin-bottom:0}
+.top h1 .sub{color:var(--mute);opacity:1;font-size:max(16px,.45em);font-weight:500;letter-spacing:0;margin-top:6px}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:5px;margin:0;width:max-content;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--pill);scrollbar-width:none;box-shadow:var(--sh1)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:transparent;color:var(--ink2);padding:10px 16px;border-radius:var(--pill);font-weight:500;font-size:15px;white-space:nowrap;min-height:44px}
+.tabs button:hover{background:var(--soft);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;font-weight:600}
+main.band{padding-top:var(--s4)}
+main:focus{outline:none}
+/* bốn chế độ học */
+.chprog{display:flex;align-items:center;gap:var(--s2);margin:-4px 0 var(--s3);color:var(--mute);font-size:14px}
+.chprog .bar{flex:1;max-width:320px;margin:0}
+.tabs.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:var(--s1);padding:0;background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.tabs.modes button{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);color:var(--ink);white-space:normal}
+.tabs.modes button:hover{border-color:var(--ink);background:var(--surface)}
+.tabs.modes .mi{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:var(--r1);background:var(--soft);color:var(--ink)}
+.tabs.modes .mt{display:flex;flex-direction:column;line-height:1.3}
+.tabs.modes b{font-weight:600;font-size:15px}
+.tabs.modes small{font-size:13px;color:var(--mute);font-weight:400}
+.tabs.modes small.dn{color:var(--ok);font-weight:600}
+.tabs.modes button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs.modes button[aria-selected=true] .mi{background:var(--accent);color:var(--ink)}
+.tabs.modes button[aria-selected=true] small{color:#C9CED6}
+.tabs.modes button[aria-selected=true] small.dn{color:var(--accent)}
+@media(max-width:700px){.tabs.modes{gap:6px}.tabs.modes button{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 4px;min-height:76px}.tabs.modes .mi{width:34px;height:34px}.tabs.modes b{font-size:13px}.tabs.modes small{font-size:11px}.tabs.modes .lbl2{display:none}}
+/* chân trang */
+.foot{border-top:1px solid var(--line);background:var(--surface);color:var(--mute);font-size:14px;margin-top:var(--s4)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:var(--s3);align-items:start}
+.foot .brand{min-height:0;margin-bottom:var(--s1)}
+.foot p{margin:0}
+.foot nav{display:flex;flex-direction:column;gap:2px}
+.foot nav a{color:var(--ink2);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.foot nav a:hover{color:var(--ink);text-decoration:underline}
+.foot .fr{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1)}
+@media(max-width:800px){.foot .wrap{grid-template-columns:minmax(0,1fr)}.foot nav{flex-direction:row;flex-wrap:wrap;gap:4px 16px}}
+/* tìm kiếm */
+.sdlg{width:min(720px,calc(100vw - 24px));max-height:min(80vh,720px);margin:clamp(12px,8vh,96px) auto auto;padding:0;border:1px solid var(--line);border-radius:var(--r3);background:var(--surface);color:var(--ink);box-shadow:0 24px 64px rgba(34,37,42,.22)}
+.sdlg::backdrop{background:rgba(34,37,42,.38)}
+.sbox{display:flex;flex-direction:column;max-height:inherit}
+.shead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.shead input{flex:1;min-height:48px;border:0;outline:0;font:inherit;font-size:18px;background:transparent;color:var(--ink)}
+.shead input::placeholder{color:var(--mute)}
+.sx{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:var(--r1);background:var(--soft);color:var(--ink2);font-size:13px;font-weight:600}
+.sbody{overflow:auto;padding:12px 16px 16px}
+.sh{margin:4px 0 12px;font-size:14px;color:var(--mute)}
+.schips{display:flex;flex-wrap:wrap;gap:8px}
+.schips button{min-height:40px;padding:8px 14px;border-radius:var(--pill);border:1px solid var(--line2);background:var(--surface);font-size:14px}
+.schips button:hover{border-color:var(--ink)}
+.sres{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.sitem{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:var(--r2);border:1px solid transparent;background:transparent}
+.sitem:hover,.sitem:focus-visible{background:var(--soft);border-color:var(--line)}
+.sitem .k{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mute);margin-bottom:4px}
+.sitem .k b{padding:2px 8px;border-radius:var(--pill);background:var(--sky);color:var(--skyink);font-weight:600}
+.sitem .t{display:block;font-weight:600;line-height:1.4}
+.sitem .x{display:block;font-size:14px;color:var(--mute);line-height:1.5;margin-top:2px}
+.sitem mark{background:var(--accent);color:var(--ink);border-radius:3px;padding:0 1px}
+.hit{animation:hit 2.2s ease-out}
+@keyframes hit{0%,30%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+/* ===== Trang chủ ===== */
+.home{padding-top:var(--s3)}
+.hub{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s4);align-items:center;padding:clamp(24px,4vw,48px);border-radius:var(--r3);background:var(--hero)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 var(--s2);padding:6px 12px;border-radius:var(--pill);background:rgba(255,255,255,.7);color:var(--ink);font-size:14px;font-weight:500}
+.hub h1{font-size:clamp(30px,4.4vw,50px);font-weight:700;line-height:1.12;letter-spacing:-.025em}
+.hl{background:linear-gradient(transparent 58%,var(--accent) 58%);padding:0 .08em;color:inherit}
+.hub .lede{margin:var(--s2) 0 var(--s3);font-size:17px;color:var(--ink2);max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{min-height:52px;padding:12px 22px;font-size:16px}
+.hsearch{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;margin-top:var(--s3);min-height:56px;padding:8px 10px 8px 18px;border-radius:var(--pill);border:1px solid rgba(34,37,42,.12);background:var(--surface);color:var(--mute);font-size:16px;text-align:left;box-shadow:var(--sh1)}
+.hsearch span{flex:1}
+.hsearch:hover{border-color:var(--ink)}
+.dash{background:var(--surface);border-radius:var(--r3);padding:var(--s3);box-shadow:var(--sh2)}
+.dash h2{font-size:17px;font-weight:600;margin-bottom:var(--s2)}
+.dtop{display:flex;align-items:center;gap:var(--s2)}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{width:104px;height:104px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .tr{stroke:var(--line)}.ring .pg{stroke:var(--ink);stroke-linecap:round}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:700}
+.dtop p{margin:0;color:var(--ink2);font-size:15px}
+.dtop p strong{display:block;font-size:20px;color:var(--ink)}
+.dstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1);margin-top:var(--s2)}
+.dstats div{padding:12px 14px;border-radius:var(--r2);background:var(--soft)}
+.dstats b{display:block;font-size:22px;line-height:1.2}
+.dstats span{font-size:13px;color:var(--mute)}
+.row2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s3)}
+.cont,.ddc{display:flex;gap:var(--s2);align-items:center;padding:var(--s3);border-radius:var(--r3);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.cont:hover,.ddc:hover{border-color:var(--ink);box-shadow:var(--sh2)}
+.cont .ci{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:var(--r2);background:var(--accent)}
+.cont .ci .ico{width:26px;height:26px}
+.cont .cb2{flex:1}
+.cont small,.ddc small{display:block;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.cont h3{font-size:19px;margin:2px 0 4px}
+.cont p{margin:0;font-size:14px;color:var(--mute)}
+.cont .bar{max-width:360px;margin-top:10px}
+.cont .go,.mod .go,.tool .go{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--ink);color:#fff}
+.ddc{flex-direction:column;align-items:flex-start;gap:6px}
+.ddtop{display:none}
+@media(max-width:860px){.ddtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 var(--s2);padding:12px 12px 12px 18px;border-radius:var(--r2);background:var(--accent);color:var(--ink);text-decoration:none;font-size:15px}.ddtop b{font-weight:700}.ddtop .go{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:var(--ink);color:#fff}}
+.ddc h3{font-size:18px}
+.ddc p{margin:0;font-size:14px;color:var(--mute)}
+.ddc .btn{margin-top:auto}
+.ddc.live{background:var(--accent);border-color:var(--accent)}
+.ddc.live small{color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.ddc.live small::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(23,112,63,.18)}
+.ddc.live p{color:var(--ink2)}
+.shead2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px var(--s2);margin:var(--s6) 0 var(--s2)}
+.shead2 h2{font-size:clamp(22px,2.4vw,28px)}
+.shead2 p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.shead2 a{white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.shead2 a:hover{text-decoration:underline}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.mod{display:flex;flex-direction:column;gap:12px;padding:var(--s3);border-radius:var(--r3);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:box-shadow .15s,border-color .15s,transform .15s}
+.mod:hover{border-color:var(--line2);box-shadow:var(--sh2);transform:translateY(-2px)}
+.mod .mh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:var(--pill);background:var(--soft);font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip.done{background:var(--okbg);color:var(--ok)}
+.mod .pc{font-weight:700;font-size:15px}
+.mod h3{font-size:19px;line-height:1.3}
+.mod p{margin:0;color:var(--mute);font-size:15px}
+.mrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:4px}
+.mrow div{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+.mrow .bar{height:6px;margin:0}
+.mod .mf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--line);font-weight:600;font-size:15px}
+.mod .go{width:36px;height:36px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.qk{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:var(--r2);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:left;font:inherit;min-height:100%}
+.qk:hover{border-color:var(--ink)}
+.qk .qi{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r1);background:var(--sky);color:var(--skyink);margin-bottom:6px}
+.qk b{font-size:16px}
+.qk span{font-size:14px;color:var(--mute)}
+.qk .cnt{align-self:flex-start;margin-top:4px;padding:2px 10px;border-radius:var(--pill);background:var(--badbg);color:var(--bad);font-size:13px;font-weight:600}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.tool{display:flex;flex-direction:column;gap:10px;padding:var(--s3);border-radius:var(--r3);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.tool:hover{border-color:var(--line2);box-shadow:var(--sh2)}
+.tool .ti{display:grid;place-items:center;width:52px;height:52px;border-radius:var(--r2);background:var(--sky);color:var(--skyink)}
+.tool .ti .ico{width:26px;height:26px}
+.tool small{font-size:13px;font-weight:600;color:var(--mute)}
+.tool h3{font-size:20px}
+.tool p{margin:0;color:var(--mute);font-size:15px}
+.tool .tf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:12px}
+.tool .tf span{font-size:14px;color:var(--ink2)}
+.tool .go{width:36px;height:36px}
+.tool .bar{margin:0;flex:1;max-width:160px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.info>div{padding:var(--s3);border-radius:var(--r3);background:var(--surface);border:1px solid var(--line)}
+.info h3{font-size:17px;margin-bottom:8px}
+.info p{margin:0}
+@media(max-width:1024px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hub{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hsearch kbd{display:none}}
+@media(max-width:640px){.mods,.tools{grid-template-columns:minmax(0,1fr)}.hub{padding:var(--s3) 20px;border-radius:var(--r2)}.cta .btn{flex:1 1 100%}.cont{padding:20px;align-items:flex-start}.cont .go{display:none}.shead2{margin-top:var(--s5)}.qk{padding:16px}}
+/* ===== Bề mặt các khối nội dung cũ theo hệ mới ===== */
+.cg article,.errs article,.rev article,.rub,.tpi,.pos article,.ksp li,.wcards div,.ddbox:not(.soft),.ig>div,.figw,.empty{background:var(--surface)}
+.cg{gap:var(--s2)}
+.cg article{border:1px solid var(--line);border-radius:var(--r3);padding:var(--s3)}
+.figw{border:1px solid var(--line);border-radius:var(--r3);padding:var(--s3);margin:0 0 var(--s3)}
+.figw h2{font-size:21px}
+.tbl th{background:var(--soft)}
+.done-row{gap:12px;margin-top:var(--s3)}
+.lead{color:var(--ink2)}
+.sec{font-size:clamp(22px,2.4vw,28px)}
+/* ôn tập: flashcard, quiz, tình huống */
+.fc{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r3);box-shadow:0 8px 0 var(--accent),var(--sh2);min-height:300px}
+.fc.back{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fc .hint{color:inherit}
+.fchead{color:var(--ink2)}
+.dots i.k{background:var(--ink)}
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);padding:clamp(20px,3vw,32px)}
+.qbox.center{padding-block:var(--s4)}
+.qhead{font-weight:500}
+.qbox>.bar{height:6px}
+.q{font-weight:600}
+.opt{border:1.5px solid var(--line);border-radius:var(--r2);background:var(--surface);padding:14px 16px;min-height:56px;transition:border-color .12s,background-color .12s}
+.opt kbd{background:var(--soft);border:1px solid var(--line);width:30px;height:30px;border-radius:9px}
+.opt.ok kbd{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad kbd{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.sel{border-color:var(--ink);background:var(--soft);color:var(--ink)}
+.opt.sel kbd{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fb{border-radius:var(--r2);border-width:1px;position:relative;padding:16px 18px 16px 52px}
+.fb::before{content:"✓";position:absolute;left:16px;top:14px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;font-weight:700;font-size:14px}
+.fb.no::before{content:"!";background:var(--bad)}
+.score{color:var(--ink);font-weight:700}
+.ctx{border-radius:var(--r2)}
+.clist button{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);min-height:56px}
+.clist button[aria-current=true]{border-color:var(--ink);background:var(--surface);box-shadow:inset 3px 0 0 var(--ink)}
+.qnav button{background:var(--surface)}
+.qnav button.cur{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tile{border-radius:var(--r3);padding:var(--s3)}
+.tile.alt{background:var(--surface);border:1px solid var(--line)}
+.resgrid{background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);padding:var(--s3)}
+@media(max-width:860px){.qbox .fb+.fcbar{position:sticky;bottom:calc(var(--bnh) + env(safe-area-inset-bottom) + 8px);margin-top:12px}.ddsend{bottom:calc(var(--bnh) + env(safe-area-inset-bottom))}}
+@media(max-width:800px){.cases .clist{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x proximity}.cases .clist button{flex:none;width:230px;scroll-snap-align:start}}
+@media(max-width:640px){.qbox{padding:20px 16px;border-radius:var(--r2)}.cg article,.figw{padding:20px;border-radius:var(--r2)}}
+/* các mục APA, KLTN, lý thuyết, điểm danh: chỉnh màu cho bảng màu mới */
+.s1{background:var(--accent)}
+.tl b{background:var(--ink)}
+.apa .big{color:var(--ink)}
+a.apa{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:var(--r3)}
+a.apa:hover{outline:0;border-color:var(--ink)}
+.role,.ksp .d,.eda,.ddq .s::before{color:var(--skyink)}
+.tq{border-left-color:var(--accent);background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent)}
+.pos .p0 header{background:var(--sky);color:var(--skyink)}
+.pos .p1 header{background:var(--amber);color:var(--ink)}
+.pos .p2 header{background:var(--ink);color:#fff}
+.w2{background:var(--amber);color:var(--ink)}
+.wbar i:nth-child(2){background:var(--accent);color:var(--ink)}
+.thc{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r3)}
+.thc:hover{outline:0;border-color:var(--ink);box-shadow:var(--sh2)}
+.thc .no{color:var(--ink);font-weight:700}
+.thc .tg,.thc .au{color:var(--mute);opacity:1}
+.thc .btn{background:var(--ink);color:#fff}
+.thc.soon{background:transparent;border:1.5px dashed var(--line2)}
+.thc.soon .no{color:var(--line2)}
+.rub,.ddbox,.tpi,.ksp li,.wcards div,.calc,.toc,.rlk{border-radius:var(--r2)}
+.ddbar{top:calc(var(--navh) + 8px)}
+.crumb{color:var(--mute)}
+</style>
+<div id="app"><main class="band"><div class="wrap"><p class="mute">Đang tải bài học…</p></div></main></div>
 <script>
 {
 const D={chapters:[
@@ -413,7 +648,28 @@ quiz:[
 {q:"Một KOL được người xem tin vì có chuyên môn và trung thực. Đây là đặc tính nào của nguồn phát?",o:["Tin cậy","Thu hút","Giám sát","Phản hồi"],a:0,why:"Chuyên môn và trung thực tạo sự tin cậy. Thu hút đến từ sự hấp dẫn, quen thuộc, tương đồng; giám sát đến từ uy quyền, quyền lực."},
 {q:"Chuỗi tìm kiếm nào đúng nguyên tắc: từ đồng nghĩa nối bằng OR trong nhóm, các nhóm nối bằng AND?",o:["\"social media\" OR \"mental health\" OR youth","\"social media\" AND (youth OR adolescents OR \"young adults\")","social media AND OR mental health","(\"social media\" AND SNS) OR youth"],a:1,why:"Các từ đồng nghĩa của cùng một khái niệm nối bằng OR trong ngoặc đơn; các nhóm khái niệm khác nhau nối bằng AND."},
 {q:"Kết quả tìm kiếm lẫn quá nhiều tài liệu về marketing không liên quan. Nên làm gì?",o:["Thêm từ đồng nghĩa bằng OR","Thêm NOT marketing để loại bỏ","Bỏ dấu ngoặc kép","Chuyển sang tìm bằng tiếng Việt"],a:1,why:"NOT (hoặc dấu trừ) loại các kết quả chứa từ gây nhiễu. Thêm OR sẽ làm kết quả còn rộng hơn."},
-{q:"Kết quả của một nghiên cứu khoa học trải qua chuỗi chuyển hóa nào?",o:["Thông tin → dữ liệu → kiến thức","Dữ liệu → thông tin → kiến thức","Kiến thức → dữ liệu → thông tin","Dữ liệu → kiến thức → thông tin"],a:1,why:"Thu thập dữ liệu, phân tích thành kết quả (thông tin), rồi đặt vào bối cảnh để thảo luận và đề xuất hàm ý (kiến thức)."}],
+{q:"Kết quả của một nghiên cứu khoa học trải qua chuỗi chuyển hóa nào?",o:["Thông tin → dữ liệu → kiến thức","Dữ liệu → thông tin → kiến thức","Kiến thức → dữ liệu → thông tin","Dữ liệu → kiến thức → thông tin"],a:1,why:"Thu thập dữ liệu, phân tích thành kết quả (thông tin), rồi đặt vào bối cảnh để thảo luận và đề xuất hàm ý (kiến thức)."},
+{q:"Sau khi trường đăng lịch thi, sinh viên vẫn nhầm giờ có mặt với giờ bắt đầu làm bài. Theo quan điểm giảm sự mơ hồ, chỉ báo nào phản ánh trực tiếp nhất hiệu quả của bản thông báo sửa đổi?",o:["Tỷ lệ sinh viên mở thông báo lần thứ hai.", "Tỷ lệ sinh viên xác định đúng cả hai mốc giờ.", "Tỷ lệ sinh viên đánh giá bố cục dễ theo dõi.", "Tỷ lệ sinh viên chuyển thông báo cho bạn học."],a:1,fix:1,why:"Phân biệt đúng hai mốc giờ cho thấy điểm gây nhầm lẫn đã được làm rõ (Barnlund, 1964, dẫn theo slide 4)."},
+{q:"Cùng sử dụng Internet, hoạt động nào thể hiện rõ nhất đặc trưng của truyền thông đại chúng?",o:["Phóng viên gửi bản tin cho các biên tập viên trực ca.", "Tòa soạn họp trực tuyến với cộng tác viên nhiều tỉnh.", "Ban bạn đọc trả lời riêng từng người gửi câu hỏi.", "Báo điện tử phát công khai bản tin cho độc giả cả nước."],a:3,fix:1,why:"Phạm vi công chúng rộng và cách phổ biến công khai là hai dấu hiệu quyết định (Vũ, 2020, dẫn theo slide 5)."},
+{q:"Một trường phát video tuyển sinh trên TikTok cho học sinh lớp 12. Theo mô hình Lasswell, câu hỏi nào tập trung vào hiệu quả truyền thông?",o:["Sau khi xem, bao nhiêu học sinh phân biệt đúng hai ngành gần nhau?", "Trong số người xem, bao nhiêu học sinh đang học lớp 12?", "Trong video, trường dành bao nhiêu thời gian giới thiệu từng ngành?", "Trong các kênh phát video, kênh nào được trường sử dụng thường xuyên nhất?"],a:0,fix:1,why:"Khả năng phân biệt hai ngành là kết quả nhận thức ở người nhận. Phương án B mô tả thành phần công chúng (Lasswell, 1948, dẫn theo slide 43)."},
+{q:"Sau chiến dịch khuyến đọc, thư viện muốn đo hành vi thực tế. Chỉ báo nào phù hợp nhất?",o:["Tỷ lệ sinh viên nhớ đúng thời hạn mượn sách.", "Tỷ lệ sinh viên thấy việc đọc sách hữu ích.", "Tỷ lệ sinh viên có giao dịch mượn sách trong tháng.", "Tỷ lệ sinh viên dự định mượn sách vào tuần tới."],a:2,fix:1,why:"Giao dịch ghi nhận hành động đã diễn ra. Dự định ở phương án D có thể chưa được thực hiện (slide 51)."},
+{q:"Hai nhóm cùng khảo sát người xem livestream. Nhóm X muốn mở rộng lý thuyết về niềm tin vào nguồn tin. Nhóm Y muốn giúp một cửa hàng chọn người dẫn cho tháng tới. Nếu xét mục đích sử dụng, cách phân loại nào phù hợp?",o:["Cả hai thuộc nghiên cứu cơ bản vì cùng đo niềm tin.", "X thuộc nghiên cứu ứng dụng, Y thuộc nghiên cứu cơ bản.", "X thuộc nghiên cứu cơ bản, Y thuộc nghiên cứu ứng dụng.", "Cả hai thuộc nghiên cứu ứng dụng vì cùng khảo sát khách hàng."],a:2,fix:1,why:"X hướng đến phát triển tri thức lý thuyết, còn Y phục vụ một quyết định cụ thể. Phương pháp khảo sát có thể dùng cho cả hai (slide 19–21)."},
+{q:"Từ nhật ký xem phim, nhóm nhận ra một số cách né tránh quảng cáo lặp lại và đề xuất mô hình. Sau đó, nhóm dùng mô hình để dự đoán hành vi ở mẫu mới rồi kiểm định. Hai giai đoạn lần lượt theo logic nào?",o:["Quy nạp rồi diễn dịch.", "Diễn dịch rồi quy nạp.", "Quy nạp ở cả hai giai đoạn.", "Diễn dịch ở cả hai giai đoạn."],a:0,fix:1,why:"Giai đoạn đầu đi từ quan sát đến mô hình. Giai đoạn sau đi từ dự đoán của mô hình đến kiểm định bằng dữ liệu (slide 22–23)."},
+{q:"Hai nhóm cùng nghiên cứu MV Bắc Bling. Câu hỏi nào thể hiện rõ nhất hướng tiếp cận ký hiệu học?",o:["Tần suất xem MV liên hệ thế nào với ý định đến Bắc Ninh?", "Người xem nhớ được bao nhiêu địa danh sau khi xem MV?", "Kênh phát hành nào giúp khán giả nhận diện làn điệu dân ca tốt hơn?", "Trang phục và bối cảnh kết hợp thế nào để biểu đạt bản sắc địa phương?"],a:3,fix:1,why:"D xem xét cách các dấu hiệu tạo nghĩa. Ba câu còn lại hướng đến kết quả ở khán giả (Vũ, 2020, dẫn theo slide 30–31)."},
+{q:"Trong buổi phát trực tiếp, âm thanh bị ngắt đúng lúc người dẫn đọc hạn đăng ký. Một số khán giả nghe thiếu ngày và gửi bình luận hỏi lại. Hai hiện tượng “âm thanh bị ngắt” và “gửi bình luận hỏi lại” lần lượt là gì?",o:["Nhiễu và giải mã.", "Nhiễu và phản hồi.", "Mã hóa và phản hồi.", "Mã hóa và giải mã."],a:1,fix:1,why:"Sự cố cản trở tín hiệu. Bình luận đưa thông tin từ người nhận trở lại phía phát (slide 44–45)."},
+{q:"Nhóm đã có bảng tỷ lệ khán giả tin vào từng nguồn tin. Thao tác nào đưa báo cáo từ trình bày kết quả sang thảo luận theo logic của bài giảng?",o:["Đối chiếu chênh lệch với nghiên cứu trước và lý giải theo bối cảnh khảo sát.", "Tách tỷ lệ theo từng nhóm tuổi và tính lại chênh lệch giữa các nguồn.", "Chuyển tỷ lệ thành biểu đồ và xếp nguồn tin theo thứ tự giảm dần.", "Kiểm tra mã nguồn tin và tính lại tỷ lệ sau khi loại bản ghi trùng."],a:0,fix:1,why:"Thảo luận đặt kết quả trong bối cảnh tri thức và thực tiễn. Tách nhóm tuổi vẫn là bước phân tích dữ liệu (slide 25, 56)."},
+{q:"Nhóm đã xác định câu hỏi nghiên cứu và khung lý thuyết. Trưởng nhóm muốn phát bảng hỏi ngay. Công việc nào cần hoàn tất trước khi thu thập dữ liệu chính thức?",o:["Đối chiếu kết quả kiểm định với giả thuyết ban đầu.", "Kiểm tra các bản trả lời và xử lý trường hợp thiếu dữ liệu.", "Hoàn thiện thang đo, cách chọn mẫu và kế hoạch phân tích.", "Lý giải khác biệt giữa kết quả khảo sát và nghiên cứu trước."],a:2,fix:1,why:"Các quyết định ở C thuộc thiết kế nghiên cứu và định hướng việc thu thập dữ liệu. Những việc còn lại cần dữ liệu thực tế (slide 56)."},
+{q:"Nhóm giữ nguyên mô hình, thang đo và cách phân tích của một nghiên cứu về sinh viên. Nhóm chuyển sang khảo sát người lao động đã nghỉ hưu. Khi chưa có kết quả, nhóm có căn cứ trực tiếp nhất để mô tả điểm mới nào?",o:["Đề xuất cách giải thích mới cho quan hệ đã biết.", "Khảo sát quan hệ đã biết trên một nhóm đối tượng khác.", "Phát hiện chiều tác động ngược với nghiên cứu trước.", "Áp dụng phương pháp phân tích mới cho dữ liệu đã có."],a:1,fix:1,why:"Điểm thay đổi đã xác định là mẫu nghiên cứu. Cần thêm bằng chứng để khẳng định chiều tác động hoặc cơ chế giải thích mới (slide 27)."},
+{q:"Một truy vấn đã yêu cầu cả “social media” và “mental health”. Nhóm muốn tài liệu còn phải chứa ít nhất một trong hai từ youth hoặc adolescents. Cần nối phần nào vào cuối truy vấn hiện có?",o:["OR (youth AND adolescents)", "AND (youth AND adolescents)", "OR (youth OR adolescents)", "AND (youth OR adolescents)"],a:3,fix:1,why:"AND giữ yêu cầu về nhóm tuổi, còn OR trong ngoặc cho phép một trong hai cách gọi xuất hiện (slide 68–71)."},
+{q:"Nhóm mã hóa 200 quảng cáo và thấy người cha xuất hiện trong cảnh nấu ăn thường xuyên hơn trước. Nhóm kết luận khán giả đã bớt định kiến giới. Cách sửa nào vừa giữ được phát hiện vừa xác định đúng bằng chứng còn thiếu?",o:["Kết luận thái độ đã đổi ở người xem thường xuyên, rồi bổ sung số lần phát sóng.", "Báo cáo thay đổi trong cách thể hiện vai trò giới, rồi đo thái độ công chúng qua các thời điểm tương ứng.", "Kết luận định kiến giảm ở nhóm khách hàng mục tiêu, rồi đối chiếu tỷ lệ tiếp cận.", "Báo cáo mức giảm định kiến của người xem, rồi nhờ nhóm khác mã hóa lại quảng cáo."],a:1,fix:1,why:"Dữ liệu mô tả hình ảnh trong quảng cáo. Mã hóa lại có thể kiểm tra tính nhất quán nhưng chưa đo được thái độ người xem (slide 30–32, 51)."},
+{q:"Hai nhóm cùng phỏng vấn khán giả về một phim gia đình. Nhóm X tìm hiểu vì sao cảnh im lặng được hiểu là kính trọng ở cộng đồng này và xa cách ở cộng đồng khác. Nhóm Y tìm hiểu liệu người xem có thay đổi cách trò chuyện với cha mẹ sau phim. Nên phân loại thế nào?",o:["Cả hai theo trường phái quá trình vì đều phỏng vấn người nhận.", "Cả hai theo ký hiệu học vì đều yêu cầu khán giả diễn giải trải nghiệm.", "X theo trường phái quá trình, Y theo ký hiệu học.", "X theo ký hiệu học, Y theo trường phái quá trình."],a:3,fix:1,why:"X tìm hiểu sự hình thành ý nghĩa theo văn hóa. Y quan tâm tới thay đổi hành vi được thuật lại. Cùng kỹ thuật phỏng vấn vẫn có thể phục vụ hai mục tiêu (Vũ, 2020, dẫn theo slide 30–31)."},
+{q:"Nhóm muốn so sánh hiệu quả của hai nguồn phát đối với khả năng nhớ thông điệp. Bản đầu do bác sĩ nói trên truyền hình, bản sau do nghệ sĩ hát trên TikTok. Với hai nhóm người xem tương đương, cách sửa nào giúp tách rõ nhất vai trò nguồn phát?",o:["Giữ hai kênh, dùng cùng lời thoại và đo mức nhớ sau cùng một khoảng thời gian.", "Dùng cùng kênh, giữ cách nói và hát riêng rồi đo mức nhớ bằng cùng một bài kiểm tra.", "Dùng cùng kênh, kịch bản và cách trình bày, thay người nói rồi đo mức nhớ như nhau.", "Giữ cả hai bản, cân bằng số lượt phát và đo mức nhớ bằng cùng một bài kiểm tra."],a:2,fix:1,why:"C giữ ổn định kênh, nội dung, cách thể hiện và phép đo. Ở A, khác biệt về kênh vẫn có thể góp phần giải thích kết quả (slide 43, 56)."},
+{q:"Trước và sau chiến dịch, cùng 500 sinh viên được khảo sát. Tỷ lệ nhớ đúng thông điệp tăng từ 40% lên 70%, tỷ lệ ủng hộ giữ ở 60% và tỷ lệ đăng ký giữ ở 12%. Không có bảng đối chiếu từng người. Kết luận nào sát dữ liệu nhất?",o:["Tỷ lệ nhớ đúng tăng 30 điểm phần trăm, còn tỷ lệ ủng hộ và đăng ký không đổi ở cấp nhóm.", "Có thêm đúng 150 người chuyển từ nhớ sai sang nhớ đúng, còn những người khác giữ nguyên.", "Những người mới nhớ đúng đều chưa chuyển sang ủng hộ vì tỷ lệ ủng hộ không tăng.", "Những người đã đăng ký trước chiến dịch vẫn là toàn bộ người đăng ký sau chiến dịch."],a:0,fix:1,why:"Chênh lệch ròng là 150 người. Nếu có người chuyển từ đúng sang sai, số chuyển theo chiều ngược lại sẽ lớn hơn 150. Tỷ lệ chung cũng không cho biết danh tính từng người (slide 25, 51)."},
+{q:"Nhóm tìm được ít bài khi dùng đúng cụm “video ngắn và niềm tin của sinh viên Việt Nam”, rồi tuyên bố chưa có nghiên cứu liên quan. Bước nào giúp kiểm tra trực tiếp nhất liệu khoảng trống này có do cách tìm hay không?",o:["Giữ cụm từ và giới hạn năm xuất bản để kiểm tra tính cập nhật.", "Giữ cụm từ và so sánh lượt trích dẫn của các bài đã tìm thấy.", "Bỏ nhóm niềm tin và dùng số bài về video ngắn để đánh giá khoảng trống.", "Tách các khái niệm, thử thêm từ tương đương từng nhóm rồi đối chiếu các bài phù hợp."],a:3,fix:1,why:"Cụm từ chính xác có thể bỏ sót cách diễn đạt khác. D kiểm tra khả năng bỏ sót mà vẫn giữ trọng tâm của câu hỏi (slide 56, 67–69, 78)."},
+{q:"Một cơ sở dữ liệu hỗ trợ Boolean. Nhóm dùng (TikTok OR Instagram) AND (stress OR anxiety) AND youth NOT adults. Nhiều bài so sánh youth với adults biến mất dù nhóm cần giữ chúng. Điều chỉnh nào khôi phục các bài đó mà vẫn bắt buộc có youth?",o:["Thay AND youth NOT adults bằng AND (youth OR adults).", "Giữ AND youth và bỏ điều kiện NOT adults.", "Thay AND youth NOT adults bằng AND (youth AND adults).", "Giữ NOT adults và thay youth bằng (youth OR adolescents)."],a:1,fix:1,why:"B giữ mọi bài đủ điều kiện có youth, kể cả bài có thêm adults. C lại bắt buộc cả hai nhóm cùng xuất hiện (slide 68–69, 77)."},
+{q:"Lần tìm thứ nhất cho 40 bài phù hợp. Lần hai cho 65 bài sau khi nhóm vừa thêm TikTok bằng OR vào nhóm nền tảng, vừa bỏ giới hạn năm. Muốn biết riêng việc thêm TikTok giúp tìm được những bài phù hợp mới nào trong khung năm ban đầu, nhóm nên làm gì?",o:["Chạy lại lần đầu với riêng thay đổi thêm TikTok, rồi đối chiếu danh sách bài phù hợp với lần đầu.", "Chạy lại lần đầu với riêng thay đổi bỏ giới hạn năm, rồi so danh sách với lần hai.", "Giữ truy vấn lần hai, đếm các bài có TikTok và trừ đi số bài phù hợp của lần đầu.", "Giữ khung năm ban đầu, thay cả nhóm nền tảng bằng TikTok rồi so tổng số bài với lần đầu."],a:0,fix:1,why:"A giữ cố định khung năm và cho phép nhận diện từng bài mới. B đo phần đóng góp của TikTok trên một khung năm khác (slide 73–78)."},
+{q:"Một nhóm muốn giải thích vì sao sinh viên nhớ khẩu hiệu phân loại rác nhưng ít thực hiện. Nhóm hiện chỉ có bộ áp phích và số lượt hiển thị. Thiết kế nào kiểm tra được liệu khoảng cách này có tồn tại ở cùng một người và tìm hiểu được lý do họ nêu ra?",o:["Mã hóa biểu tượng trên áp phích, đối chiếu với lượt hiển thị rồi phỏng vấn người thiết kế về ý đồ sáng tạo.", "Đo mức nhớ ở khoa X, quan sát hành vi ở khoa Y rồi phỏng vấn sinh viên khoa Y về các trở ngại.", "Đo mức nhớ và ghi nhận hành vi ở từng sinh viên, rồi phỏng vấn những người nhớ đúng nhưng ít thực hiện.", "So sánh lượt hiển thị với lượng rác đã phân loại ở từng khoa, rồi phỏng vấn đại diện các khoa có tỷ lệ thấp."],a:2,fix:1,why:"Dữ liệu ghép theo từng người giúp xác định đúng nhóm cần phỏng vấn. So sánh hai khoa hoặc hai số liệu tổng hợp chưa xác định được ai nhớ đúng nhưng ít thực hiện (slide 24, 51, 56)."}
+],
 cases:[
 {title:"Phân loại đề tài của nhóm",ctx:"Nhóm bạn đề xuất đề tài: “Tác động của người nổi tiếng livestream bán hàng trên TikTok đến quyết định mua hàng của Gen Z trong lĩnh vực thời trang tại TP. HCM”.",wrap:"Xác định đúng trường phái, mục đích và cách tiếp cận giúp nhóm chọn phương pháp nhất quán ngay từ đầu.",
 steps:[
@@ -912,8 +1168,6 @@ const pct=c=>Math.round(parts(c).reduce((a,x)=>a+x[1],0)/4*100);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const perm=(s,key,n)=>s.perms[key]||(s.perms[key]=shuffle([...Array(n).keys()]));
 const msg=(s,n)=>s/n>=.8?'Rất tốt! Bạn đã nắm chắc phần này.':s/n>=.5?'Khá ổn. Xem lại các câu sai bên dưới để lấp chỗ hổng.':'Cần ôn thêm. Đọc lại phần tóm tắt và luyện flashcard trước khi thử lại.';
-const foot=()=>`<footer class="band foot"><div class="wrap"><span>Nội dung được tóm tắt từ bài giảng học phần Nghiên cứu truyền thông của Th.S Trần Ngọc Anh Vũ. Tiến độ được lưu ngay trên trình duyệt của bạn, không cần đăng nhập.</span><button class="btn ghost" data-act="reset">Xóa tiến độ</button></div></footer>`;
-const top=(t,tabs)=>`<header class="top ${tabs?'':'solo'}"><div class="wrap"><a href="#home">← Tất cả chương</a><h1>${t}</h1>${tabs||''}</div></header>`;
 const TABS=[['sum','Tóm tắt'],['fc','Flashcard'],['qz','Quiz'],['cs','Tình huống']];
 const pane=()=>document.getElementById('pane');
 
@@ -921,39 +1175,17 @@ let ch=null,tab='sum',S={},EX=null,tick=null,onKey=null;
 
 const optsHtml=(texts,p,act,cls,dis,em)=>`<div class="opts">${p.map((oi,pos)=>{const c=cls(oi);return `<button class="opt ${c}" data-act="${act}" data-v="${oi}" ${dis?'disabled':''}><kbd>${L[pos]}</kbd><span>${esc(texts[oi])}${em?em(c):''}</span></button>`}).join('')}</div>`;
 const gradeEm=c=>c==='ok'?'<em>✓ Đáp án đúng</em>':c==='bad'?'<em>✗ Bạn chọn</em>':'';
-const revItem=(q,pick,n)=>{const ok=pick===q.a;const tag=pick==null?'<span class="tag no">Bỏ trống</span>':ok?'<span class="tag yes">✓ Đúng</span>':'<span class="tag no">✗ Sai</span>';return `<article>${tag}<h3>${n?n+'. ':''}${esc(q.q)}</h3>${pick!=null&&!ok?`<p>Bạn chọn: ${esc(q.o[pick])}</p>`:''}<p><b>Đáp án: ${esc(q.o[q.a])}</b></p><p class="mute">${esc(q.why)}</p></article>`};
-
-function renderHome(){
-  const all=D.chapters,tot=Math.round(all.reduce((a,c)=>a+pct(c),0)/all.length);
-  const known=all.reduce((a,c)=>a+cp(c.id).known.length,0),cards=all.reduce((a,c)=>a+c.cards.length,0);
-  app.innerHTML=`<header class="hero band"><div class="wrap"><div><h1>Nghiên cứu truyền thông</h1><p>Ôn tập 5 chương của học phần qua tóm tắt, flashcard, quiz, bài tập tình huống, kèm lý thuyết nền, hướng dẫn trích dẫn APA 7 và viết khóa luận. Tự học theo nhịp của bạn, ôn lại đúng chỗ còn hổng.</p>
-  <ol class="chain">${['Ai','Nói gì','Kênh nào','Với ai','Tác động gì'].map(x=>`<li><span>${x}</span></li>`).join('')}</ol><p class="cap">Mô hình Lasswell (1948): năm câu hỏi nền tảng của nghiên cứu truyền thông.</p></div>
-  <div class="dial"><span>Tiến độ toàn môn</span><b>${tot}%</b><div class="meter"><i style="width:${tot}%"></i></div><div class="stats"><span>Thẻ đã nhớ<br><strong>${known}/${cards}</strong></span><span>Câu sai cần ôn<br><strong>${P.wrong.length}</strong></span></div></div></div></header>
-  <main class="band"><div class="wrap"><a class="ddb" href="#diemdanh"><span class="big">✓</span><div><h2>Điểm danh buổi học</h2><p>Làm đúng 10/10 câu trắc nghiệm trong thời gian điểm danh đầu buổi để được ghi nhận có mặt.</p></div><span class="btn">Vào điểm danh</span></a><h2 class="sec">Các chương</h2><p class="note">${all.length} phần học · ${cards} flashcard · ${allQ.length} câu quiz · ${all.reduce((a,c)=>a+c.cases.length,0)} tình huống</p>
-  <div class="chs">${all.map(c=>{const p=pct(c);return `<a class="ch" href="#${c.id}"><span class="no">${c.no}</span><div><h2>${esc(c.title)}</h2><p class="mute">${esc(c.short)}</p><div class="parts">${parts(c).map(([n,v])=>`<span class="${v>=1?'done':''}">${v>=1?'✓ ':''}${n} ${Math.round(v*100)}%</span>`).join('')}</div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn">${p?'Học tiếp':'Bắt đầu'}</span></a>`}).join('')}</div>
-  <h2 class="sec gap">Communication Theory</h2><p class="note">Lý thuyết nền cho nghiên cứu truyền thông, giới thiệu lần lượt từng lý thuyết. <a href="#theory">Xem tất cả →</a></p>
-  ${thGrid()}
-  <h2 class="sec gap">Kỹ năng học thuật</h2><p class="note">Mục riêng, dùng khi viết tiểu luận và khóa luận.</p>
-  <div class="ac2"><a class="apa" href="#apa"><span class="big">APA 7</span><div><h2>Hướng dẫn trích dẫn APA 7</h2><p>Cách trích dẫn trong bài, cách làm danh mục tài liệu tham khảo, các trường hợp thường gặp và ${APA.ex.length} bài thực hành sắp xếp với nguồn thật.</p><div class="bar"><i style="width:${apaPct()}%"></i></div></div><span class="btn">${apaPct()?'Học tiếp':'Bắt đầu'}</span></a>
-  <a class="apa k" href="#kltn"><span class="big">KLTN</span><div><h2>Hướng dẫn viết Khóa luận tốt nghiệp</h2><p>Bố cục 5 chương và phần kết luận, kiến nghị; cách viết và lỗi thường gặp ở từng chương; lộ trình K29; tỉ trọng và tiêu chí chấm điểm; quy định liêm chính, sử dụng AI.</p></div><span class="btn">Xem hướng dẫn</span></a></div>
-  <h2 class="sec gap">Ôn tập tổng hợp</h2>
-  <div class="exam-row" style="margin-top:0"><a class="tile" href="#exam"><h2>Thi thử tổng hợp</h2><p>${EXN} câu ngẫu nhiên từ cả ${all.length} phần học, giới hạn ${EXN} phút, chấm điểm và giải thích từng câu sau khi nộp.</p><span class="btn">Vào thi thử</span></a>
-  <a class="tile alt" href="#exam"><h2>Ôn lại câu sai</h2><p>${P.wrong.length?`Bạn đang có ${P.wrong.length} câu từng trả lời sai. Làm lại đến khi đúng hết.`:'Chưa có câu sai nào. Câu bạn làm sai ở quiz và thi thử sẽ tự động được gom vào đây.'}</p><span class="btn ghost">Xem câu sai</span></a></div></div></main>
-  <section class="band" style="padding-top:0"><div class="wrap"><h2 class="sec">Thông tin học phần</h2><div class="ig">
-  <div><h3>Giảng viên</h3><p>Th.S Trần Ngọc Anh Vũ<br><span class="mute">Khoa Quan hệ công chúng và Truyền thông</span></p></div>
-  <div><h3>Thời lượng</h3><p>2 tín chỉ (1 lý thuyết, 1 thực hành), 45 tiết, 15 buổi học trên lớp, mỗi tuần một buổi.</p></div>
-  <div><h3>Đánh giá</h3><div class="wbar" role="img" aria-label="Bài tập 20%, giữa kỳ 30%, cuối kỳ 50%"><i style="flex:20">20%</i><i style="flex:30">30%</i><i style="flex:50">50%</i></div><p class="mute">Bài tập nhóm và cá nhân · Giữa kỳ: thuyết trình đề cương · Cuối kỳ: tiểu luận theo format khóa luận. Vắng 3 buổi bị cấm thi cuối kỳ.</p></div>
-  </div></div></section>${foot()}`;
-}
+const revItem=(q,pick,n)=>{const ok=pick===q.a;const tag=pick==null?'<span class="tag no">Bỏ trống</span>':ok?'<span class="tag yes">✓ Đúng</span>':'<span class="tag no">✗ Sai</span>';return `<article>${tag}<h3>${n?n+'. ':''}${esc(q.q)}</h3>${pick!=null&&!ok?`<p>Bạn chọn: ${q.fix?L[pick]+'. ':''}${esc(q.o[pick])}</p>`:''}<p><b>Đáp án: ${q.fix?L[q.a]+'. ':''}${esc(q.o[q.a])}</b></p><p class="mute">${esc(q.why)}</p></article>`};
 
 function renderCh(){
-  app.innerHTML=top(`Chương ${ch.no}. ${esc(ch.title)}`,`<div class="tabs" role="tablist">${TABS.map(([k,n])=>`<button role="tab" data-act="tab" data-v="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>`)+`<main class="band"><div class="wrap" id="pane"></div></main>${foot()}`;
+  app.innerHTML=top(`Chương ${ch.no}. ${esc(ch.title)}`,`<div class="chprog" id="chp"></div><div class="tabs modes" role="tablist" aria-label="Bốn bước học">${TABS.map(([k],i)=>`<button role="tab" data-act="tab" data-v="${k}" aria-selected="${k===tab}"><span class="mi">${MODES[k][2]}</span><span class="mt"><b>${i+1}. ${MODES[k][0]}</b><small></small></span></button>`).join('')}</div>`)+`<main class="band"><div class="wrap" id="pane"></div></main>${foot()}`;
   renderPane();
 }
 function renderPane(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===tab));
   onKey=null;
   ({sum:pSum,fc:pFc,qz:pQz,cs:pCs})[tab]();
+  updModes();
 }
 function fig(f){
   const head=`<figcaption><h2>${esc(f.title)}</h2>${f.cap?`<p class="mute">${esc(f.cap)}</p>`:''}</figcaption>`;
@@ -976,7 +1208,7 @@ function pFc(){
   if(s.i>=list.length)s.i=0;
   const idx=list[s.i],c=ch.cards[idx],k=p.known.includes(idx);
   pane().innerHTML=`<div class="fchead"><span>Thẻ ${s.i+1}/${list.length}${s.only?' chưa nhớ':''}</span><label class="sw"><input type="checkbox" id="fc-only" data-act="only" ${s.only?'checked':''}> Chỉ ôn thẻ chưa nhớ</label></div>
-  <button class="fc ${s.flip?'back':''}" data-act="flip" aria-label="Lật thẻ">${s.flip?`<span class="def">${esc(c[1])}</span>`:`<span class="term">${esc(c[0])}</span>`}<span class="hint">${s.flip?esc(c[0])+' · bấm để lật lại':'Bấm vào thẻ để xem định nghĩa'}</span></button>
+  <button class="fc ${s.flip?'back':''}" data-act="flip">${s.flip?`<span class="def">${esc(c[1])}</span>`:`<span class="term">${esc(c[0])}</span>`}<span class="hint">${s.flip?esc(c[0])+' · bấm để lật lại':'Bấm vào thẻ để xem định nghĩa'}</span></button>
   <div class="fcbar"><button class="btn ghost" data-act="fcprev" ${s.i?'':'disabled'}>← Trước</button><button class="btn ghost" data-act="fcknow" data-v="0">Chưa nhớ</button><button class="btn" data-act="fcknow" data-v="1">${k?'✓ Đã nhớ':'Đã nhớ'}</button><button class="btn ghost" data-act="fcnext">Sau →</button></div>
   <div class="dots">${ch.cards.map((x,i)=>`<i class="${p.known.includes(i)?'k':''} ${i===idx?'cur':''}"></i>`).join('')}</div><p class="mute center">Đã nhớ ${p.known.length}/${ch.cards.length} thẻ · phím cách để lật, phím ← → để chuyển thẻ</p>`;
   onKey=e=>{if(e.key===' '){e.preventDefault();A.flip()}else if(e.key==='ArrowRight')A.fcnext();else if(e.key==='ArrowLeft'&&s.i)A.fcprev()};
@@ -988,7 +1220,7 @@ function pQz(){
     pane().innerHTML=`<div class="qbox center"><p class="mute">Kết quả quiz phần này</p><div class="score">${s.score}/${s.order.length}</div><p>${msg(s.score,s.order.length)} Điểm cao nhất của bạn: ${cp(ch.id).best}/${ch.quiz.length}.</p>${s.wrong.length?`<div class="rev">${s.wrong.map(([i,pk])=>revItem(ch.quiz[i],pk)).join('')}</div>`:''}<div class="fcbar"><button class="btn" data-act="qredo">Làm lại quiz</button><button class="btn ghost" data-act="tab" data-v="cs">Sang tình huống →</button></div></div>`;
     return;
   }
-  const qi=s.order[s.i],q=ch.quiz[qi],p=perm(s,qi,q.o.length);
+  const qi=s.order[s.i],q=ch.quiz[qi],p=q.fix?[...q.o.keys()]:perm(s,qi,q.o.length);
   const cls=oi=>s.pick==null?'':oi===q.a?'ok':oi===s.pick?'bad':'';
   pane().innerHTML=`<div class="qbox"><div class="qhead"><span>Câu ${s.i+1}/${s.order.length}</span><span>Đúng ${s.score}</span></div><div class="bar"><i style="width:${s.i/s.order.length*100}%"></i></div>
   <h2 class="q">${esc(q.q)}</h2>${optsHtml(q.o,p,'qpick',cls,s.pick!=null,gradeEm)}${s.pick!=null?`<div class="fb ${s.pick===q.a?'':'no'}"><b>${s.pick===q.a?'Chính xác!':'Chưa đúng.'}</b>${esc(q.why)}</div><div class="fcbar"><button class="btn" data-act="qnext">${s.i+1<s.order.length?'Câu tiếp →':'Xem kết quả'}</button></div>`:`<p class="mute">Mẹo: bấm phím 1–4 để chọn nhanh.</p>`}</div>`;
@@ -998,7 +1230,7 @@ function pCs(){
   const p=cp(ch.id),s=S.cs||(S.cs={c:0,step:0,pick:null,perms:{}}),c=ch.cases[s.c],done=s.step>=c.steps.length,st=c.steps[s.step];
   const okNow=!done&&s.pick!=null&&st.o[s.pick].ok;
   let body,pm=[];
-  if(done){body=`<div class="fb"><b>Hoàn thành tình huống!</b>${esc(c.wrap)}</div><div class="fcbar"><button class="btn ghost" data-act="crestart">Làm lại</button>${s.c+1<ch.cases.length?`<button class="btn" data-act="cpick" data-v="${s.c+1}">Tình huống tiếp →</button>`:`<button class="btn" data-act="home">Về trang chủ</button>`}</div>`}
+  if(done){body=`<div class="fb"><b>Hoàn thành tình huống!</b>${esc(c.wrap)}</div><div class="fcbar"><button class="btn ghost" data-act="crestart">Làm lại</button>${s.c+1<ch.cases.length?`<button class="btn" data-act="cpick" data-v="${s.c+1}">Tình huống tiếp →</button>`:(()=>{const i=D.chapters.indexOf(ch),n=D.chapters[i+1];return n?`<a class="btn" href="#${n.id}">Sang ${esc(n.sh)} ${I.next}</a>`:`<a class="btn" href="#exam">Làm thi thử tổng hợp ${I.next}</a>`})()}</div>`}
   else{
     pm=perm(s,s.c+'-'+s.step,st.o.length);
     const o=s.pick!=null?st.o[s.pick]:null;
@@ -1020,7 +1252,7 @@ function renderExam(){
   }
   const title=EX.mode==='wrong'?'Ôn lại câu sai':'Thi thử tổng hợp';
   if(!EX.done){
-    const q=qById(EX.ids[EX.i]),n=Object.keys(EX.ans).length,p=perm(EX,q.id,q.o.length);
+    const q=qById(EX.ids[EX.i]),n=Object.keys(EX.ans).length,p=q.fix?[...q.o.keys()]:perm(EX,q.id,q.o.length);
     app.innerHTML=top(title)+`<main class="band"><div class="wrap qbox"><div class="qhead"><span>Câu ${EX.i+1}/${EX.ids.length} · ${esc(q.ch.sh)}</span>${EX.end?'<span class="timer" id="tm" aria-label="Thời gian còn lại"></span>':''}</div>
     <div class="qnav">${EX.ids.map((id,i)=>`<button data-act="exjump" data-v="${i}" class="${EX.ans[id]!=null?'a':''} ${i===EX.i?'cur':''}" aria-label="Câu ${i+1}">${i+1}</button>`).join('')}</div>
     <h2 class="q">${esc(q.q)}</h2>${optsHtml(q.o,p,'exans',oi=>EX.ans[q.id]===oi?'sel':'',false)}
@@ -1047,7 +1279,7 @@ const apaTable=t=>`<figure class="figw"><figcaption><h2>${esc(t.title)}</h2><p c
 const anat=a=>`<figure class="figw"><figcaption><h2>${esc(a.title)}</h2><p class="mute">${esc(a.cap)}</p></figcaption><div class="anat">${a.parts.map((p,i)=>`<span class="s${i}">${fmt(p[2])}</span>`).join(' ')}</div><div class="alg">${a.parts.map((p,i)=>`<div><i class="s${i}"></i><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div></figure>`;
 const errs=l=>`<h2 class="sec gap">Lỗi thường gặp</h2><div class="errs">${l.map(([w,r,y])=>`<article><p class="lbl no">✗ Chưa đúng</p><div class="refx">${fmt(w)}</div><p class="lbl yes">✓ Đúng theo APA 7</p><div class="refx">${fmt(r)}</div><p class="mute small">${esc(y)}</p></article>`).join('')}</div>`;
 function renderApa(){
-  app.innerHTML=top('Hướng dẫn trích dẫn APA 7',`<div class="tabs" role="tablist">${ATABS.map(([k,n])=>`<button role="tab" data-act="atab" data-v="${k}" aria-selected="${k===apaTab}">${n}</button>`).join('')}</div>`)+`<main class="band"><div class="wrap" id="pane"></div></main>${foot()}`;
+  app.innerHTML=top('Hướng dẫn trích dẫn APA 7',`<div class="tabs" role="tablist">${ATABS.map(([k,n])=>`<button role="tab" data-act="atab" data-v="${k}" aria-selected="${k===apaTab}">${n}</button>`).join('')}</div>`,['#toolkit','Công cụ nghiên cứu'])+`<main class="band"><div class="wrap" id="pane"></div></main>${foot()}`;
   renderApaPane();
 }
 function renderApaPane(){
@@ -1104,7 +1336,7 @@ function calcK(){
   out.innerHTML=`Điểm khóa luận: <b>${txt}</b>`+(r<5?' · dưới 5,0: được chỉnh sửa và bảo vệ lại trong 3 tháng':'');
 }
 function renderK(){
-  app.innerHTML=top('Hướng dẫn viết Khóa luận tốt nghiệp',`<div class="tabs" role="tablist">${KL.tabs.map(t=>`<button role="tab" data-act="ktab" data-v="${t.id}" aria-selected="${t.id===kTab}">${esc(t.label)}</button>`).join('')}</div>`)+`<main class="band"><div class="wrap" id="pane"></div></main>${foot()}`;
+  app.innerHTML=top('Hướng dẫn viết Khóa luận tốt nghiệp',`<div class="tabs" role="tablist">${KL.tabs.map(t=>`<button role="tab" data-act="ktab" data-v="${t.id}" aria-selected="${t.id===kTab}">${esc(t.label)}</button>`).join('')}</div>`,['#toolkit','Công cụ nghiên cứu'])+`<main class="band"><div class="wrap" id="pane"></div></main>${foot()}`;
   renderKPane();
 }
 function renderKPane(){
@@ -1124,12 +1356,13 @@ const thCard=t=>`<a class="thc" href="#theory/${t.id}"><span class="no">${t.no}<
 const thSoon=()=>`<div class="thc soon"><span class="no">+</span><div><p class="tg">Đang biên soạn</p><h3>Lý thuyết tiếp theo</h3><p>Các lý thuyết nền khác sẽ được bổ sung lần lượt tại đây.</p></div></div>`;
 const thGrid=()=>`<div class="ths">${TH.map(thCard).join('')}${thSoon()}</div>`;
 function renderTI(){
-  app.innerHTML=top('Communication Theory')+`<main class="band"><div class="wrap"><p class="lead">Lý thuyết nền là “lăng kính” giúp đặt câu hỏi, chọn khái niệm và giải thích kết quả nghiên cứu. Mỗi trang ở đây tóm tắt một lý thuyết: bối cảnh ra đời, khái niệm then chốt, ví dụ phân tích, cách vận dụng trong đề tài và tài liệu để trích dẫn.</p>${thGrid()}
+  app.innerHTML=top('Communication Theory','',['#toolkit','Công cụ nghiên cứu'])+`<main class="band"><div class="wrap"><p class="lead">Lý thuyết nền là “lăng kính” giúp đặt câu hỏi, chọn khái niệm và giải thích kết quả nghiên cứu. Mỗi trang ở đây tóm tắt một lý thuyết: bối cảnh ra đời, khái niệm then chốt, ví dụ phân tích, cách vận dụng trong đề tài và tài liệu để trích dẫn.</p>${thGrid()}
   <div class="cg gap">${klBlock({h:"Cách dùng các trang lý thuyết",list:["Đọc tab Tổng quan và Mô hình để nắm luận điểm, rồi kiểm tra lại với bài gốc trước khi trích dẫn.","Dùng tab Vận dụng trong nghiên cứu để chuyển khái niệm thành câu hỏi, khía cạnh phân tích, công cụ thu thập dữ liệu.","Trong khóa luận, viết lý thuyết nền theo 3 bước: giới thiệu, minh chứng, biện luận."],link:["#kltn","Xem hướng dẫn viết khóa luận"]})}</div></div></main>${foot()}`;
 }
-function renderT(t){
+function renderT(t,tb){
   if(curT!==t){curT=t;tTab='tq';TP={}}
-  app.innerHTML=top(`${esc(t.name)} <span class="sub">${esc(t.author)}</span>`,`<div class="tabs" role="tablist">${t.tabs.map(x=>`<button role="tab" data-act="ttab" data-v="${x.id}" aria-selected="${x.id===tTab}">${esc(x.label)}</button>`).join('')}</div>`)+`<main class="band"><div class="wrap" id="pane"></div></main>${foot()}`;
+  if(tb)tTab=tb;
+  app.innerHTML=top(`${esc(t.name)} <span class="sub">${esc(t.author)}</span>`,`<div class="tabs" role="tablist">${t.tabs.map(x=>`<button role="tab" data-act="ttab" data-v="${x.id}" aria-selected="${x.id===tTab}">${esc(x.label)}</button>`).join('')}</div>`,['#theory','Communication Theory'])+`<main class="band"><div class="wrap" id="pane"></div></main>${foot()}`;
   renderTPane();
 }
 const edDiag=()=>`<figure class="figw"><figcaption><h2>Sơ đồ mã hóa/giải mã</h2><p class="mute">Vẽ lại từ Hall (1980, tr. 120). Hai phía có cùng ba nhóm điều kiện nhưng cấu trúc ý nghĩa 1 và 2 không nhất thiết trùng nhau.</p></figcaption>
@@ -1162,7 +1395,7 @@ function renderTPane(){
     flush();
     h+=p.k==='p'?`<p class="lead">${fmt(p.t)}</p>`:p.k==='q'?tQuote(p):p.k==='t'?apaTable(p):p.k==='h'?`<h2 class="sec gap">${esc(p.t)}</h2>`:p.k==='e'?tErrs(p.rows):p.k==='diag'?edDiag():p.k==='pos'?tPos(T.pos):p.k==='steps'?tSteps(p):p.k==='refs'?tRefs(p):p.k==='prac'?tPrac():'';
   });flush();
-  pane().innerHTML=`<a class="crumb" href="#theory">← Communication Theory</a>${h}<div class="done-row kn">${pv?`<button class="btn ghost" data-act="ttab" data-v="${pv.id}">← ${esc(pv.label)}</button>`:''}${nx?`<button class="btn" data-act="ttab" data-v="${nx.id}">Tiếp: ${esc(nx.label)} →</button>`:''}</div><p class="mute small">${esc(T.src)}</p>`;
+  pane().innerHTML=`${h}<div class="done-row kn">${pv?`<button class="btn ghost" data-act="ttab" data-v="${pv.id}">← ${esc(pv.label)}</button>`:''}${nx?`<button class="btn" data-act="ttab" data-v="${nx.id}">Tiếp: ${esc(nx.label)} →</button>`:''}</div><p class="mute small">${esc(T.src)}</p>`;
 }
 
 const DDK='nctt-dd';
@@ -1193,8 +1426,8 @@ function ddDraw(){
   if(DD.ph==='quiz')return ddQuiz();
   if(DD.ph==='done')return ddDone();
   const me=ddMe(),L=(DD.cfg&&DD.cfg.lops)||[];
-  const st=l=>l.open?`đang mở đến ${new Date(l.end).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'})}`:l.next?`mở lúc ${l.next.gio} ngày ${l.next.ngay}`:'không có buổi sắp tới';
-  p.innerHTML=`<p class="lead">Điểm danh bằng 10 câu trắc nghiệm trong thời gian điểm danh đầu buổi. Đúng đủ 10/10 mới được ghi nhận có mặt; chưa đạt thì làm lượt mới với bộ câu khác, làm bao nhiêu lượt cũng được cho đến khi hết giờ.</p>
+  const st=l=>l.open?`đang mở đến ${new Date(l.end).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'})}${l.chuong?' · '+l.chuong:''}`:l.next?`mở lúc ${l.next.gio} ngày ${l.next.ngay}${l.next.chuong?' · '+l.next.chuong:''}`:'không có buổi sắp tới';
+  p.innerHTML=`<p class="lead">Điểm danh bằng 10 câu trắc nghiệm thuộc các chương đã học, làm trong thời gian điểm danh đầu buổi. Đúng đủ 10/10 mới được ghi nhận có mặt; chưa đạt thì làm lượt mới với bộ câu khác, làm bao nhiêu lượt cũng được cho đến khi hết giờ.</p>
   <div class="ddform"><div class="ddbox"><h2>Thông tin của bạn</h2>
   <label for="dd-lop">Lớp học phần<select id="dd-lop">${L.length?L.map(l=>`<option value="${esc(l.lop)}" ${l.lop===me.lop?'selected':''}>${esc(l.lop)} · ${st(l)}</option>`).join(''):'<option value="">Chưa có lớp nào</option>'}</select></label>
   <label for="dd-mssv">MSSV<input id="dd-mssv" autocomplete="off" inputmode="text" maxlength="15" value="${esc(me.mssv||'')}" placeholder="Ví dụ 2273201080001"></label>
@@ -1205,7 +1438,7 @@ function ddDraw(){
 }
 function ddQuiz(){
   const q=DD.q,n=q.ids.length,got=q.ans.filter(x=>x!=null).length;
-  pane().innerHTML=`<div class="ddbar"><span>${esc(q.lop)} · MSSV ${esc(q.mssv)} · Lượt ${q.lan}</span><b id="dd-clock" aria-live="off">${ddClock(q.end-ddNow())}</b></div>
+  pane().innerHTML=`<div class="ddbar"><span>${esc(q.lop)}${q.chuong?' · '+esc(q.chuong):''} · MSSV ${esc(q.mssv)} · Lượt ${q.lan}</span><b id="dd-clock" aria-live="off">${ddClock(q.end-ddNow())}</b></div>
   ${DD.msg?`<p class="ddmsg" role="alert">${esc(DD.msg)}</p>`:''}
   <ol class="ddq">${q.ids.map((id,i)=>{const it=ddQ(id);if(!it)return `<li><p>Câu hỏi không tải được. Hãy tải lại trang.</p></li>`;return `<li><p class="s">${esc(it.q)}</p><div class="tpo">${q.perm[i].map(o=>`<button data-act="ddpick" data-v="${i}:${o}" class="${q.ans[i]===o?'sel':''}" aria-pressed="${q.ans[i]===o}">${esc(it.o[o])}</button>`).join('')}</div></li>`}).join('')}</ol>
   <div class="ddsend"><span id="dd-got">Đã chọn ${got}/${n}</span><button class="btn" id="dd-sub" data-act="ddsubmit" ${got<n||DD.busy?'disabled':''}>${DD.busy?'Đang chấm…':'Nộp bài'}</button></div>`;
@@ -1234,7 +1467,7 @@ async function ddStart(){
     DD.busy=false;
     if(!r.ok){if(DD.ph==='form'){DD.msg=r.msg;ddDraw()}else{DD.res={closed:true,msg:r.msg};DD.ph='done';ddDraw()}return}
     DD.off=r.now-Date.now();
-    DD.q={token:r.token,ids:r.ids,end:r.end,lan:r.lan,lop,mssv,ten,ngay:r.ngay,ans:r.ids.map(()=>null),perm:r.ids.map(id=>{const it=ddQ(id);return shuffle((it?it.o:[]).map((_,i)=>i))})};
+    DD.q={token:r.token,ids:r.ids,end:r.end,lan:r.lan,lop,mssv,ten,ngay:r.ngay,chuong:r.chuong||'',ans:r.ids.map(()=>null),perm:r.ids.map(id=>{const it=ddQ(id),k=(it?it.o:[]).map((_,i)=>i);return it&&it.fix?k:shuffle(k)})};
     DD.ph='quiz';ddDraw();scrollTo(0,0);
   }catch(e){DD.busy=false;DD.msg='Không kết nối được máy chủ. Kiểm tra mạng rồi bấm lại.';ddDraw()}
 }
@@ -1249,8 +1482,193 @@ async function ddSubmit(){
   }catch(e){DD.busy=false;DD.msg='Không gửi được bài. Kiểm tra mạng rồi bấm Nộp bài lại.';ddDraw()}
 }
 
+/* ===== NCTT Learning Hub: khung app, trang chủ, tìm kiếm (Phase 1) ===== */
+const I=Object.fromEntries(Object.entries({
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
+  book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 0 5.5 22H20"/><path d="M8 7.5h8M8 11.5h5"/>',
+  cards:'<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/>',
+  check:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12.5 2.8 2.8L16.5 9"/>',
+  case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+  redo:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+  tools:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  att:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/>',
+  next:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  back:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
+  quote:'<path d="M5 8h5v5c0 3-1.6 5-4.5 6"/><path d="M14 8h5v5c0 3-1.6 5-4.5 6"/>',
+  cap:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v5"/>',
+  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  play:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>'
+}).map(([k,d])=>[k,`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`]));
+const MODES={sum:['Học','Tóm tắt',I.book],fc:['Ghi nhớ','Flashcard',I.cards],qz:['Luyện tập','Quiz',I.check],cs:['Vận dụng','Tình huống',I.case]};
+let PEND=null;
+const NAVS=[['home','#home','Trang chủ',I.home],['learn','#c1','Học phần',I.book],['toolkit','#toolkit','Công cụ',I.tools],['exam','#exam','Thi thử',I.timer],['dd','#diemdanh','Điểm danh',I.att]];
+function shell(){
+  document.body.insertAdjacentHTML('afterbegin',`<button class="skip" data-skip>Bỏ qua đến nội dung chính</button>
+  <header class="nav"><div class="navin"><a class="brand" href="#home"><span class="logo" aria-hidden="true">N</span><span><b>NCTT</b> Learning Hub</span></a>
+  <nav class="links" aria-label="Điều hướng chính">${NAVS.map(([k,h,n])=>`<a href="${h}" data-nav="${k}">${k==='learn'?'Học phần':k==='toolkit'?'Công cụ nghiên cứu':n}</a>`).join('')}</nav>
+  <button class="srch" data-search aria-haspopup="dialog" aria-label="Tìm kiếm kiến thức">${I.search}<span>Tìm kiếm kiến thức</span><kbd>/</kbd></button></div></header>`);
+  document.body.insertAdjacentHTML('beforeend',`<nav class="bnav" aria-label="Điều hướng nhanh">${NAVS.map(([k,h,n,ic])=>`<a href="${h}" data-nav="${k}"><span class="pi">${ic}</span>${k==='learn'?'Học tiếp':n}</a>`).join('')}</nav>
+  <dialog class="sdlg" id="sdlg" aria-labelledby="sq-l"><div class="sbox"><div class="shead">${I.search}<label class="sr" id="sq-l" for="sq">Tìm kiếm kiến thức</label><input id="sq" type="search" placeholder="Tìm khái niệm, lý thuyết, câu hỏi…" autocomplete="off" spellcheck="false" aria-describedby="sq-h"><button class="sx" data-sclose aria-label="Đóng tìm kiếm">Esc</button></div><div class="sbody"><p class="sh" id="sq-h" aria-live="polite"></p><div id="sres"></div></div></div></dialog>`);
+}
+const learnTarget=()=>{const l=P.last;if(l&&D.chapters.some(c=>c.id===l.r))return '#'+l.r;const c=D.chapters.find(c=>pct(c)<100)||D.chapters[0];return '#'+c.id};
+function setNav(h){
+  const k=h===''||h==='home'?'home':D.chapters.some(c=>c.id===h)?'learn':h==='exam'?'exam':h==='diemdanh'?'dd':/^(toolkit|apa|kltn|theory)/.test(h)?'toolkit':'';
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav==='learn')a.href=learnTarget();a.dataset.nav===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+}
+const markLive=on=>document.querySelectorAll('[data-nav=dd]').forEach(a=>a.classList.toggle('live',!!on));
+function goTo(o){PEND=o;if(location.hash==='#'+o.r)route();else location.hash=o.r}
+function applyFocus(t){
+  if(!t)return;const el=[...app.querySelectorAll('h2,h3,figcaption h2')].find(x=>x.textContent.trim()===t);
+  const box=el&&(el.closest('article,figure')||el);if(box){box.scrollIntoView({block:'center'});box.classList.add('hit');setTimeout(()=>box.classList.remove('hit'),2300)}
+}
+const nextStep=c=>{const p=parts(c),i=p.findIndex(x=>x[1]<1);return i<0?3:i};
+function contInfo(){
+  const l=P.last;
+  if(l){const c=D.chapters.find(x=>x.id===l.r);
+    if(c){const t=l.tab&&MODES[l.tab]?l.tab:TABS[nextStep(c)][0];return {go:`${c.id}:${t}`,ic:MODES[t][2],eb:'Đang học',t:`${c.sh}. ${c.title}`,m:`${MODES[t][0]} · ${MODES[t][1]} · ${pct(c)}% chương`,p:pct(c)}}
+    if(l.r==='apa')return {go:'apa',ic:I.quote,eb:'Đang học',t:'Hướng dẫn trích dẫn APA 7',m:`${apaPct()}% hoàn thành`,p:apaPct()};
+    if(l.r==='kltn')return {go:'kltn',ic:I.cap,eb:'Đang xem',t:'Hướng dẫn viết Khóa luận tốt nghiệp',m:'Bố cục, cách viết, tiêu chí chấm',p:null};
+    const th=TH.find(x=>'theory/'+x.id===l.r);if(th)return {go:l.r,ic:I.bulb,eb:'Đang đọc',t:`${th.name} · ${th.author}`,m:'Communication Theory',p:null};
+  }
+  const c=D.chapters.find(x=>pct(x)<100)||D.chapters[0],t=TABS[nextStep(c)][0];
+  return {go:`${c.id}:${t}`,ic:MODES[t][2],eb:pct(c)?'Học tiếp':'Bắt đầu từ đây',t:`${c.sh}. ${c.title}`,m:`${MODES[t][0]} · ${MODES[t][1]}`,p:pct(c)};
+}
+const ringSvg=v=>{const r=42,C=2*Math.PI*r;return `<div class="ring" role="img" aria-label="Tiến độ toàn môn ${v}%"><svg viewBox="0 0 104 104"><circle class="tr" cx="52" cy="52" r="${r}"/><circle class="pg" cx="52" cy="52" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}"/></svg><b>${v}%</b></div>`};
+function renderHome(){
+  const all=D.chapters,tot=Math.round(all.reduce((a,c)=>a+pct(c),0)/all.length);
+  const known=all.reduce((a,c)=>a+cp(c.id).known.length,0),cards=all.reduce((a,c)=>a+c.cards.length,0);
+  const casesDone=all.reduce((a,c)=>a+cp(c.id).cases.length,0),casesAll=all.reduce((a,c)=>a+c.cases.length,0);
+  const fin=all.filter(c=>pct(c)>=100).length,nm=((ddMe().ten||'').trim().split(/\s+/).pop()||'');
+  const k=contInfo(),go=k.go.includes(':')?`data-act="go" data-v="${k.go}" href="#${k.go.split(':')[0]}"`:`href="#${k.go}"`;
+  const qc=learnTarget().slice(1);
+  app.innerHTML=`<main class="band home"><div class="wrap"><div id="ddtop"></div>
+  <section class="hub" aria-labelledby="hub-h"><div>
+    <p class="eyebrow">${nm?`Chào ${esc(nm)}`:'Chào bạn'} · Học phần Nghiên cứu truyền thông</p>
+    <h1 id="hub-h">${tot?'Tiếp tục hành trình':'Bắt đầu hành trình'} <span class="hl">nghiên cứu truyền thông</span> của bạn</h1>
+    <p class="lede">Ôn 6 phần học theo 4 bước Học, Ghi nhớ, Luyện tập, Vận dụng; kèm lý thuyết nền, hướng dẫn APA 7 và khóa luận. Tiến độ tự lưu trên máy của bạn.</p>
+    <div class="cta"><a class="btn" ${go}>${I.play}${tot?'Học tiếp':'Bắt đầu học'}</a><a class="btn ghost" href="#exam">${I.timer}Thi thử ${EXN} câu</a></div>
+    <button class="hsearch" data-search aria-haspopup="dialog">${I.search}<span>Tìm khái niệm, lý thuyết, câu hỏi…</span><kbd>/</kbd></button>
+  </div>
+  <div class="dash"><h2>Tiến độ của bạn</h2><div class="dtop">${ringSvg(tot)}<p><strong>${fin}/${all.length} phần học</strong>đã hoàn thành đủ 4 bước</p></div>
+    <div class="dstats"><div><b>${known}<small class="mute">/${cards}</small></b><span>Thẻ đã nhớ</span></div><div><b>${all.reduce((a,c)=>a+cp(c.id).best,0)}</b><span>Câu quiz đúng (điểm cao nhất)</span></div><div><b>${casesDone}<small class="mute">/${casesAll}</small></b><span>Tình huống xong</span></div><div><b>${P.wrong.length}</b><span>Câu sai cần ôn</span></div></div></div>
+  </section>
+  <div class="row2"><a class="cont" ${go}><span class="ci">${k.ic}</span><div class="cb2"><small>${k.eb}</small><h3>${esc(k.t)}</h3><p>${esc(k.m)}</p>${k.p!=null?`<div class="bar" role="img" aria-label="${k.p}%"><i style="width:${k.p}%"></i></div>`:''}</div><span class="go">${I.next}</span></a>
+  <div id="ddslot">${ddCard(null)}</div></div>
+  <div class="shead2"><div><h2>Lộ trình 6 phần học</h2><p>${allQ.length} câu quiz · ${cards} flashcard · ${casesAll} tình huống · mỗi phần đi qua 4 bước</p></div></div>
+  <div class="mods">${all.map(c=>{const p=pct(c),pr=parts(c);return `<a class="mod" href="#${c.id}"><div class="mh"><span class="chip ${p>=100?'done':''}">${esc(c.sh)}</span><span class="pc">${p}%</span></div><h3>${esc(c.title)}</h3><p>${esc(c.short)}</p>
+    <div class="mrow">${TABS.map(([t],i)=>`<div><span>${MODES[t][0]}</span><span class="bar" role="img" aria-label="${MODES[t][0]} ${Math.round(pr[i][1]*100)}%"><i style="width:${Math.round(pr[i][1]*100)}%"></i></span></div>`).join('')}</div>
+    <div class="mf"><span>${p>=100?'Ôn lại':p?'Học tiếp':'Bắt đầu'}</span><span class="go">${I.next}</span></div></a>`}).join('')}</div>
+  <div class="shead2"><div><h2>Luyện tập nhanh</h2><p>Vào thẳng chế độ bạn cần</p></div></div>
+  <div class="quick"><a class="qk" data-act="go" data-v="${qc}:qz" href="#${qc}"><span class="qi">${I.check}</span><b>Quiz</b><span>Luyện câu hỏi của phần đang học</span></a>
+  <a class="qk" data-act="go" data-v="${qc}:fc" href="#${qc}"><span class="qi">${I.cards}</span><b>Flashcard</b><span>Ôn khái niệm bằng thẻ lật</span></a>
+  <a class="qk" href="#exam"><span class="qi">${I.redo}</span><b>Ôn câu sai</b><span>${P.wrong.length?'Làm lại đến khi đúng hết':'Chưa có câu sai nào'}</span>${P.wrong.length?`<span class="cnt">${P.wrong.length} câu</span>`:''}</a>
+  <a class="qk" href="#exam"><span class="qi">${I.timer}</span><b>Thi thử</b><span>${EXN} câu ngẫu nhiên trong ${EXN} phút</span></a></div>
+  <div class="shead2"><div><h2>Bộ công cụ nghiên cứu</h2><p>Dùng khi viết tiểu luận, đề cương và khóa luận</p></div><a href="#toolkit">Xem tất cả ${I.next}</a></div>
+  ${toolCards()}
+  <div class="shead2"><div><h2>Thông tin học phần</h2></div></div>
+  <div class="info"><div><h3>Giảng viên</h3><p>Th.S Trần Ngọc Anh Vũ<br><span class="mute">Khoa Quan hệ công chúng và Truyền thông</span></p></div>
+  <div><h3>Thời lượng</h3><p>2 tín chỉ (1 lý thuyết, 1 thực hành), 45 tiết, 15 buổi học trên lớp, mỗi tuần một buổi.</p></div>
+  <div><h3>Đánh giá</h3><div class="wbar" role="img" aria-label="Bài tập 20%, giữa kỳ 30%, cuối kỳ 50%"><i style="flex:20">20%</i><i style="flex:30">30%</i><i style="flex:50">50%</i></div><p class="mute">Bài tập nhóm và cá nhân · Giữa kỳ: thuyết trình đề cương · Cuối kỳ: tiểu luận theo format khóa luận. Vắng 3 buổi bị cấm thi cuối kỳ.</p></div></div>
+  </div></main>${foot()}`;
+  ddPeek();
+}
+const toolCards=()=>`<div class="tools"><a class="tool" href="#theory"><span class="ti">${I.bulb}</span><small>Communication Theory · ${TH.length} lý thuyết</small><h3>Lý thuyết nền</h3><p>${TH.map(t=>esc(t.name)+' ('+esc(t.author)+')').join(', ')} và các lý thuyết tiếp theo.</p><div class="tf"><span>Đọc lý thuyết</span><span class="go">${I.next}</span></div></a>
+  <a class="tool" href="#apa"><span class="ti">${I.quote}</span><small>Trích dẫn · ${APA.ex.length} bài thực hành</small><h3>APA 7</h3><p>Trích dẫn trong bài, danh mục tài liệu tham khảo, các trường hợp thường gặp.</p><div class="tf"><div class="bar" role="img" aria-label="${apaPct()}%"><i style="width:${apaPct()}%"></i></div><span>${apaPct()}%</span><span class="go">${I.next}</span></div></a>
+  <a class="tool" href="#kltn"><span class="ti">${I.cap}</span><small>Khóa luận tốt nghiệp</small><h3>Hướng dẫn KLTN</h3><p>Bố cục 5 chương, cách viết từng chương, tỉ trọng và tiêu chí chấm, liêm chính và AI.</p><div class="tf"><span>Xem hướng dẫn</span><span class="go">${I.next}</span></div></a></div>`;
+function renderToolkit(){
+  app.innerHTML=top('Bộ công cụ nghiên cứu')+`<main class="band"><div class="wrap"><p class="lead">Ba nhóm tài liệu dùng xuyên suốt khi làm nghiên cứu: lý thuyết nền để đặt câu hỏi và giải thích kết quả, APA 7 để trích dẫn đúng, hướng dẫn khóa luận để viết đúng bố cục và tiêu chí chấm.</p>${toolCards()}
+  <div class="shead2"><div><h2>Communication Theory</h2><p>Các lý thuyết được giới thiệu lần lượt</p></div><a href="#theory">Trang lý thuyết ${I.next}</a></div>${thGrid()}</div></main>${foot()}`;
+}
+function ddCard(c){
+  const open=c?(c.lops||[]).filter(l=>l.open):[];
+  if(open.length){const t=l=>new Date(l.end).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'});
+    return `<a class="ddc live" href="#diemdanh"><small>Đang mở điểm danh</small><h3>${open.length>1?open.length+' lớp đang điểm danh':'Lớp '+esc(open[0].lop)}</h3><p>${open.slice(0,3).map(l=>`${esc(l.lop)} · đến ${t(l)}${l.chuong?' · '+esc(l.chuong):''}`).join('<br>')}</p><span class="btn">${I.att}Điểm danh ngay</span></a>`}
+  return `<a class="ddc" href="#diemdanh"><small>Điểm danh</small><h3>Điểm danh buổi học</h3><p>Chưa có buổi nào đang mở. Đến giờ điểm danh, thẻ này sẽ sáng lên.</p><span class="btn ghost">${I.att}Mở trang điểm danh</span></a>`;
+}
+async function ddPeek(){
+  try{
+    if(DD.url==null){const r=await fetch('diemdanh.json',{cache:'no-store'});DD.url=r.ok?((await r.json()).url||''):''}
+    if(!DD.url)return;
+    if(!DD.peekAt||Date.now()-DD.peekAt>60000){const c=await ddCall({action:'config'});if(c.ok){DD.cfg=c;DD.off=c.now-Date.now();DD.peekAt=Date.now()}}
+    const live=(DD.cfg&&DD.cfg.lops||[]).some(l=>l.open);markLive(live);
+    const s=document.getElementById('ddslot');if(s)s.innerHTML=ddCard(DD.cfg);
+    const tp=document.getElementById('ddtop'),op=(DD.cfg&&DD.cfg.lops||[]).filter(l=>l.open);if(tp)tp.innerHTML=op.length?`<a class="ddtop" href="#diemdanh"><span><b>Đang mở điểm danh</b> · ${op.map(l=>esc(l.lop)).slice(0,2).join(', ')}${op.length>2?'…':''}</span><span class="go">${I.next}</span></a>`:'';
+  }catch(e){}
+}
+const foot=()=>`<footer class="band foot"><div class="wrap"><div><a class="brand" href="#home"><span class="logo" aria-hidden="true">N</span><span><b>NCTT</b> Learning Hub</span></a><p>Nội dung tóm tắt từ bài giảng học phần Nghiên cứu truyền thông của Th.S Trần Ngọc Anh Vũ, Khoa Quan hệ công chúng và Truyền thông.</p></div>
+<nav aria-label="Liên kết chân trang"><a href="#home">Trang chủ</a><a href="#toolkit">Công cụ nghiên cứu</a><a href="#exam">Thi thử</a><a href="#diemdanh">Điểm danh</a></nav>
+<div class="fr"><p>Tiến độ học chỉ lưu trên trình duyệt này, không cần đăng nhập.</p><button class="btn ghost" data-act="reset">Xóa tiến độ</button></div></div></footer>`;
+const top=(t,tabs,back)=>`<header class="top ${tabs?'':'solo'}"><div class="wrap"><a class="back" href="${back?back[0]:'#home'}">${I.back}${back?back[1]:'Trang chủ'}</a><h1>${t}</h1>${tabs||''}</div></header>`;
+/* ----- tìm kiếm toàn web ----- */
+const fold=s=>String(s).normalize('NFC').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const plain=s=>String(s==null?'':s).replace(/\*/g,'').replace(/\s+/g,' ').trim().normalize('NFC');
+const txt=o=>typeof o==='string'?o:Array.isArray(o)?o.map(txt).join(' · '):o&&typeof o==='object'?Object.entries(o).filter(([k])=>!['k','id','type','a','fix','ok','w'].includes(k)).map(([,v])=>txt(v)).join(' · '):'';
+let SIDX=null;
+function buildIdx(){
+  const out=[],add=(kind,ctx,title,body,go)=>{title=plain(title);body=plain(body);if(title)out.push({kind,ctx,title,body,go,ft:fold(title),fb:fold(body),fc:fold(ctx)})};
+  D.chapters.forEach(c=>{
+    (c.figs||[]).forEach(f=>add('Học',c.sh,f.title,txt([f.cap,f.items,f.head,f.rows]),{r:c.id,tab:'sum',focus:f.title}));
+    c.summary.forEach(s=>add('Học',c.sh,s.h,txt([s.p,s.terms]),{r:c.id,tab:'sum',focus:s.h}));
+    c.cards.forEach((k,i)=>add('Flashcard',c.sh,k[0],k[1],{r:c.id,tab:'fc',fc:i}));
+    c.cases.forEach((k,i)=>add('Tình huống',c.sh,k.title,k.ctx,{r:c.id,tab:'cs',cs:i}));
+    c.quiz.forEach(q=>add('Quiz',c.sh,q.q,q.why,{r:c.id,tab:'qz'}));
+  });
+  TH.forEach(t=>t.tabs.forEach(tb=>tb.parts.forEach(p=>{const ctx=`${t.name} · ${tb.label}`;
+    if(p.k==='b')add('Lý thuyết',ctx,p.h,txt(p),{r:'theory/'+t.id,ttab:tb.id,focus:p.h});
+    else if(p.k==='t')add('Lý thuyết',ctx,p.title,txt([p.cap,p.rows]),{r:'theory/'+t.id,ttab:tb.id,focus:p.title});
+    else if(p.k==='h')add('Lý thuyết',ctx,p.t,'',{r:'theory/'+t.id,ttab:tb.id,focus:p.t})})));
+  APA.tabs.forEach(tb=>{add('APA 7','Hướng dẫn APA 7',tb.label,tb.intro,{r:'apa',atab:tb.id});(tb.blocks||[]).forEach(b=>add('APA 7',tb.label,b.h,txt(b),{r:'apa',atab:tb.id,focus:b.h}));if(tb.table)add('APA 7',tb.label,tb.table.title,txt(tb.table),{r:'apa',atab:tb.id,focus:tb.table.title})});
+  KL.tabs.forEach(tb=>{add('Khóa luận','Hướng dẫn khóa luận',tb.title||tb.label,txt([tb.role,tb.intro,tb.outline]),{r:'kltn',ktab:tb.id});(tb.blocks||[]).forEach(b=>add('Khóa luận',tb.label,b.h,txt(b),{r:'kltn',ktab:tb.id,focus:b.h}));(tb.errs||[]).length&&add('Khóa luận',tb.label,'Lỗi thường gặp · '+(tb.title||tb.label),txt(tb.errs),{r:'kltn',ktab:tb.id,focus:'Lỗi thường gặp'})});
+  RUB.forEach(r=>r.crit.forEach(c=>add('Khóa luận','Tiêu chí chấm · '+r.name,c[0]+' ('+c[1]+'%)',txt(c.slice(2)),{r:'kltn',ktab:'cham',focus:r.name})));
+  return out;
+}
+const SUGG=['Lasswell','câu hỏi nghiên cứu','khoảng trống nghiên cứu','chọn mẫu','PLS-SEM','Cronbach','trích dẫn trong bài','ý nghĩa ưu tiên','tiêu chí chấm'];
+function snip(s,terms){
+  const f=fold(s);let at=-1,len=0;for(const t of terms){const i=f.indexOf(t);if(i>-1&&(at<0||i<at)){at=i;len=t.length}}
+  let a=Math.max(0,at-50),b=Math.min(s.length,(at<0?0:at)+110);if(at<0){a=0;b=Math.min(s.length,140)}
+  return (a?'…':'')+hiTxt(s.slice(a,b),terms)+(b<s.length?'…':'');
+}
+function hiTxt(s,terms){
+  const f=fold(s),marks=[];terms.forEach(t=>{let i=0;while(t&&(i=f.indexOf(t,i))>-1){marks.push([i,i+t.length]);i+=t.length}});
+  marks.sort((x,y)=>x[0]-y[0]);let o='',p=0;for(const [x,y] of marks){if(x<p)continue;o+=esc(s.slice(p,x))+'<mark>'+esc(s.slice(x,y))+'</mark>';p=y}return o+esc(s.slice(p));
+}
+let SHOWN=[];
+function sRender(){
+  const q=document.getElementById('sq').value,f=fold(q).trim(),h=document.getElementById('sq-h'),box=document.getElementById('sres');
+  if(f.length<2){h.textContent='Gõ ít nhất 2 ký tự. Không cần gõ dấu. Ví dụ:';box.innerHTML=`<div class="schips">${SUGG.map(x=>`<button type="button" data-sugg="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;SHOWN=[];return}
+  SIDX=SIDX||buildIdx();const terms=f.split(/\s+/).filter(Boolean);
+  const res=[];for(const e of SIDX){const all=e.ft+' '+e.fb+' '+e.fc;if(!terms.every(t=>all.includes(t)))continue;
+    let sc=(e.ft.includes(f)?100:0)+terms.filter(t=>e.ft.includes(t)).length*20+(e.ft.startsWith(f)?30:0)+terms.filter(t=>e.fc.includes(t)).length*8+(e.fc.includes(f)?30:0)+(e.fb.includes(f)?25:0)+(e.kind==='Học'||e.kind==='Lý thuyết'?6:e.kind==='Flashcard'?5:e.kind==='Quiz'?0:3);if(e.kind==='Quiz')sc=sc/2;res.push([sc,e])}
+  res.sort((a,b)=>b[0]-a[0]);SHOWN=res.slice(0,30).map(x=>x[1]);
+  h.textContent=res.length?`${res.length} kết quả${res.length>30?', hiện 30 kết quả phù hợp nhất':''}`:'Không tìm thấy kết quả. Thử từ khóa ngắn hơn hoặc từ đồng nghĩa.';
+  box.innerHTML=`<ul class="sres">${SHOWN.map((e,i)=>`<li><button type="button" class="sitem" data-si="${i}"><span class="k"><b>${esc(e.kind)}</b>${esc(e.ctx)}</span><span class="t">${hiTxt(e.title,terms)}</span>${e.body?`<span class="x">${snip(e.body,terms)}</span>`:''}</button></li>`).join('')}</ul>`;
+}
+function openSearch(v){const d=document.getElementById('sdlg');if(!d.open)d.showModal();const i=document.getElementById('sq');if(v!=null)i.value=v;sRender();i.focus();i.select()}
+function shellEvents(){
+  document.addEventListener('click',e=>{
+    if(e.target.closest('[data-skip]')){const m=app.querySelector('main');if(m){m.tabIndex=-1;m.focus();m.scrollIntoView()}return}
+    if(e.target.closest('[data-search]')){e.preventDefault();openSearch();return}
+    const d=document.getElementById('sdlg');
+    if(e.target===d||e.target.closest('[data-sclose]')){d.close();return}
+    const sg=e.target.closest('[data-sugg]');if(sg){openSearch(sg.dataset.sugg);return}
+    const it=e.target.closest('[data-si]');if(it){const o=SHOWN[+it.dataset.si];d.close();if(o)goTo(Object.assign({},o.go))}
+  });
+  document.getElementById('sq').addEventListener('input',sRender);
+  document.getElementById('sq').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();document.getElementById('sdlg').close();return}if(e.key==='ArrowDown'){const b=document.querySelector('.sitem,[data-sugg]');if(b){e.preventDefault();b.focus()}}});
+  document.getElementById('sres').addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;const l=[...document.querySelectorAll('#sres .sitem,#sres [data-sugg]')],i=l.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=e.key==='ArrowDown'?l[i+1]:l[i-1];(n||document.getElementById('sq')).focus()});
+  document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,textarea,select')&&!document.getElementById('sdlg').open){e.preventDefault();openSearch()}});
+}
+function updModes(){
+  if(!ch)return;const pr=parts(ch);
+  document.querySelectorAll('.tabs.modes button').forEach((b,i)=>{const v=pr[i][1],s=b.querySelector('small');if(s){s.className=v>=1?'dn':'';s.innerHTML=v>=1?'✓ <span class="lbl2">Hoàn thành</span>':`<span class="lbl2">${MODES[b.dataset.v][1]} · </span>${Math.round(v*100)}%`}});
+  const cp2=document.getElementById('chp');if(cp2)cp2.innerHTML=`<div class="bar" role="img" aria-label="${pct(ch)}%"><i style="width:${pct(ch)}%"></i></div><span>${pct(ch)}% hoàn thành phần này</span>`;
+}
+
 const A={
-  tab:v=>{tab=v;renderPane()},
+  tab:v=>{tab=v;P.last={r:ch.id,tab:v};save();renderPane();const t=document.querySelector('.tabs.modes');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:'nearest'})},
+  go:v=>{const [r,t]=v.split(':');goTo(t?{r,tab:t}:{r})},
   read:()=>{const p=cp(ch.id);p.read=p.read?0:1;save();renderPane()},
   flip:()=>{S.fc.flip=!S.fc.flip;renderPane()},
   only:()=>{S.fc.only=!S.fc.only;S.fc.i=0;S.fc.flip=false;renderPane()},
@@ -1298,23 +1716,25 @@ const A={
 
 function route(){
   clearInterval(tick);onKey=null;
-  const h=location.hash.slice(1),c=D.chapters.find(x=>x.id===h);
-  if(c){if(ch!==c){ch=c;tab='sum';S={}}renderCh()}
+  const h=location.hash.slice(1),c=D.chapters.find(x=>x.id===h),pd=PEND&&PEND.r===h?PEND:null;PEND=null;
+  if(c){if(ch!==c){ch=c;tab='sum';S={}}if(pd&&pd.tab){tab=pd.tab;if(pd.fc!=null)S.fc={i:pd.fc,flip:false,only:false};if(pd.cs!=null)S.cs={c:pd.cs,step:0,pick:null,perms:{}};if(pd.tab==='qz'&&S.qz&&S.qz.i>=S.qz.order.length)S.qz=null}P.last={r:h,tab};save();renderCh()}
   else if(h==='exam'){renderExam()}
-  else if(h==='apa'){renderApa()}
-  else if(h==='kltn'){renderK()}
+  else if(h==='apa'){if(pd&&pd.atab)apaTab=pd.atab;P.last={r:'apa'};save();renderApa()}
+  else if(h==='kltn'){if(pd&&pd.ktab)kTab=pd.ktab;P.last={r:'kltn'};save();renderK()}
   else if(h==='diemdanh'){renderDD()}
+  else if(h==='toolkit'){renderToolkit()}
   else if(h==='theory'){renderTI()}
-  else if(h.startsWith('theory/')){const t=TH.find(x=>'theory/'+x.id===h);t?renderT(t):renderTI()}
+  else if(h.startsWith('theory/')){const t=TH.find(x=>'theory/'+x.id===h);if(t){renderT(t,pd&&pd.ttab);P.last={r:h};save()}else renderTI()}
   else{renderHome()}
-  scrollTo(0,0);
+  setNav(h);scrollTo(0,0);
+  if(pd&&pd.focus)setTimeout(()=>applyFocus(pd.focus),60);
 }
 app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f)f(b.dataset.v,b)});
 document.addEventListener('keydown',e=>{if(!onKey||e.target.closest('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a'))return;onKey(e)});
 addEventListener('hashchange',route);
 app.addEventListener('input',e=>{if(e.target.closest('.calc'))calcK()});
 app.addEventListener('change',e=>{if(e.target.closest('.calc'))calcK()});
-route();
+shell();shellEvents();route();
 }
 </script>
 </body>

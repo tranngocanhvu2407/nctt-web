@@ -72,6 +72,9 @@ Lưu ý khi sửa dữ liệu:
 - Quy tắc giảng viên chọn: mỗi buổi mở điểm danh trong N phút đầu giờ (mặc định 30); sinh viên chọn lớp, nhập MSSV và họ tên, làm 10 câu ngẫu nhiên; đúng 10/10 mới ghi “Có mặt”, chưa đạt thì làm lượt mới với bộ câu khác; quá giờ thì không ghi nhận. Không dùng mã buổi học, không kiểm tra MSSV với danh sách lớp, hỗ trợ nhiều lớp học phần.
 - Máy chủ: Google Apps Script gắn vào Google Sheet của giảng viên, mã ở `tools/diem_danh_apps_script.gs`. Sheet “Lịch học” (Lớp, Ngày dd/mm/yyyy, Giờ bắt đầu hh:mm, Số phút, Chương c1,c2… để trống = tất cả), “Điểm danh” (mỗi MSSV một dòng mỗi buổi khi đạt), “Nhật ký” (mọi lượt nộp), menu “Điểm danh NCTT” có Cài đặt lần đầu và Tạo bảng tổng hợp theo lớp (sheet “TH <lớp>”).
 - Giờ tính theo máy chủ (UTC+7). Máy chủ chọn câu, giữ lượt bằng token trong CacheService, chấm bằng `diemdanh-bank.json` lấy từ GitHub Pages (cache 1 giờ). Web chỉ hiển thị câu theo id `chương:chỉ số` từ `D.chapters[].quiz`, không báo câu nào sai.
+- Chương ra câu hỏi do giảng viên chọn theo từng buổi ở cột E sheet “Lịch học” (ô chọn gợi ý: Chương 1 … Chương 1-5, Tất cả; gõ tay được “Chương 2, 3”, “c1,c2”, “5” = 5A và 5B; hàm `parseChuong`). Web hiện chương của buổi trong danh sách lớp và thanh thời gian. Sinh viên không tự chọn chương.
+- Câu có `fix:1` giữ nguyên thứ tự phương án (không xáo) vì lời giải thích nhắc chữ cái A–D; phần xem lại bài thi hiện kèm chữ cái cho các câu này. Áp dụng cho 20 câu Chương 1 thêm ngày 12/12/2026 (c1 chỉ số 11–30).
+- Sửa mã Apps Script thì giảng viên phải dán lại mã và triển khai Phiên bản mới (Quản lý triển khai); link /exec giữ nguyên. Cache đáp án trên máy chủ 10 phút (khóa `bank2`).
 - **Khi thêm hoặc sửa câu quiz**: chạy `node tools/make_bank.js` để tạo lại `diemdanh-bank.json` trước khi build. Chỉ thêm câu vào cuối mảng để không lệch id.
 - Link Web App nằm trong `diemdanh.json` trên repo (`{"url":"https://script.google.com/macros/s/.../exec"}`). File này KHÔNG nằm trong danh sách build; người dùng gắn link bằng biến `DIEM_DANH_URL` ở đầu `day_len_github.R`, các lần đẩy sau để trống thì link được giữ nguyên. Thiếu file thì trang báo “Điểm danh chưa được bật”.
 - Kiểm thử: `/tmp/ddtest/gas_mock.js` giả lập Apps Script (SpreadsheetApp, CacheService…) chạy HTTP ở cổng 8787; Playwright chạy các luồng đạt, chưa đạt rồi làm lại, đã điểm danh, chưa mở, đã đóng, nộp trễ, token giả.
@@ -84,17 +87,22 @@ Lưu ý khi sửa dữ liệu:
 - **Thêm lý thuyết mới**: thêm một object vào mảng `TH` (`id, no, name, vn, author, tag, blurb, src, tabs:[{id,label,parts:[...]}]`, tùy chọn `pos`, `prac`). Các loại `parts` (`k`): `p` đoạn dẫn, `q` trích dẫn ngắn (t, c, v), `b` khối nội dung dùng chung `apaBlock` (+`link`), `t` bảng (`apaTable`), `h` tiêu đề mục, `e` bảng hiểu sai (`rows`), `diag` sơ đồ riêng của Hall, `pos` ba vị thế, `steps` quy trình, `refs` danh mục APA, `prac` bài luyện tập. Các khối `b` liền nhau tự gom thành lưới 2 cột. Không cần sửa route hay trang chủ.
 - Giữ quy tắc bản quyền: mỗi nguồn trích nguyên văn tối đa một câu ngắn; còn lại diễn giải kèm số trang.
 
-## Thiết kế
+## Thiết kế: NCTT Learning Hub (Phase 1, 13/12/2026)
 
-- Màu: đỏ tín hiệu `#d13b23` (chủ đạo), xanh nhạt `--sky`, chữ gần đen; có chế độ tối qua `light-dark()`.
-- Font Be Vietnam Pro. Không dùng emoji làm biểu tượng.
-- Phải đọc tốt ở 390px (điện thoại), 720px và desktop; không có thanh cuộn ngang.
+- Phong cách “Modern Academic Minimalism”. Brief gốc: bảng màu nền #F6F7FA, hero #DCE7F5, chữ và nút chính #22252A, nhấn #E3EE66 (lime, chỉ làm nền hoặc điểm nhấn, không làm màu chữ), viền #E5E8EE, chữ phụ #5F6875 (đã sẫm hơn #68717F của brief để đạt AA trên nền xám). Chỉ chế độ sáng; chế độ tối để Phase 2.
+- Token ở khối `<style>` trong `<head>`: `--page --surface --hero --ink --ink2 --mute --line --line2 --accent --soft --sky --skyink --amber --ok --bad`, khoảng cách `--s1…--s8` (bội số 8px), bo góc `--r1 12 / --r2 16 / --r3 24 / --pill`, bóng `--sh1 --sh2`, chiều cao `--navh --bnh`. Tên cũ `--red`, `--card`, `--bg` vẫn giữ để các khối cũ tự đổi màu (`--red` = màu mực #22252A, `--card` = nền xám nhạt, `--bg` = trắng).
+- Khối CSS “Khung app” cuối cùng (ngay trước `<div id="app">`) chứa: thanh điều hướng dính, thanh điều hướng dưới (≤860px), hộp tìm kiếm, trang chủ mới, thẻ học phần, bộ công cụ, và các ghi đè màu cho mục APA/KLTN/lý thuyết/điểm danh.
+- JS khung app nằm trước `const A={`: `I` (icon nét SVG), `MODES` (Học/Ghi nhớ/Luyện tập/Vận dụng ↔ `sum/fc/qz/cs`), `shell()` chèn skip link, nav, bnav, `<dialog id="sdlg">`; `setNav()`, `goTo({r,tab,fc,cs,atab,ktab,ttab,focus})` (điều hướng sâu, tô sáng khối theo tiêu đề), `renderHome()`, `renderToolkit()` (route mới `#toolkit`), `ddCard()/ddPeek()` (thẻ điểm danh sáng lên khi có buổi đang mở, gọi `config` tối đa 1 lần/phút), `buildIdx()/sRender()` (tìm kiếm không dấu trên tóm tắt, flashcard, quiz, tình huống, lý thuyết, APA, KLTN, rubric), `updModes()`.
+- `top(title, tabsHtml, [backHref, backLabel])`: tiêu đề trang sáng, liên kết quay lại (mặc định Trang chủ; APA/KLTN/Theory quay về Công cụ nghiên cứu; trang một lý thuyết quay về Communication Theory).
+- localStorage `nctt-progress-v2` giữ nguyên cấu trúc; chỉ thêm `P.last = {r, tab?}` để nhớ chỗ đang học (thẻ “Học tiếp”). Không đổi id câu hỏi.
+- Phím tắt: `/` mở tìm kiếm, Esc đóng. Chạm tối thiểu 44px. Đã chạy axe-core (WCAG 2.2 AA) trên mọi route ở 1280 và 390px: không còn lỗi.
+- Bản giao diện cũ được sao lưu trên GitHub ở nhánh `ban-luu-giao-dien-cu` (biến `BACKUP_BRANCH` trong `day_len_github.R`, chỉ tạo 1 lần, không ghi đè).
 
 ## Kiểm tra trước khi phát hành
 
 1. Cú pháp: tách `<script>` cuối rồi `node --check`.
 2. Dữ liệu: mọi `quiz.a` nằm trong `o`, mỗi bước tình huống có đúng một `ok:true`, không trùng lựa chọn.
-3. Chụp màn hình bằng Playwright ở 1280px và 390px, không có `pageerror`.
+3. Playwright ở 360, 390, 768, 1024, 1440px trên mọi route và tab: không `pageerror`, không cuộn ngang. Bộ test mẫu: `regress.py` (tiến độ cũ, học tiếp, tìm kiếm, điều hướng sâu, thi thử, skip link), `axe.py` (WCAG), test điểm danh với máy chủ giả lập.
 
 ## Triển khai (GitHub Pages)
 
@@ -104,6 +112,8 @@ Lưu ý khi sửa dữ liệu:
 - Script dùng gói `gert` và `gh` (không cần cài Git), xác thực bằng GitHub token classic có quyền `repo`, lưu trong `~/.Renviron` nếu giảng viên đồng ý.
 
 ## Ý tưởng phát triển tiếp (chưa làm)
+
+- Phase 2 (đề xuất sau redesign): chế độ tối theo token; ôn tập ngắt quãng cho flashcard (lưu ngày ôn trong `P`); mục tiêu tuần và chuỗi ngày học nhẹ nhàng; bản đồ khái niệm liên chương; PWA/offline; thêm lý thuyết thứ 2–6; giảng viên xem thống kê điểm danh và câu sai phổ biến (cần backend).
 
 - Thêm câu hỏi, chương hoặc tài liệu mới khi giảng viên cập nhật bài giảng.
 - Bảng xếp hạng hoặc để giảng viên xem kết quả của lớp: cần nơi lưu dữ liệu chung (ví dụ Google Sheets qua Apps Script, Supabase, Firebase), không làm được với host tĩnh đơn thuần.

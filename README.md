@@ -1,6 +1,8 @@
-# Ôn tập Nghiên cứu truyền thông
+# NCTT Learning Hub · Ôn tập Nghiên cứu truyền thông
 
 Web miễn phí để sinh viên tự ôn học phần **Nghiên cứu truyền thông** qua tóm tắt, flashcard, quiz, tình huống và thi thử. Không cần đăng nhập; tiến độ được lưu trên trình duyệt của từng sinh viên.
+
+Giao diện mới (12/2026): trang chủ cá nhân hóa với tiến độ và thẻ học tiếp, 4 bước Học · Ghi nhớ · Luyện tập · Vận dụng cho mỗi phần, tìm kiếm toàn web (phím `/`), bộ công cụ nghiên cứu, thanh điều hướng dưới trên điện thoại. Giao diện cũ lưu ở nhánh `ban-luu-giao-dien-cu`.
 
 **Link web:** xem mục *About* ở góc phải trang repo này (dạng `https://<tài-khoản>.github.io/nctt-web/`).
 
@@ -15,7 +17,7 @@ Web miễn phí để sinh viên tự ôn học phần **Nghiên cứu truyền 
 | Chương 5 · P1 | Phân tích dữ liệu định tính và phân tích nội dung |
 | Chương 5 · P2 | Phân tích dữ liệu định lượng (PLS-SEM) |
 
-Tổng cộng 66 flashcard, 68 câu quiz có giải thích, 12 tình huống nhiều bước và đề thi thử 15 câu.
+Tổng cộng 66 flashcard, 88 câu quiz có giải thích (Chương 1 có 31 câu), 12 tình huống nhiều bước và đề thi thử 15 câu.
 
 **Mục riêng: Hướng dẫn trích dẫn APA 7** (`#apa`): lý thuyết trích dẫn trong bài, cách làm danh mục tài liệu tham khảo, các trường hợp và lỗi thường gặp, cùng 11 bài thực hành sắp xếp (sắp xếp danh mục, ghép một mục TLTK, sắp xếp trích dẫn trong ngoặc).
 

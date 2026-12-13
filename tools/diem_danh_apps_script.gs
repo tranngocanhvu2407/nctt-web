@@ -13,8 +13,10 @@ const SO_CAU = 10;          // số câu mỗi lượt
 const GIA_HAN_GIAY = 15;    // bù độ trễ mạng khi nộp bài sát giờ
 const TZ = 'Asia/Ho_Chi_Minh';
 const SH_LICH = 'Lịch học', SH_DD = 'Điểm danh', SH_NK = 'Nhật ký';
+const DS_CHUONG = ['Chương 1', 'Chương 2', 'Chương 3', 'Chương 4', 'Chương 5A', 'Chương 5B',
+  'Chương 1-2', 'Chương 1-3', 'Chương 1-4', 'Chương 1-5', 'Tất cả']; // gợi ý trong ô chọn; vẫn gõ tay được, ví dụ "Chương 2, 3"
 const HEAD = {
-  [SH_LICH]: ['Lớp', 'Ngày (dd/mm/yyyy)', 'Giờ bắt đầu (hh:mm)', 'Số phút điểm danh', 'Chương (để trống = tất cả)', 'Ghi chú'],
+  [SH_LICH]: ['Lớp', 'Ngày (dd/mm/yyyy)', 'Giờ bắt đầu (hh:mm)', 'Số phút điểm danh', 'Chương ra câu hỏi', 'Ghi chú'],
   [SH_DD]: ['Thời điểm', 'Lớp', 'Ngày học', 'MSSV', 'Họ và tên', 'Số lượt làm', 'Kết quả'],
   [SH_NK]: ['Thời điểm', 'Lớp', 'Ngày học', 'MSSV', 'Họ và tên', 'Lượt', 'Số câu đúng', 'Ghi chú']
 };
@@ -22,7 +24,7 @@ const HEAD = {
 /* ---------------- Menu trong Google Sheet ---------------- */
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Điểm danh NCTT')
-    .addItem('Cài đặt lần đầu', 'caiDat')
+    .addItem('Cài đặt / cập nhật sheet', 'caiDat')
     .addItem('Tạo bảng tổng hợp theo lớp', 'tongHop')
     .addToUi();
 }
@@ -40,16 +42,20 @@ function caiDat() {
   const lich = ss.getSheetByName(SH_LICH);
   lich.getRange('A:C').setNumberFormat('@');           // giữ ngày, giờ ở dạng chữ để không bị đổi định dạng
   lich.getRange('E:E').setNumberFormat('@');
+  lich.getRange('E2:E1000').setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(DS_CHUONG, true).setAllowInvalid(true)
+    .setHelpText('Chọn chương đã học để ra câu điểm danh. Có thể gõ tay, ví dụ: Chương 2, 3').build());
+  if (lich.getRange(1, 5).getDisplayValue() === 'Chương (để trống = tất cả)') lich.getRange(1, 5).setValue('Chương ra câu hỏi');
   [SH_DD, SH_NK].forEach(n => ss.getSheetByName(n).getRange('A:H').setNumberFormat('@')); // MSSV, ngày giữ nguyên dạng chữ
   if (lich.getLastRow() === 1) {
     const today = Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy');
-    lich.getRange(2, 1, 1, 6).setValues([['NCTT-01', today, '13:00', 30, 'c1', 'Dòng ví dụ: sửa hoặc xóa']]);
+    lich.getRange(2, 1, 1, 6).setValues([['NCTT-01', today, '13:00', 30, 'Chương 1', 'Dòng ví dụ: sửa hoặc xóa']]);
   }
   lich.autoResizeColumns(1, 6);
   const s1 = ss.getSheetByName('Sheet1') || ss.getSheetByName('Trang tính1');
   if (s1 && s1.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(s1);
   CacheService.getScriptCache().remove('cfg');
-  SpreadsheetApp.getUi().alert('Đã tạo 3 sheet: Lịch học, Điểm danh, Nhật ký. Nhập lịch các buổi vào sheet "Lịch học".');
+  SpreadsheetApp.getUi().alert('Đã sẵn sàng 3 sheet: Lịch học, Điểm danh, Nhật ký. Ở cột "Chương ra câu hỏi" của Lịch học, chọn chương đã học cho từng buổi.');
 }
 
 /* ---------------- Cổng nhận yêu cầu từ web ---------------- */
@@ -74,6 +80,28 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 function vnTime(y, m, d, h, mi) { return Date.UTC(y, m - 1, d, h - 7, mi); } // giờ Việt Nam (UTC+7) -> mốc thời gian
 function hhmm(t) { return Utilities.formatDate(new Date(t), TZ, 'HH:mm'); }
 
+// "Chương 1", "1-3", "Chương 2, 3", "c1,c2", "5" (= 5A và 5B), "Tất cả" hoặc để trống (= mọi chương)
+function parseChuong(txt) {
+  let s = String(txt || '').toLowerCase().normalize('NFC')
+    .replace(/chương|chuong/g, ' ').replace(/\bch\.?(?=\s*\d)/g, ' ')
+    .replace(/\s*(đến|tới|–|—)\s*/g, '-').replace(/\s+và\s+/g, ',').trim();
+  if (!s || /tất cả|tat ca|^all$/.test(s)) return [];
+  const out = [], add = id => { if (out.indexOf(id) < 0) out.push(id); };
+  const one = (d, l) => { if (l) add('c' + d + l); else if (d === '5') { add('c5a'); add('c5b'); } else add('c' + d); };
+  s.split(/[,;+&\s]+/).forEach(t => {
+    let m;
+    if ((m = t.match(/^c?(\d)([ab]?)-c?(\d)([ab]?)$/))) {
+      for (let k = +m[1]; k <= +m[3]; k++) one(String(k), k === +m[3] ? m[4] : (k === +m[1] ? m[2] : ''));
+    } else if ((m = t.match(/^c?(\d)([ab]?)$/))) one(m[1], m[2]);
+  });
+  return out.length ? out : ['?'];
+}
+function nhanChuong(ids) {
+  if (!ids.length) return 'Tất cả các chương';
+  if (ids[0] === '?') return 'Chương chưa đúng';
+  return 'Chương ' + ids.map(i => i.slice(1).toUpperCase()).join(', ');
+}
+
 function lich() {
   const sh = SpreadsheetApp.getActive().getSheetByName(SH_LICH);
   if (!sh || sh.getLastRow() < 2) return [];
@@ -96,7 +124,7 @@ function lich() {
       ngay: ('0' + d).slice(-2) + '/' + ('0' + m).slice(-2) + '/' + y,
       start: startT,
       end: startT + phut * 60000,
-      chuong: String(r[4]).split(/[,;\s]+/).map(s => s.trim().toLowerCase()).filter(Boolean)
+      chuong: parseChuong(r[4])
     });
   });
   return res;
@@ -111,18 +139,19 @@ function config() {
     const mine = ss.filter(s => s.lop === lop);
     const open = mine.find(s => now >= s.start && now < s.end);
     const next = mine.filter(s => s.start > now).sort((a, b) => a.start - b.start)[0];
-    return { lop: lop, open: !!open, end: open ? open.end : null, next: next ? { ngay: next.ngay, gio: hhmm(next.start) } : null };
+    return { lop: lop, open: !!open, end: open ? open.end : null, chuong: open ? nhanChuong(open.chuong) : null,
+      next: next ? { ngay: next.ngay, gio: hhmm(next.start), chuong: nhanChuong(next.chuong) } : null };
   });
   return { ok: true, now: now, lops: lops };
 }
 
 /* ---------------- Ngân hàng đáp án (lấy từ web) ---------------- */
 function bank() {
-  const c = CacheService.getScriptCache(), hit = c.get('bank');
+  const c = CacheService.getScriptCache(), hit = c.get('bank2');
   if (hit) return JSON.parse(hit);
   const txt = UrlFetchApp.fetch(SITE + 'diemdanh-bank.json?t=' + Date.now(), { muteHttpExceptions: true }).getContentText();
   const b = JSON.parse(txt);
-  c.put('bank', txt, 3600);
+  c.put('bank2', txt, 600);
   return b;
 }
 
@@ -154,7 +183,7 @@ function start(b) {
   const chs = sess.chuong.length ? sess.chuong.filter(c => bk[c]) : Object.keys(bk);
   const pool = [];
   chs.forEach(c => bk[c].forEach((_, i) => pool.push(c + ':' + i)));
-  if (pool.length < SO_CAU) return { ok: false, msg: 'Lịch học ghi chương chưa đúng (dùng c1, c2, c3, c4, c5a, c5b). Báo giảng viên kiểm tra.' };
+  if (pool.length < SO_CAU) return { ok: false, msg: 'Lịch học ghi chương chưa đúng (ví dụ: Chương 1, Chương 1-3, Chương 5A). Báo giảng viên kiểm tra.' };
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   const ids = pool.slice(0, SO_CAU);
 
@@ -163,7 +192,7 @@ function start(b) {
   cache.put('n|' + key, String(lan), 21600);
   const token = Utilities.getUuid();
   cache.put('t|' + token, JSON.stringify({ key: key, lop: lop, ngay: sess.ngay, mssv: mssv, ten: ten, ids: ids, end: sess.end, lan: lan }), 21600);
-  return { ok: true, token: token, ids: ids, end: sess.end, now: now, lan: lan, lop: lop, ngay: sess.ngay };
+  return { ok: true, token: token, ids: ids, end: sess.end, now: now, lan: lan, lop: lop, ngay: sess.ngay, chuong: nhanChuong(sess.chuong) };
 }
 
 function daDiemDanh(key, lop, ngay, mssv) {

@@ -17,6 +17,10 @@ MSG    <- "Cap nhat web on tap NCTT"                # ghi chu cho lan cap nhat n
 # Chi can dan 1 lan; de trong "" thi giu nguyen link da gan truoc do.
 DIEM_DANH_URL <- ""
 
+# Ten nhanh sao luu ban dang chay truoc khi day ban moi (de trong "" = khong sao luu).
+# Nhanh chi duoc tao 1 lan; neu da co thi giu nguyen, khong ghi de.
+BACKUP_BRANCH <- ""
+
 FILES <- list() # @@FILES@@
 
 local({
@@ -96,6 +100,20 @@ local({
     writeLines(paste0('{"url":"', u, '"}'), file.path(FOLDER, "diemdanh.json"))
     extra <- "diemdanh.json"
     say("Da gan link diem danh: ", u)
+  }
+
+  # ---- 4b. Sao luu ban dang chay tren GitHub -----------------------------
+  if (nzchar(BACKUP_BRANCH)) {
+    had <- tryCatch(gh::gh("/repos/{owner}/{repo}/git/ref/heads/{b}", owner = login, repo = REPO, b = BACKUP_BRANCH, .token = tok), error = function(e) NULL)
+    if (is.null(had)) {
+      mref <- tryCatch(gh::gh("/repos/{owner}/{repo}/git/ref/heads/main", owner = login, repo = REPO, .token = tok), error = function(e) NULL)
+      if (!is.null(mref)) {
+        r <- try(gh::gh("POST /repos/{owner}/{repo}/git/refs", owner = login, repo = REPO,
+                        ref = paste0("refs/heads/", BACKUP_BRANCH), sha = mref$object$sha, .token = tok), silent = TRUE)
+        if (inherits(r, "try-error")) stop("Chua sao luu duoc ban cu vao nhanh ", BACKUP_BRANCH, ". Dung lai de an toan; thu chay lai sau.")
+        say("Da sao luu ban dang chay vao nhanh '", BACKUP_BRANCH, "' tren GitHub.")
+      }
+    } else say("Nhanh sao luu '", BACKUP_BRANCH, "' da co, giu nguyen.")
   }
 
   # ---- 5. Commit va day len ---------------------------------------------
